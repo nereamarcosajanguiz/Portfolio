@@ -66,7 +66,7 @@ captions={
  'rentify':{
   2:('User Persona', 'User Persona'),
   3:('Customer Journey Map', 'Customer Journey Map'),
-  4:('Mapa del ecosistema', 'Ecosystem Map'),
+  4:('Mapa de ecosistema', 'Ecosystem Map'),
   5:('Positive Practice Canvas', 'Positive Practice Canvas'),
  },
  'casa-del-libro':{
@@ -98,12 +98,12 @@ for first,es,en in [
 # Bilbao Airport degree project, survey appendix 8.2, pp. 161, 163 and 164.
 # These percentages describe answers to three separate questions (n = 105).
 airport_survey=[
- (43.8,'se había perdido o desorientado alguna vez en un aeropuerto.',
-       'had lost their way at an airport at least once.'),
- (55.2,'prefería menos señales, pero más claras, durante las obras.',
-       'preferred fewer, clearer signs during construction.'),
- (71.4,'valoró muy positivamente que el propio espacio ayudara a orientarse.',
-       'rated the idea of using the space itself to guide passengers very highly.'),
+ (43.8,'Se había perdido o desorientado alguna vez en un aeropuerto.',
+       'Had lost their way at an airport at least once.'),
+ (55.2,'Prefería menos señales, pero más claras, durante las obras.',
+       'Preferred fewer, clearer signs during construction.'),
+ (71.4,'Valoró muy positivamente que el propio espacio ayudara a orientarse.',
+       'Rated the idea of using the space itself to guide passengers very highly.'),
 ]
 takeaways={
  'airport':('Estos resultados me llevaron a probar cómo una fila de bancos o jardineras podía guiar a los pasajeros sin añadir otro cartel.',

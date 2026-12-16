@@ -273,11 +273,24 @@
   const viewer=$('#viewer'),images=all('.zoom');
   if(viewer){
     const viewerTitle=$('.viewer-head>span',viewer),projectTitle=viewerTitle.textContent;
+    const large=$('.viewer-in>img',viewer);
     let current=0,start=null;
     const show=i=>{
       current=(i+images.length)%images.length;
-      const photo=$('img',images[current]),large=$('.viewer-in>img',viewer);
-      large.src=photo.src;large.alt=photo.alt;
+      const photo=$('img',images[current]);
+      const device=photo.closest('.book-device');
+      const previousDevice=$('.book-viewport',viewer);
+      if(previousDevice)previousDevice.remove();
+      large.hidden=Boolean(device);
+      if(device){
+        const viewport=document.createElement('div');
+        viewport.className='book-viewport';
+        viewport.append(device.cloneNode(true));
+        $('img',viewport).loading='eager';
+        large.after(viewport);
+      }else{
+        large.src=photo.src;large.alt=photo.alt;
+      }
       viewerTitle.textContent=$('.media-caption',images[current])?.textContent||projectTitle;
       if(images[current].closest('.phones'))large.dataset.phone=images[current].dataset.idx;
       else delete large.dataset.phone;

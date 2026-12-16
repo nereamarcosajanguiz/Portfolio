@@ -112,8 +112,14 @@ def zoom(p,index,label,eager=False):
  # Reserve the exact photo footprint before lazy images have downloaded.
  with Image.open(D/p['images'][index][1:]) as picture:
   w,h=picture.size
+ phone=p['key']=='casa-del-libro' and index==5
+ if phone:label=t('Lecturas Ocultas en el móvil','Lecturas Ocultas on mobile')
+ visual=img(p['images'][index],label,eager)
+ if phone:
+  w,h=790,1616
+  visual=f'<span class="book-device">{visual}</span>'
  classes='zoom captioned' if caption else 'zoom'
- return f'<button type="button" class="{classes}" style="--intrinsic:{w}px;--ratio:{w}/{h}" aria-label="{t("Ampliar","Enlarge")}: {esc(label)}" data-idx="{index}">{img(p["images"][index],label,eager)}{subtitle}</button>'
+ return f'<button type="button" class="{classes}" style="--intrinsic:{w}px;--ratio:{w}/{h}" aria-label="{t("Ampliar","Enlarge")}: {esc(label)}" data-idx="{index}">{visual}{subtitle}</button>'
 
 def survey():
  figures=''

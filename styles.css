@@ -233,7 +233,8 @@ footer a{white-space:nowrap}
 }
 .story-row{display:grid;grid-template-columns:40% 1fr;gap:10%;align-items:start;max-width:1520px;margin:0 auto}
 .story-row h2{font-size:clamp(28px,2.95vw,54px);line-height:1.15;letter-spacing:-.049em;text-wrap:balance}
-.story-row p{font-size:clamp(18px,1.48vw,25px);line-height:1.5;letter-spacing:-.021em;color:#505054;max-width:54ch;text-wrap:pretty}
+.story-row p,.survey figcaption,.finding p{color:#505054}
+.story-row p{font-size:clamp(18px,1.48vw,25px);line-height:1.5;letter-spacing:-.021em;max-width:54ch;text-wrap:pretty}
 .lead p{color:var(--ink);font-size:clamp(20px,1.72vw,30px);line-height:1.43;letter-spacing:-.029em}
 /* Keep app logos on their own row; strips include different spacing. */
 .metadata{--app-size:clamp(78px,6.5vw,105px);--strip:5;display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--quiet)}
@@ -440,9 +441,9 @@ footer a{white-space:nowrap}
 .survey-value{width:clamp(146px,14vw,212px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate;position:relative;font-size:clamp(32px,3vw,46px);font-weight:600;letter-spacing:-.065em;line-height:1}
 .survey-value:before,.survey-value:after{position:absolute;content:"";inset:0;border-radius:50%;z-index:-1;background:conic-gradient(var(--orange) var(--share),#eeeef0 0)}
 .survey-value:after{inset:6%;background:var(--paper)}
-.survey figcaption{font-size:clamp(16px,1.32vw,20px);color:#505054;line-height:1.42;letter-spacing:-.02em;text-wrap:balance;text-align:center;max-width:28ch}
+.survey figcaption{font-size:clamp(16px,1.32vw,20px);line-height:1.42;letter-spacing:-.02em;text-wrap:balance;text-align:center;max-width:28ch}
 .finding{max-width:1520px;margin:clamp(44px,5vw,86px) auto 0}
-.finding p{margin-left:50%;max-width:43ch;color:var(--ink);font-size:clamp(20px,1.75vw,30px);letter-spacing:-.035em;line-height:1.36;text-wrap:pretty}
+.finding p{margin-left:50%;max-width:43ch;font-size:clamp(20px,1.75vw,30px);letter-spacing:-.035em;line-height:1.36;text-wrap:pretty}
 .finding p:before{content:"";display:block;width:40px;height:3px;border-radius:4px;background:var(--orange);margin-bottom:17px}
 @media(max-width:700px){
  .survey{grid-template-columns:1fr;gap:22px;margin-top:36px}
@@ -458,3 +459,10 @@ footer a{white-space:nowrap}
  .wide .condition{display:block}
  .wide .separator{display:none}
 }
+/* Casa del Libro: the original mockup ends at the display, not the casing.
+   Fit the existing 1024 × 1536 screen inside a complete 790 × 1616 phone. */
+.book-device{display:block;position:relative;isolation:isolate;width:100%;aspect-ratio:790/1616;border-radius:16.5% / 8.07%;background:linear-gradient(125deg,#151515 2%,#9b9b9e 9%,#19191b 21%,#525254 38%,#101012 54%,#858589 80%,#171719 98%);box-shadow:0 0 0 1px #141416;pointer-events:none}
+.book-device:before{content:"";position:absolute;inset:.78% 1.6%;background:#030404;border-radius:15.5% / 7.5%}
+.book-device>img{display:block;position:absolute;left:-14.557%;top:2.723%;width:129.62%;height:auto;max-width:none;max-height:none;margin:0;border-radius:0;clip-path:inset(0 15.75% .65% 15.35% round 8.9% / 5.93%)}
+.viewer-in>.book-viewport{min-width:0;min-height:0;display:grid;place-items:center;container-type:size;touch-action:pan-y pinch-zoom}
+.book-viewport .book-device{width:min(96%,calc((100dvh - 188px)*.48886),790px);width:min(96cqw,calc(96cqh * 790 / 1616),790px)}
