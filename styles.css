@@ -396,3 +396,8 @@ footer a{white-space:nowrap}
  .opening{height:100svh;margin-bottom:0}.splash{position:relative}
  .portrait img,.cover img{transform:none}
 }
+
+/* Larger tool logos, on their own row to avoid competing with metadata text. */
+.metadata{--app-size:clamp(78px,6.5vw,105px);flex-direction:column;align-items:flex-start;gap:12px}
+.metadata>img{width:min(100%,calc(var(--app-size) * var(--strip)));margin-inline:0;max-width:100%;height:auto}
+@media(max-width:700px){.metadata{--app-size:clamp(65px,18vw,85px);gap:10px}}
