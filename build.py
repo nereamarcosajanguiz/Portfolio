@@ -2,6 +2,7 @@ from pathlib import Path
 from html import escape as esc
 from urllib.parse import urlparse
 import json
+from hashlib import sha256
 from PIL import Image
 from cases import cases
 D=Path(__file__).resolve().parent
@@ -35,6 +36,9 @@ def chrome(p=None):
 <a class="mini" aria-label="{t('Inicio','Home')}" href="{home_link('inicio')}">{logo() if p else signature()}</a>
 <nav class="locale" aria-label="{t('Idioma','Language')}"><a href="/{path}" lang="es" hreflang="es" aria-label="Español" {"aria-current=true" if not lang else ""}>ES</a><span>/</span><a href="/en/{path}" lang="en" hreflang="en" aria-label="English" {"aria-current=true" if lang else ""}>EN</a></nav></header>
 <dialog id="menu" aria-label="{t('Menú','Menu')}"><div class="menu-inner"><div class="menu-head"><span>{t('MENÚ','MENU')}</span><button class="close" type="button" aria-label="{t('Cerrar menú','Close menu')}" autofocus></button></div><nav class="menu-items">{links}</nav><div class="menu-contact"><a href="mailto:{mail}">{mail}</a><a href="{linkedin}" target="_blank" rel="noopener">LinkedIn</a></div></div></dialog>'''
+def asset(name):
+ return '/'+name+'?v='+sha256((D/name).read_bytes()).hexdigest()[:10]
+
 def page(body,p=None):
  out=D/base.strip('/') if not p else D/project(p).strip('/')
  out.mkdir(exist_ok=True,parents=True)
@@ -42,7 +46,7 @@ def page(body,p=None):
  desc=p['title'][lang] if p else t('Portfolio de Nerea Marcos. Diseño de producto, investigación y experiencia de usuario.','Nerea Marcos’ portfolio. Product design, research and user experience.')
  html=f'''<!doctype html>
 <html lang="{t('es','en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
-<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="icon" href="/assets/favicon.svg"><link rel="preload" href="/assets/inter-bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script defer src="/main.js"></script>{'<script defer src="/orbit.js"></script>' if not p else ''}</head>
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="icon" href="/assets/favicon.svg"><link rel="preload" href="/assets/inter-bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{asset('styles.css')}"><script defer src="{asset('main.js')}"></script>{'<script defer src="/orbit.js"></script>' if not p else ''}</head>
 <body class="{'case' if p else 'home'}">{chrome(p)}<main id="main">{body}</main>
 <footer><span>Nerea Marcos Ajanguiz © 2026 / {t("Diseño en proceso constante.","Design in progress.")}</span><a href="#{('top' if p else 'inicio')}">{t('Volver arriba','Back to top')}</a></footer></body></html>'''
  # Root-relative links would escape the /Portfolio/ prefix on GitHub Pages.
@@ -91,7 +95,7 @@ def process():
  for i,(label,desc,j) in enumerate(phases):
   btns+=f'<button class="phase" id="phase{i}" aria-pressed="{str(not i).lower()}" aria-controls="detail{i}"><span class="gem">{diamond(i)}<span class="phase-word">{label}</span></span></button>'
   panels+=f'<div class="phase-detail" id="detail{i}" aria-labelledby="phase{i}" {"" if not i else "hidden"}><p>{desc}</p><a class="under" href="{project(cases[j])}">{t("Ver proyecto","View project")}: {cases[j]["name"][lang]}</a></div>'
- return f'''<section id="como-diseno" class="method screen"><div class="section-top"><h2>{t('Cómo diseño','My process')}</h2><span>Triple Diamond</span></div><div class="diamonds">{btns}</div><div class="phase-notes">{panels}</div></section>'''
+ return f'''<section id="como-diseno" class="method screen"><div class="section-top"><h2>{t('Cómo diseño','My process')}</h2></div><div class="diamonds">{btns}</div><div class="phase-notes">{panels}</div></section>'''
 def contact():
  return f'''<section class="contact" id="contacto"><p class="accent">{t('CONTACTO','CONTACT')}</p><h2>{t('¿Hablamos?','Let’s talk')}</h2>
  <p class="pitch">{t('Actualmente busco prácticas en diseño UX/UI, producto digital e innovación :)','I’m currently looking for an internship in UX/UI design, digital product design and innovation :)')}</p>
@@ -106,7 +110,16 @@ def media(p,kind,ids,label):
  photos=''.join(zoom(p,j,f'{label} · {i+1}') for i,j in enumerate(ids))
  if kind in ('solo','diptych','compare','research'):return f'<div class="media {kind}">{photos}</div>'
  return f'''<div class="media reel {kind}" role="region" aria-label="{esc(label)}"><div class="rail" tabindex="0">{photos}</div><div class="rail-controls"><span class="rail-hint">{t('Desliza para ver más','Swipe for more')}</span><span class="rail-progress" aria-hidden="true"><i></i></span><span class="rail-status">01 / {len(ids):02d}</span>
- <button class="previous">{t('Anterior','Previous')}</button><button class="pause">{t('Reproducir','Play')}</button><button class="next">{t('Siguiente','Next')}</button></div></div>'''
+ <button class="previous">{t('Anterior','Previous')}</button><button class="pause">{t('Pausar','Pause')}</button><button class="next">{t('Siguiente','Next')}</button></div></div>'''
+def process_mark(k):
+ # The opening paragraph is context. The last two chapters, when present,
+ # show different aspects of the same final phase.
+ stage=min(k,2)
+ name=t(('Descubrir','Idear','Validar'),('Discover','Ideate','Validate'))[stage]
+ label=t(f'Fase {stage+1} de 3: {name}',f'Phase {stage+1} of 3: {name}')
+ marks=''.join('<i class="current"></i>' if j==stage else '<i></i>' for j in range(3))
+ return f'<span class="process-mark" role="img" aria-label="{label}" title="{label}">{marks}</span>'
+
 def detail(p,i):
  title,cat,subtitle,desc=[p[k][lang] for k in ('name','cat','title','intro')]
  team=t('En equipo','Team project') if p['team'] else t('Individual','Individual project')
@@ -117,7 +130,7 @@ def detail(p,i):
  <div class="story-row lead"><h2>{subtitle}</h2><div><p>{desc}</p><div class="metadata"><div>{team}<br>{tools}</div>{img(p['images'][1])}</div></div></div>'''
  for k,(section,copy,blocks) in enumerate(p['sections']):
   extra=' airport-change' if p['key']=='airport' and k==1 else ''
-  body+=f'<section class="chapter{extra}" id="fase-{k+1}"><div class="story-row"><h2>{section[lang]}</h2><p>{copy[lang]}</p></div>'
+  body+=f'<section class="chapter{extra}" id="fase-{k+1}"><div class="story-row"><div class="chapter-heading">{process_mark(k)}<h2>{section[lang]}</h2></div><p>{copy[lang]}</p></div>'
   for kind,idx in blocks:body+=media(p,kind,idx,section[lang])
   body+='</section>'
  body+=f'''</article><nav class="up-next" aria-label="{t('Navegación de proyectos','Project navigation')}"><a class="all-work" href="{home_link("proyectos")}"><i aria-hidden="true"></i>{t('Todos los proyectos','All projects')}</a><a href="{project(nxt)}"><small>{t('Siguiente proyecto','Next project')}</small><strong>{nxt['name'][lang]}</strong></a></nav>

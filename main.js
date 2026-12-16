@@ -214,7 +214,8 @@
       const edge=contact.getBoundingClientRect().top;
       head.style.setProperty('--cut',clamp(edge,0,head.offsetHeight)+'px');
       head.classList.toggle('warm',edge<head.offsetHeight*.52);
-      const progress=Math.max(0,-intro.getBoundingClientRect().top/screenHeight);
+      // The mark now docks after about 1.10 screens of scroll instead of 1.38.
+      const progress=Math.max(0,-intro.getBoundingClientRect().top/screenHeight)*(reduce.matches?1:1.25);
       placeMark(progress);
       if(progress>0.005||reduce.matches)signature.classList.remove('drawing');
       const p=reduce.matches?0:progress;
@@ -276,6 +277,8 @@
       current=(i+images.length)%images.length;
       const photo=$('img',images[current]),large=$('.viewer-in>img',viewer);
       large.src=photo.src;large.alt=photo.alt;
+      if(images[current].closest('.phones'))large.dataset.phone=images[current].dataset.idx;
+      else delete large.dataset.phone;
       $('.viewer-controls span',viewer).textContent=(current+1)+' / '+images.length;
       if(!viewer.open)viewer.showModal();
     };
@@ -288,91 +291,160 @@
     viewer.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
     viewer.addEventListener('touchend',e=>{if(start===null)return;const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>55)show(current+(dx<0?1:-1));start=null},{passive:true});
   }
+  // A reel glides between its ends. The native scroller stays available for
+  // trackpads and touch; only an explicit pause changes the playback preference.
   all('.reel').forEach(reel=>{
-    const rail=$('.rail',reel),items=all('.zoom',rail),play=$('.pause',reel),label=$('.rail-status',reel);
-    let hinted=false,autoscroll=false,inside=false,focused=false,seen=false,timer=0,raf=0,drag=null,suppress=0;
-    const end=()=>Math.max(0,rail.scrollWidth-rail.clientWidth);
-    const positions=()=>items.map(el=>Math.min(end(),el.getBoundingClientRect().left-items[0].getBoundingClientRect().left));
+    const rail=$('.rail',reel),items=all('.zoom',rail);
+    const controls=$('.rail-controls',reel),play=$('.pause',reel);
+    const label=$('.rail-status',reel),bar=$('.rail-progress i',reel);
+    const pad=n=>String(n).padStart(2,'0');
+    let playing=!reduce.matches,visible=false,dir=1,drag=null,touching=false;
+    let left=rail.scrollLeft,lastLeft=left,limit=0,frame=0,lastTime=0;
+    let waitUntil=0,blockClickUntil=0,statusFrame=0,speed=0,slots=[];
     function status(){
-      raf=0;
-      const bounds=rail.getBoundingClientRect();
+      statusFrame=0;
+      const x=rail.scrollLeft,width=rail.clientWidth;
       let first=-1,last=-1,nearest=0,best=0;
-      items.forEach((card,j)=>{
-        const box=card.getBoundingClientRect();
-        const fraction=(Math.min(box.right,bounds.right)-Math.max(box.left,bounds.left))/Math.max(1,box.width);
-        if(fraction>best){best=fraction;nearest=j}
-        if(fraction>.85){if(first<0)first=j;last=j}
+      slots.forEach(({start,size},index)=>{
+        const fraction=(Math.min(x+width,start+size)-Math.max(x,start))/Math.max(1,size);
+        if(fraction>best){best=fraction;nearest=index}
+        if(fraction>.85){if(first===-1)first=index;last=index}
       });
-      if(first<0)first=last=nearest;
-      const pad=n=>String(n).padStart(2,'0');
-      const range=pad(first+1)+(last>first?'–'+pad(last+1):'')+' / '+pad(items.length);
-      if(label.textContent!==range)label.textContent=range;
-      const max=end(),progress=max>1?clamp(rail.scrollLeft/max):0;
-      const visible=rail.clientWidth/Math.max(1,rail.scrollWidth);
-      const bar=$('.rail-progress i',reel);
-      bar.style.width=100*visible+'%';
-      bar.style.left=(100*progress*(1-visible))+'%';
-      $('.rail-controls',reel).hidden=end()<2;
+      if(first===-1)first=last=nearest;
+      const text=pad(first+1)+(last>first?'–'+pad(last+1):'')+' / '+pad(items.length);
+      if(label.textContent!==text)label.textContent=text;
+      const total=Math.max(1,rail.scrollWidth);
+      bar.style.width=100*width/total+'%';
+      bar.style.left=100*x/total+'%';
     }
-    function advance(dir){
-      const pos=positions(),current=rail.scrollLeft;
-      const x=dir>0?(pos.find(x=>x>current+3)??0):([ ...pos ].reverse().find(x=>x<current-3)??end());
-      rail.scrollTo({left:x,behavior:motion()});
+    function sync(){
+      left=lastLeft=rail.scrollLeft;
+      lastTime=0;
     }
-    function reset(){
-      clearTimeout(timer);
-      play.textContent=autoscroll?tr('Pausar','Pause'):tr('Reproducir','Play');
-      if(autoscroll&&seen&&!inside&&!focused&&!document.hidden&&!drag)
-        timer=setTimeout(()=>{if(!$('dialog[open]'))advance(1);reset()},4100);
+    function canPlay(){
+      return playing&&visible&&limit>2&&!drag&&!touching&&!document.hidden&&!menu.open&&!viewer.open;
     }
-    const cues=[];
-    function stopHint(){hinted=true;while(cues.length)cues.pop().cancel()}
-    new IntersectionObserver(([entry])=>{
-      seen=entry.isIntersecting&&entry.intersectionRatio>=.42;
-      if(seen&&!hinted&&!reduce.matches&&end()>2&&rail.scrollLeft<2){
-        hinted=true;
-        const delta=Math.min(112,rail.clientWidth*.155,items[0].clientWidth*.38,end()*.85);
-        items.forEach(el=>cues.push(el.animate([
-          {transform:'translateX(0)',offset:0,easing:'cubic-bezier(.25,.65,.25,1)'},
-          {transform:'translateX(-'+delta+'px)',offset:.32},
-          {transform:'translateX(-'+delta+'px)',offset:.46,easing:'cubic-bezier(.24,.02,.22,1)'},
-          {transform:'translateX(-'+delta*.1+'px)',offset:.73,easing:'ease-in-out'},
-          {transform:'translateX(-'+delta*.24+'px)',offset:.84,easing:'ease-out'},
-          {transform:'translateX(0)',offset:1}
-        ],{duration:1940,delay:390})));
+    function schedule(){
+      if(canPlay()){
+        if(!frame)frame=requestAnimationFrame(glide);
+      }else{
+        cancelAnimationFrame(frame);frame=0;lastTime=0;
       }
-      reset();
-    },{threshold:[0,.42]}).observe(rail);
-    for(const ev of ['pointerdown','focusin'])reel.addEventListener(ev,stopHint,{passive:true});
-    reel.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey)stopHint()},{passive:true});
-    $('.previous',reel).onclick=()=>{advance(-1);reset()};
-    $('.next',reel).onclick=()=>{advance(1);reset()};
-    play.onclick=()=>{autoscroll=!autoscroll;reset()};
-    rail.addEventListener('scroll',()=>{if(rail.scrollLeft>1)stopHint();if(!raf)raf=requestAnimationFrame(status);reset()},{passive:true});
-    rail.addEventListener('pointerenter',e=>{inside=e.pointerType==='mouse';reset()});
-    rail.addEventListener('pointerleave',()=>{inside=false;reset()});
-    rail.addEventListener('focusin',()=>{focused=true;reset()});
-    rail.addEventListener('focusout',()=>{focused=false;reset()});
-    rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();advance(e.key==='ArrowRight'?1:-1);reset()}});
-    document.addEventListener('visibilitychange',reset);
-    window.addEventListener('resize',status);
+    }
+    function glide(now){
+      frame=0;
+      if(!canPlay())return;
+      // Keep fractional movement even when the browser rounds scrollLeft.
+      if(Math.abs(rail.scrollLeft-lastLeft)>.5)sync();
+      if(now>=waitUntil){
+        const dt=lastTime?Math.min(50,now-lastTime):0;
+        lastTime=now;
+        if(left>=limit)dir=-1;
+        if(left<=0)dir=1;
+        left=clamp(left+dir*speed*dt/1000,0,limit);
+        rail.scrollLeft=left;
+        lastLeft=rail.scrollLeft;
+      }else lastTime=0;
+      schedule();
+    }
+    function measure(){
+      // Leave some of the last image to discover even on a wide screen.
+      // Measure the strip, not its scrollWidth (which includes empty space).
+      const first=items[0].getBoundingClientRect();
+      const last=items[items.length-1].getBoundingClientRect();
+      const span=last.right-first.left;
+      if(items.length>1&&span>0){
+        const width=Math.round(span-.8*Math.min(first.width,last.width));
+        reel.style.setProperty('--gallery-width',width+'px');
+      }
+      const bounds=rail.getBoundingClientRect();
+      slots=items.map(item=>{
+        const box=item.getBoundingClientRect();
+        return {start:box.left-bounds.left+rail.scrollLeft,size:box.width};
+      });
+      limit=Math.max(0,rail.scrollWidth-rail.clientWidth);
+      speed=clamp(rail.clientWidth*.036,26,54);
+      controls.hidden=limit<=2;
+      sync();status();schedule();
+    }
+    function manual(ms=1100){
+      sync();waitUntil=performance.now()+ms;schedule();
+    }
+    function setPlaying(value){
+      playing=value;
+      play.textContent=value?tr('Pausar','Pause'):tr('Reproducir','Play');
+      if(!value)rail.scrollTo({left:rail.scrollLeft,behavior:'instant'});
+      waitUntil=0;sync();schedule();
+    }
+    function advance(direction){
+      manual(1550);
+      const points=slots.map(({start})=>Math.min(limit,start-slots[0].start));
+      const x=rail.scrollLeft;
+      const target=direction>0?(points.find(p=>p>x+6)??0):(points.reverse().find(p=>p<x-6)??limit);
+      dir=direction;
+      rail.scrollTo({left:target,behavior:motion()});
+    }
+    $('.previous',reel).onclick=()=>advance(-1);
+    $('.next',reel).onclick=()=>advance(1);
+    play.onclick=()=>setPlaying(!playing);
+    rail.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();advance(e.key==='ArrowRight'?1:-1);
+      }
+    });
+    rail.addEventListener('scroll',()=>{
+      if(Math.abs(rail.scrollLeft-lastLeft)>.5)manual();
+      if(!statusFrame)statusFrame=requestAnimationFrame(status);
+    },{passive:true});
+    rail.addEventListener('wheel',e=>{
+      if(!e.ctrlKey&&(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)))manual();
+    },{passive:true});
+    rail.addEventListener('touchstart',()=>{touching=true;schedule()},{passive:true});
+    const releaseTouch=e=>{touching=e.touches.length>0;manual()};
+    rail.addEventListener('touchend',releaseTouch,{passive:true});
+    rail.addEventListener('touchcancel',releaseTouch,{passive:true});
     rail.addEventListener('dragstart',e=>e.preventDefault());
     rail.addEventListener('pointerdown',e=>{
-      if(e.pointerType!=='mouse'||e.button)return;
+      if(e.pointerType==='touch'||e.button!==0||limit<2)return;
       drag={x:e.clientX,scroll:rail.scrollLeft,id:e.pointerId};
-      reset();
+      schedule();
     });
     window.addEventListener('pointermove',e=>{
       if(!drag||drag.id!==e.pointerId)return;
       const delta=e.clientX-drag.x;
-      if(!drag.moved&&Math.abs(delta)>6){drag.moved=true;rail.setPointerCapture(e.pointerId);rail.classList.add('dragging')}
+      if(!drag.moved&&Math.abs(delta)>5){
+        drag.moved=true;
+        rail.setPointerCapture(e.pointerId);
+        rail.classList.add('dragging');
+      }
       if(drag.moved)rail.scrollLeft=drag.scroll-delta;
     });
-    const up=e=>{if(!drag||drag.id!==e.pointerId)return;if(drag.moved){suppress=performance.now()+350;rail.classList.remove('dragging')}drag=null;reset()};
-    window.addEventListener('pointerup',up);
-    window.addEventListener('pointercancel',up);
-    rail.addEventListener('click',e=>{if(performance.now()<suppress){e.preventDefault();e.stopPropagation()}},true);
-    reduce.addEventListener('change',()=>{if(reduce.matches){stopHint();autoscroll=false}reset()});
-    reset();status();
+    function release(e){
+      if(!drag||drag.id!==e.pointerId)return;
+      if(drag.moved){
+        blockClickUntil=performance.now()+300;
+        rail.classList.remove('dragging');
+      }
+      drag=null;manual();
+    }
+    window.addEventListener('pointerup',release);
+    window.addEventListener('pointercancel',release);
+    rail.addEventListener('lostpointercapture',release);
+    rail.addEventListener('click',e=>{
+      if(performance.now()<blockClickUntil&&e.detail){e.preventDefault();e.stopPropagation()}
+    },true);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(([entry])=>{
+        visible=entry.isIntersecting;sync();schedule();
+      }).observe(rail);
+    }else visible=true;
+    if('ResizeObserver' in window){
+      const sizeObserver=new ResizeObserver(measure);
+      [rail,...items].forEach(el=>sizeObserver.observe(el));
+    }else window.addEventListener('resize',measure);
+    reduce.addEventListener('change',()=>{if(reduce.matches)setPlaying(false)});
+    document.addEventListener('visibilitychange',schedule);
+    for(const dialog of [viewer,menu])dialog.addEventListener('close',schedule);
+    setPlaying(playing);measure();
   });
 })();
