@@ -61,7 +61,7 @@
   }catch{}
   let scrollFrame=0;
   const floatImages=all('.cover:not(.cover-1)');
-  const word=$('.intro h1'),contact=$('.contact'),head=$('header'),photo=$('.portrait');
+  const contact=$('.contact'),head=$('header'),photo=$('.portrait');
   const counter=$('.index b');
   let activeSection='';
   function updateIndex(){
@@ -73,17 +73,6 @@
         counter.textContent=$('small',a).textContent;
         a.setAttribute('aria-current','location');
       }else a.removeAttribute('aria-current');
-    }
-  }
-  function fit(){
-    if(!word)return;
-    word.style.fontSize='';
-    document.documentElement.style.removeProperty('--name-size');
-    if(innerWidth>700){
-      const range=document.createRange();range.selectNodeContents(word);
-      const width=range.getBoundingClientRect().width;
-      if(width)word.style.fontSize=(parseFloat(getComputedStyle(word).fontSize)*word.clientWidth/width*.99)+'px';
-      document.documentElement.style.setProperty('--name-size',getComputedStyle(word).fontSize);
     }
   }
   // One mark lives in the header throughout. Its centre interpolates from
@@ -199,7 +188,7 @@
   }
   let rotateLogo;
   if(home){
-    sizeMark();fit();document.fonts.ready.then(()=>{fit();sizeMark();queueScroll()});
+    sizeMark();document.fonts.ready.then(()=>{sizeMark();queueScroll()});
     rotateLogo=monogramVolume();
     $('.joined .trail').addEventListener('animationend',()=>signature.classList.remove('drawing'));
     if(!location.hash||location.hash==='#inicio')draw();
@@ -220,7 +209,7 @@
       const box=photo.getBoundingClientRect();
       if(box.top<innerHeight&&box.bottom>0){
         const pan=reduce.matches?0:clamp((innerHeight/2-box.top-box.height/2)/innerHeight,-.9,.9);
-        photo.parentElement.style.setProperty('--pan',(pan*9).toFixed(3)+'vw');
+        photo.parentElement.style.setProperty('--pan',(pan*6).toFixed(3)+'vw');
       }
       const edge=contact.getBoundingClientRect().top;
       head.style.setProperty('--cut',clamp(edge,0,head.offsetHeight)+'px');
@@ -246,7 +235,7 @@
   }
   function queueScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(renderScroll)}
   window.addEventListener('scroll',queueScroll,{passive:true});
-  window.addEventListener('resize',()=>{fit();if(home)sizeMark();if(signature?.classList.contains('drawing'))trace();queueScroll()},{passive:true});
+  window.addEventListener('resize',()=>{if(home)sizeMark();if(signature?.classList.contains('drawing'))trace();queueScroll()},{passive:true});
   window.addEventListener('pageshow',queueScroll);
   renderScroll();
   if(!reduce.matches&&'IntersectionObserver' in window){

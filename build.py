@@ -42,7 +42,7 @@ def page(body,p=None):
  desc=p['title'][lang] if p else t('Portfolio de Nerea Marcos. Diseño de producto, investigación y experiencia de usuario.','Nerea Marcos’ portfolio. Product design, research and user experience.')
  html=f'''<!doctype html>
 <html lang="{t('es','en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
-<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="icon" href="/assets/favicon.svg"><link rel="preload" href="/assets/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script defer src="/main.js"></script>{'<script defer src="/orbit.js"></script>' if not p else ''}</head>
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="icon" href="/assets/favicon.svg"><link rel="preload" href="/assets/inter-bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script defer src="/main.js"></script>{'<script defer src="/orbit.js"></script>' if not p else ''}</head>
 <body class="{'case' if p else 'home'}">{chrome(p)}<main id="main">{body}</main>
 <footer><span>Nerea Marcos Ajanguiz © 2026 / {t("Diseño en proceso constante.","Design in progress.")}</span><a href="#{('top' if p else 'inicio')}">{t('Volver arriba','Back to top')}</a></footer></body></html>'''
  # Root-relative links would escape the /Portfolio/ prefix on GitHub Pages.
@@ -98,7 +98,10 @@ def contact():
  <div class="contact-links"><a href="mailto:{mail}"><span>EMAIL / {mail}</span></a><a href="{linkedin}" target="_blank" rel="noopener"><span>LINKEDIN / Nerea Marcos Ajanguiz</span></a></div></section>'''
 def zoom(p,index,label,eager=False):
  caption=esc(label)
- return f'<button type="button" class="zoom" aria-label="{t("Ampliar","Enlarge")}: {caption}" data-idx="{index}">{img(p["images"][index],label,eager)}</button>'
+ # Reserve the exact photo footprint before lazy images have downloaded.
+ with Image.open(D/p['images'][index][1:]) as picture:
+  w,h=picture.size
+ return f'<button type="button" class="zoom" style="--intrinsic:{w}px;--ratio:{w}/{h}" aria-label="{t("Ampliar","Enlarge")}: {caption}" data-idx="{index}">{img(p["images"][index],label,eager)}</button>'
 def media(p,kind,ids,label):
  photos=''.join(zoom(p,j,f'{label} · {i+1}') for i,j in enumerate(ids))
  if kind in ('solo','diptych','compare','research'):return f'<div class="media {kind}">{photos}</div>'

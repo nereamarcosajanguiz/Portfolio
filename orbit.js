@@ -33,9 +33,10 @@
   function layout(){
     const w=stage.clientWidth,h=stage.clientHeight;
     if(!w||!h)return false;
-    tile=Math.min(clamp(w*.249,132,352),h*.59,w*.414);
-    radiusX=Math.max(50,Math.min(w*.274,tile*.87,w/2-tile*.45-8));
-    radiusY=Math.max(32,Math.min(h*.195,tile*.315,(h-tile)/2-15));
+    // Scale the gallery to available space, allowing the back row to peek out.
+    tile=Math.min(w*.33+65,478,h*.68,w*.515);
+    radiusX=Math.min(w*.325,tile*1.04,w/2-tile*.46-5);
+    radiusY=Math.min(h*.195,tile*.275);
     stage.style.setProperty('--tile-size',tile+'px');
     stage.style.setProperty('--orbit-width',(radiusX*2)+'px');
     stage.style.setProperty('--orbit-height',(radiusY*2)+'px');
@@ -61,13 +62,13 @@
       const sine=Math.sin(theta),cosine=Math.cos(theta);
       const depth=(cosine+1)/2;
       const x=sine*radiusX;
-      const y=cosine*radiusY;
-      const scale=.54+.46*depth;
+      const y=cosine*radiusY-tile*.085;
+      const scale=.61+.39*depth;
       const roll=-sine*1.6;
       const yaw=-sine*3;
       c.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) translate(-50%,-50%) scale('+scale.toFixed(4)+') rotate('+roll.toFixed(2)+'deg) rotateY('+yaw.toFixed(2)+'deg)';
       c.style.zIndex=String(2+Math.round(depth*100));
-      c.style.opacity=String(.72+.28*depth);
+      c.style.opacity=String(.95+.05*depth);
     });
     lastRenderedAngle=current;
     showActive(frontIndex(current));
