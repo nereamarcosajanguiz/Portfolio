@@ -181,10 +181,14 @@ header.warm .signature{color:white}
  .phase[aria-pressed=false]:hover .gem{transform:translateY(-2%) scale(1.025)}
 }
 .phase:active .gem{transform:scale(.98)}
-.phase-notes{min-height:7.8em}
-.phase-detail{display:grid;grid-template-columns:2fr 1fr;gap:8vw;align-items:start;border-top:1px solid var(--line);padding-top:27px;animation:rise .45s var(--ease) both}
-.phase-detail p{font-size:clamp(18px,1.55vw,28px);letter-spacing:-.026em;line-height:1.45;max-width:60ch;text-wrap:pretty}
-.phase-detail a{font-size:14px;justify-self:end}.phase-detail a:after,.case-heading>a:after{height:2px;background:var(--orange);bottom:-3px}
+/* Keep all three panels in one grid cell to avoid a jump when switching phases. */
+.phase-notes{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line);padding-top:27px}
+.phase-detail{grid-area:1 / 1;display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:start;animation:rise .45s var(--ease) both}
+.phase-detail[hidden]{display:grid!important;visibility:hidden;pointer-events:none;animation:none}
+.phase-detail h3{font-size:clamp(21px,1.9vw,34px);line-height:1.15;letter-spacing:-.043em;margin-bottom:12px;text-wrap:balance}
+.phase-detail p{font-size:clamp(17px,1.35vw,23px);letter-spacing:-.021em;line-height:1.48;color:#505054;max-width:55ch;text-wrap:pretty}
+.phase-example{display:grid;justify-items:start;gap:18px}
+.phase-detail a{font-size:14px}.phase-detail a:after,.case-heading>a:after{height:2px;background:var(--orange);bottom:-3px}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .contact,.home footer{background:#000;color:white}
 .contact{display:flex;flex-direction:column;min-height:calc(100dvh - 68px);justify-content:center;gap:clamp(22px,3.8svh,53px);padding:calc(var(--nav) + 2svh) var(--pad) 9svh;align-items:flex-start}
@@ -234,14 +238,15 @@ footer a{white-space:nowrap}
 .story-row{display:grid;grid-template-columns:40% 1fr;gap:10%;align-items:start;max-width:1520px;margin:0 auto}
 .story-row h2{font-size:clamp(28px,2.95vw,54px);line-height:1.15;letter-spacing:-.049em;text-wrap:balance}
 .story-row p,.survey figcaption,.finding p{color:#505054}
-.story-row p{font-size:clamp(18px,1.48vw,25px);line-height:1.5;letter-spacing:-.021em;max-width:54ch;text-wrap:pretty}
+.story-row p,.finding p{font-size:clamp(18px,1.48vw,25px);line-height:1.5;letter-spacing:-.021em;max-width:54ch;text-wrap:pretty}
 .lead p{color:var(--ink);font-size:clamp(20px,1.72vw,30px);line-height:1.43;letter-spacing:-.029em}
-/* Keep app logos on their own row; strips include different spacing. */
-.metadata{--app-size:clamp(78px,6.5vw,105px);--strip:5;display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--quiet)}
-.cover-0 + .lead .metadata{--strip:6.16}
-.cover-2 + .lead .metadata{--strip:4.7}
-.cover-4 + .lead .metadata{--strip:4.5}
-.metadata>img{width:min(100%,calc(var(--app-size) * var(--strip)));max-width:100%;height:auto;flex:none}
+/* Compact, right-aligned tool strips. Account for the white space in each file. */
+.metadata{--app-size:clamp(28px,2.6vw,42px);--strip:5;--inset:.24;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--quiet)}
+.cover-0 + .lead .metadata{--strip:6.16;--inset:.32}
+.cover-1 + .lead .metadata{--inset:.56}
+.cover-2 + .lead .metadata{--strip:4.7;--inset:.2}
+.cover-4 + .lead .metadata{--strip:4.5;--inset:.4}
+.metadata>img{width:min(35%,calc(var(--app-size) * var(--strip)));height:auto;flex:none;margin-inline-end:calc(-1 * min(var(--app-size),35% / var(--strip)) * var(--inset))}
 .lead>div{min-width:0}
 .chapter{margin-top:clamp(68px,8vw,146px);scroll-margin-top:var(--nav)}
 .chapter .story-row{padding-top:32px;border-top:1px solid var(--line)}
@@ -354,8 +359,9 @@ footer a{white-space:nowrap}
  .method{gap:27px}.method .section-top{align-items:flex-start;flex-direction:column}
  .diamonds{width:100%;aspect-ratio:2.95}
  .phase-word{font-size:clamp(10px,2.52vw,14px);letter-spacing:.035em}
- .phase-detail{grid-template-columns:1fr;gap:22px}.phase-detail a{justify-self:start}
- .phase-notes{min-height:168px}
+ .phase-detail{grid-template-columns:1fr;gap:24px}
+ .phase-example{gap:14px}
+ .phase-detail p{font-size:16px}
  .contact{padding-top:var(--nav);gap:30px;min-height:calc(100dvh - 85px)}
  .contact-links{flex-direction:column;gap:12px;font-size:clamp(14px,3.98vw,19px)}
  .contact-links a:is(:hover,:focus-visible,:active) span{transform:scale(1.145)}
@@ -368,9 +374,9 @@ footer a{white-space:nowrap}
  .cover{margin:0 -1.6vw 38px}
  .story-row{grid-template-columns:1fr;gap:22px}
  .story-row h2{font-size:clamp(25px,6.9vw,40px)}
- .story-row p{font-size:17px}.lead p{font-size:20px}
+ .story-row p,.finding p{font-size:17px}.lead p{font-size:20px}
  .chapter{margin-top:60px}.chapter .story-row{padding-top:25px}
- .metadata{--app-size:clamp(65px,18vw,85px);font-size:13px;margin-top:24px;gap:10px}
+ .metadata{font-size:13px;margin-top:24px;gap:12px}
  .media{margin-top:30px}.solo,.research,.compare,.diptych{grid-template-columns:minmax(0,1fr);gap:24px}
  .rail{gap:14px}.wide{--rail-height:min(45vw,48svh)}.phones{--rail-height:min(95vw,59svh)}
  .objects{--rail-height:min(58vw,40svh)}.posters{--rail-height:min(70vw,50svh)}.triptych{--rail-height:min(89vw,56svh)}
@@ -443,14 +449,14 @@ footer a{white-space:nowrap}
 .survey-value:after{inset:6%;background:var(--paper)}
 .survey figcaption{font-size:clamp(16px,1.32vw,20px);line-height:1.42;letter-spacing:-.02em;text-wrap:balance;text-align:center;max-width:28ch}
 .finding{max-width:1520px;margin:clamp(44px,5vw,86px) auto 0}
-.finding p{margin-left:50%;max-width:43ch;font-size:clamp(20px,1.75vw,30px);letter-spacing:-.035em;line-height:1.36;text-wrap:pretty}
+.finding p{margin-left:50%}
 .finding p:before{content:"";display:block;width:40px;height:3px;border-radius:4px;background:var(--orange);margin-bottom:17px}
 @media(max-width:700px){
  .survey{grid-template-columns:1fr;gap:22px;margin-top:36px}
  .survey figure{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,5vw,28px)}
  .survey-value{width:clamp(90px,26vw,118px);font-size:clamp(20px,5.7vw,26px)}
  .survey figcaption{text-align:left;text-wrap:pretty;max-width:none;line-height:1.38}
- .finding p{margin-left:0;font-size:19px}
+ .finding p{margin-left:0}
  .media.compare{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
  .media.compare .captioned{display:grid;grid-template-rows:min(39vw,260px) auto;align-items:start}
  .media.compare img{align-self:center;max-height:100%}

@@ -88,13 +88,32 @@ def diamond(i):
  return f'''<svg viewBox="0 0 400 320" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="silver{i}" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#fafafa"/><stop offset="1" stop-color="#ebebee"/></linearGradient><path id="facet{i}" d="M26 137 L179 17 Q200 1 221 17 L374 137 Q403 160 374 183 L221 303 Q200 319 179 303 L26 183 Q-3 160 26 137Z"/></defs><use href="#facet{i}" fill="url(#silver{i})" stroke="#e8e8ea"/><use href="#facet{i}" class="tint"/></svg>'''
 
 def process():
- phases=[(t('Descubrir','Discover'),t('Observo, entrevisto y comparo experiencias para entender el problema. Para el aeropuerto de Bilbao, encuesté a más de 100 personas y observé sus recorridos.','I observe, interview and compare experiences to understand the problem. For Bilbao Airport, I surveyed over 100 people and observed how they moved through the terminal.'),0),
- (t('Idear','Ideate'),t('Boceto alternativas y las convierto en prototipos. En Rentify, la idea de alquilar material se amplió al descubrir que muchas personas también necesitaban ayuda para empezar.','I sketch alternatives and turn them into prototypes. Rentify grew beyond equipment rental when I discovered that many people also needed help getting started.'),1),
- (t('Validar','Validate'),t('Pongo a prueba la propuesta y ajusto los detalles. En el proyecto con IKEA, una maqueta de madera nos permitió comprobar cómo se ensamblaban las piezas.','I test the proposal and refine the details. For the IKEA project, a wooden model let us check how the parts fitted together.'),4)]
+ phases=[
+  (t('Descubrir','Discover'),
+   t('Comprender antes de diseñar.','Understand before designing.'),
+   t('Empiezo por observar qué hacen las personas y escuchar cómo cuentan su experiencia. Comparo lo que veo en sus recorridos con lo que me dicen en las entrevistas y encuestas. Así identifico dónde se repiten las dificultades y decido qué problema abordar.',
+     'I start by observing what people do and listening to how they describe their experience. I compare what I see along their journey with what they tell me in interviews and surveys. That helps me spot recurring difficulties and decide which problem to tackle.'),
+   t('Para el Aeropuerto de Bilbao, analicé 105 respuestas. Encontrar la salida y conectar con otros transportes generaba más dudas que localizar la puerta de embarque.',
+     'For Bilbao Airport, I analysed 105 survey responses. More people reported difficulty finding the exit and onward transport than finding their boarding gate.'),0),
+  (t('Idear','Ideate'),
+   t('Explorar nuevas posibilidades.','Explore new possibilities.'),
+   t('Convierto lo que he aprendido en preguntas de diseño. Para cada una dibujo varias alternativas y comparo cómo cambiaría la experiencia con cada opción. Combino las ideas que mejor responden a las necesidades de las personas y elijo cuáles merece la pena probar.',
+     'I turn what I’ve learned into design questions. For each one, I sketch several alternatives and compare how each would change the experience. I combine the ideas that best address people’s needs and choose which ones to test.'),
+   t('En Rentify, las entrevistas revelaron que el coste del material no era la única barrera. Para quienes no sabían cómo empezar, propuse combinar el alquiler con tutoriales gratuitos y acceso a profesionales.',
+     'In Rentify, interviews showed that the cost of equipment was only one barrier. To help beginners get started, I proposed pairing rentals with free tutorials and access to experts.'),1),
+  (t('Validar','Validate'),
+   t('Convertir ideas en experiencias.','Turn ideas into experiences.'),
+   t('Elijo el tipo de prototipo según lo que quiero comprobar. Una maqueta me permite probar cómo encajan las piezas y un prototipo navegable, ver dónde surgen dudas al usar una pantalla. Con cada prueba ajusto la propuesta y explico qué ha cambiado y por qué.',
+     'I choose a prototype based on what I need to check. A scale model lets me test how parts fit together, while an interactive prototype helps me see where people hesitate on screen. After each test, I refine the design and explain what changed and why.'),
+   t('En el proyecto de mobiliario infantil con IKEA, construimos una maqueta de la mesa con madera de 5 mm cortada a láser. Al montarla comprobamos cómo encajaban las piezas y en qué orden había que unirlas.',
+     'For our children’s furniture project with IKEA, we built a scale model of the table using 5 mm laser-cut wood. Assembling it let us check the joints and the order in which the pieces needed to fit together.'),4)]
  btns=panels=''
- for i,(label,desc,j) in enumerate(phases):
+ for i,(label,heading,desc,example,j) in enumerate(phases):
   btns+=f'<button class="phase" id="phase{i}" aria-pressed="{str(not i).lower()}" aria-controls="detail{i}"><span class="gem">{diamond(i)}<span class="phase-word">{label}</span></span></button>'
-  panels+=f'<div class="phase-detail" id="detail{i}" aria-labelledby="phase{i}" {"" if not i else "hidden"}><p>{desc}</p><a class="under" href="{project(cases[j])}">{t("Ver proyecto","View project")}: {cases[j]["name"][lang]}</a></div>'
+  panels+=f'''<div class="phase-detail" id="detail{i}" aria-labelledby="phase{i}" {"" if not i else "hidden"}>
+   <div><h3>{esc(heading)}</h3><p>{esc(desc)}</p></div>
+   <div class="phase-example"><p>{esc(example)}</p><a class="under" href="{project(cases[j])}#fase-{i+1}">{t("Ver proyecto","View project")}: {esc(cases[j]["name"][lang])}</a></div>
+  </div>'''
  return f'''<section id="como-diseno" class="method screen"><div class="section-top"><h2>{t('Cómo diseño','My process')}</h2></div><div class="diamonds">{btns}</div><div class="phase-notes">{panels}</div></section>'''
 def contact():
  return f'''<section class="contact" id="contacto"><p class="accent">{t('CONTACTO','CONTACT')}</p><h2>{t('¿Hablamos?','Let’s talk')}</h2>
