@@ -4,8 +4,8 @@ from urllib.parse import urlparse
 import json
 from PIL import Image
 from cases import cases
-D=Path('dist')
-ref=json.load(open('content.json'))
+D=Path(__file__).resolve().parent
+ref=json.loads((D/'content.json').read_text(encoding='utf-8'))
 def url(u):return '/assets/'+Path(urlparse(u).path).stem+'.webp'
 for p in cases:
  p['images']=list(dict.fromkeys(url(i['src']) for i in ref['projectData'][p['key']]['imgs']))
@@ -40,11 +40,16 @@ def page(body,p=None):
  out.mkdir(exist_ok=True,parents=True)
  title=p['name'][lang]+' — Nerea Marcos' if p else 'Nerea Marcos Ajanguiz — '+t('Diseño industrial y UX','Industrial design & UX')
  desc=p['title'][lang] if p else t('Portfolio de Nerea Marcos. Diseño de producto, investigación y experiencia de usuario.','Nerea Marcos’ portfolio. Product design, research and user experience.')
- (out/'index.html').write_text(f'''<!doctype html>
+ html=f'''<!doctype html>
 <html lang="{t('es','en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="icon" href="/assets/favicon.svg"><link rel="preload" href="/assets/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script defer src="/main.js"></script>{'<script defer src="/orbit.js"></script>' if not p else ''}</head>
 <body class="{'case' if p else 'home'}">{chrome(p)}<main id="main">{body}</main>
-<footer><span>Nerea Marcos Ajanguiz © 2026 / {t("Diseño en proceso constante.","Design in progress.")}</span><a href="#{('top' if p else 'inicio')}">{t('Volver arriba','Back to top')}</a></footer></body></html>''')
+<footer><span>Nerea Marcos Ajanguiz © 2026 / {t("Diseño en proceso constante.","Design in progress.")}</span><a href="#{('top' if p else 'inicio')}">{t('Volver arriba','Back to top')}</a></footer></body></html>'''
+ # Root-relative links would escape the /Portfolio/ prefix on GitHub Pages.
+ # Compute the path back to the site root for each generated document.
+ root='../'*len(out.relative_to(D).parts) or './'
+ html=html.replace('href="/',f'href="{root}').replace('src="/',f'src="{root}')
+ (out/'index.html').write_text(html,encoding='utf-8')
 def front():
  return f'''<section id="inicio" class="opening" aria-label="{t('Monograma de Nerea Marcos Ajanguiz','Nerea Marcos Ajanguiz monogram')}">
  <div class="splash">

@@ -1,6 +1,6 @@
-@font-face{font-family:Line;src:url('/assets/inter.woff2') format('woff2');font-weight:400 550;font-display:swap}
-@font-face{font-family:Line;src:url('/assets/inter-bold.woff2') format('woff2');font-weight:600 900;font-display:swap}
-@font-face{font-family:Anton;font-style:normal;font-weight:400;src:url('/assets/anton.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Line;src:url('./assets/inter.woff2') format('woff2');font-weight:400 550;font-display:swap}
+@font-face{font-family:Line;src:url('./assets/inter-bold.woff2') format('woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:Anton;font-style:normal;font-weight:400;src:url('./assets/anton.woff2') format('woff2');font-display:swap}
 :root{--radius:clamp(16px,1.8vw,32px);--ink:#171719;--paper:#fff;--quiet:#67676c;--orange:#ff5928;--line:#dedee2;--pad:clamp(24px,4.35vw,90px);--head:clamp(68px,8.6vw,180px);--ease:cubic-bezier(.16,.76,.19,1);--nav:clamp(74px,10svh,94px)}
 *,*:after,*:before{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#bbb transparent}
