@@ -1,0 +1,639 @@
+{
+  "home": {
+    "body": "NMA® / PORTFOLIO\n\nSELECTED PROJECTS\n\nSOBRE MÍ\n\nCÓMO DISEÑO\n\nCONTACTO\n\nIndustrial Design Engineer | UX/UI Design Master’s Student | UX Research & Product Design\n\nVOL. 01 — 2026\n\nNEREA MARCOS AJANGUIZ\n\nENTRE LO FÍSICO Y LO DIGITAL\n\nActualmente curso el Máster Oficial en Experiencia de Usuario para el Diseño de Productos y Servicios Digitales en UDIT.\n\nEspecializándome en investigación, diseño UX/UI, accesibilidad, arquitectura de la información,  prototipado y validación de experiencias digitales.\n\nDISEÑO EN PROCESO CONSTANTE\n\nBAJA Y DESCUBRE MI TRABAJO!!!!\n\nPROYECTOS\n\n[01—05] / SELECTED PROJECTS\n\n01\nAEROPUERTO DE BILBAO\nDISEÑO DE SERVICIOS / UX\nVER PROYECTO\n02\nRENTIFY\nPRODUCTO DIGITAL / UX/UI\nVER PROYECTO\n05\nCASA DEL LIBRO\nREBRANDING ONLINE / OFFLINE\nVER PROYECTO\n03\nSONORA\nPRODUCTO / EXPERIENCIA\nVER PROYECTO\n04\nMOBILIARIO INFANTIL\nDISEÑO INDUSTRIAL / MOBILIARIO\nVER PROYECTO\n\n¿QUIÉN SOY?\n\nSOBRE MÍ\n\nFIG. 01 / IMAGEN PERSONAL\n\nNEREA MARCOS AJANGUIZ\n\nDISEÑO + UX + INGENIERÍA \n\nSoy Nerea Marcos, ingeniera en Diseño Industrial y estudiante del Máster en Experiencia de Usuario. Me interesa comprender a las personas, explorar nuevas ideas y transformar necesidades en soluciones útiles, intuitivas y creativas.\n\nMETODOLOGÍA\n\nCÓMO DISEÑO\n\nTRIPLE DIAMOND / ABRIR POSIBILIDADES. TOMAR DECISIONES.\n\n01\nDESCUBRIR\nEXPLORAR FASE\n02\nIDEAR\nEXPLORAR FASE\n03\nVALIDAR\nEXPLORAR FASE\n\nCONTACTO\n\n¿HABLAMOS?\n\nActualmente busco prácticas en diseño UX/UI, producto digital e innovación :)\n\nEMAIL / nerea.marcos@alumnos.udit.es\n\nLINKEDIN /  Nerea Marcos Ajanguiz\n\nNEREA MARCOS AJANGUIZ © 2026 / DISEÑO EN PROCESO CONSTANTE.\n\nCreate a free website with Framer, the website builder loved by startups, designers and agencies.",
+    "faces": [
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/5vvr9Vy74if2I6bQbJvbw7SY1pQ.woff2\"); font-display: swap; font-style: normal; font-weight: 400; unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/EOr0mi4hNtlgWNn9if640EZzXCo.woff2\"); font-display: swap; font-style: normal; font-weight: 400; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116 }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/Y9k9QrlZAqio88Klkmbd8VoMQc.woff2\"); font-display: swap; font-style: normal; font-weight: 400; unicode-range: U+1F00-1FFF }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/OYrD2tBIBPvoJXiIHnLoOXnY9M.woff2\"); font-display: swap; font-style: normal; font-weight: 400; unicode-range: U+0370-03FF }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/JeYwfuaPfZHQhEG8U5gtPDZ7WQ.woff2\"); font-display: swap; font-style: normal; font-weight: 400; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2\"); font-display: swap; font-style: normal; font-weight: 400; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/b6Y37FthZeALduNqHicBT6FutY.woff2\"); font-display: swap; font-style: normal; font-weight: 400; unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/DpPBYI0sL4fYLgAkX8KXOPVt7c.woff2\"); font-display: swap; font-style: normal; font-weight: 700; unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/4RAEQdEOrcnDkhHiiCbJOw92Lk.woff2\"); font-display: swap; font-style: normal; font-weight: 700; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116 }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/1K3W8DizY3v4emK8Mb08YHxTbs.woff2\"); font-display: swap; font-style: normal; font-weight: 700; unicode-range: U+1F00-1FFF }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/tUSCtfYVM1I1IchuyCwz9gDdQ.woff2\"); font-display: swap; font-style: normal; font-weight: 700; unicode-range: U+0370-03FF }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/VgYFWiwsAC5OYxAycRXXvhze58.woff2\"); font-display: swap; font-style: normal; font-weight: 700; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/syRNPWzAMIrcJ3wIlPIP43KjQs.woff2\"); font-display: swap; font-style: normal; font-weight: 700; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/GIryZETIX4IFypco5pYZONKhJIo.woff2\"); font-display: swap; font-style: normal; font-weight: 700; unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/H89BbHkbHDzlxZzxi8uPzTsp90.woff2\"); font-display: swap; font-style: italic; font-weight: 700; unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/u6gJwDuwB143kpNK1T1MDKDWkMc.woff2\"); font-display: swap; font-style: italic; font-weight: 700; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116 }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/43sJ6MfOPh1LCJt46OvyDuSbA6o.woff2\"); font-display: swap; font-style: italic; font-weight: 700; unicode-range: U+1F00-1FFF }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/wccHG0r4gBDAIRhfHiOlq6oEkqw.woff2\"); font-display: swap; font-style: italic; font-weight: 700; unicode-range: U+0370-03FF }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/WZ367JPwf9bRW6LdTHN8rXgSjw.woff2\"); font-display: swap; font-style: italic; font-weight: 700; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/ia3uin3hQWqDrVloC1zEtYHWw.woff2\"); font-display: swap; font-style: italic; font-weight: 700; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/2A4Xx7CngadFGlVV4xrO06OBHY.woff2\"); font-display: swap; font-style: italic; font-weight: 700; unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/CfMzU8w2e7tHgF4T4rATMPuWosA.woff2\"); font-display: swap; font-style: italic; font-weight: 400; unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/867QObYax8ANsfX4TGEVU9YiCM.woff2\"); font-display: swap; font-style: italic; font-weight: 400; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116 }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/Oyn2ZbENFdnW7mt2Lzjk1h9Zb9k.woff2\"); font-display: swap; font-style: italic; font-weight: 400; unicode-range: U+1F00-1FFF }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/cdAe8hgZ1cMyLu9g005pAW3xMo.woff2\"); font-display: swap; font-style: italic; font-weight: 400; unicode-range: U+0370-03FF }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/DOfvtmE1UplCq161m6Hj8CSQYg.woff2\"); font-display: swap; font-style: italic; font-weight: 400; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/pKRFNWFoZl77qYCAIp84lN1h944.woff2\"); font-display: swap; font-style: italic; font-weight: 400; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }",
+      "@font-face { font-family: \"Inter\"; src: url(\"https://framerusercontent.com/assets/tKtBcDnBMevsEEJKdNGhhkLzYo.woff2\"); font-display: swap; font-style: italic; font-weight: 400; unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB }",
+      "@font-face { font-family: \"Anton\"; src: url(\"https://framerusercontent.com/third-party-assets/fontshare/wf/TPY5PBRHOSXJ53WNSUYZQYX4FZUMAYNF/YHKM2QXXZHS7MS6DJUZXTGRXMIGWH7K5/PCXT6E5YCQO6SSVLT6UZPPGT7QKGXOUS.woff2\"); font-display: swap; font-style: normal; font-weight: 400 }",
+      "@font-face { font-family: \"Inter Placeholder\"; src: local(\"Arial\"); ascent-override: 89.79%; descent-override: 22.36%; line-gap-override: 0.00%; size-adjust: 107.89% }"
+    ],
+    "imgs": [
+      {
+        "alt": "Imagen provisional de AEROPUERTO DE BILBAO",
+        "src": "https://framerusercontent.com/images/lHdEQmPCesGZCehj15QUAAV1IYU.png?width=1342&height=654"
+      },
+      {
+        "alt": "",
+        "src": "https://framerusercontent.com/images/lHdEQmPCesGZCehj15QUAAV1IYU.png?width=1342&height=654"
+      },
+      {
+        "alt": "Imagen provisional de RENTIFY",
+        "src": "https://framerusercontent.com/images/6JPkdblAaatJILxkmygP5TklA.png?width=1671&height=941"
+      },
+      {
+        "alt": "",
+        "src": "https://framerusercontent.com/images/6JPkdblAaatJILxkmygP5TklA.png?width=1671&height=941"
+      },
+      {
+        "alt": "Imagen provisional de CASA DEL LIBRO",
+        "src": "https://framerusercontent.com/images/nvrek35YGuYvO3IUj2AOtmW1hs.png?width=1024&height=1024"
+      },
+      {
+        "alt": "",
+        "src": "https://framerusercontent.com/images/nvrek35YGuYvO3IUj2AOtmW1hs.png?width=1024&height=1024"
+      },
+      {
+        "alt": "Imagen provisional de SONORA",
+        "src": "https://framerusercontent.com/images/3a08b0VQKx9ojKvhRo3zD3AgeI.png?width=1536&height=1024"
+      },
+      {
+        "alt": "",
+        "src": "https://framerusercontent.com/images/3a08b0VQKx9ojKvhRo3zD3AgeI.png?width=1536&height=1024"
+      },
+      {
+        "alt": "Imagen provisional de MOBILIARIO INFANTIL",
+        "src": "https://framerusercontent.com/images/qRSdgXfobkLBCX2rg9caZj7BawM.png?width=1536&height=1024"
+      },
+      {
+        "alt": "",
+        "src": "https://framerusercontent.com/images/qRSdgXfobkLBCX2rg9caZj7BawM.png?width=1536&height=1024"
+      },
+      {
+        "alt": "",
+        "src": "https://framerusercontent.com/images/cQjxvqM6306r1R2m5A8XkMEZ4.png?scale-down-to=1024&width=1254&height=1116"
+      }
+    ]
+  },
+  "projectData": {
+    "airport": {
+      "bg": [],
+      "body": "NMA® / PORTFOLIO\n\nSELECTED PROJECTS\n\nSOBRE MÍ\n\nCÓMO DISEÑO\n\nCONTACTO\n\nPROYECTO 01 / DISEÑO DE SERVICIOS / UX\n\nAEROPUERTO DE BILBAO\nSISTEMA MODULAR DE ORIENTACIÓN AEROPORTUARIA\n\nComo Trabajo de Fin de Grado, abordé el reto de mejorar la orientación y la experiencia de los pasajeros ante la futura ampliación del Aeropuerto de Bilbao, prevista entre 2027 y 2031, que duplicará el tamaño de la terminal. El desafío consistía en diseñar una solución capaz de responder a un entorno en constante transformación, manteniendo una experiencia intuitiva y coherente tanto durante las obras como tras su finalización. Para ello, desarrollé un sistema modular que integra señalética y mobiliario, priorizando la flexibilidad y la adaptación al espacio.\n\nPROYECTO INDIVIDUAL  /  2026  /  NX · KEYSHOT · VIZCOM · INDESIGN · ILLUSTRATOR\n\n01\n\nENTENDER LA EXPERIENCIA\n\nEn la primera fase, centrada en descubrir, combiné investigación primaria (encuestas a más de 100 usuarios y observación directa) con investigación secundaria, analizando aeropuertos de dimensiones similares, procesos de ampliación y referentes internacionales. Los principales insights evidenciaron la necesidad de optimizar la orientación, minimizar la fatiga visual y el estrés durante los recorridos, y desarrollar una solución flexible y adaptable, capaz de acompañar la transformación del aeropuerto desde la fase de obras hasta su puesta en funcionamiento.\n\n02\n\nDISEÑAR EL CAMBIO\n\nEn la segunda fase, centrada en idear, transformé los insights de la investigación en soluciones concretas para mejorar la experiencia de los pasajeros. Desarrollé un sistema de señalética y mobiliario modular, con ruedas para facilitar su reubicación, tecnología e-ink para actualizar la información y reducir la fatiga visual, y elementos combinables cuya disposición permite configurar los espacios y guiar intuitivamente al pasajero durante las distintas fases de ampliación del aeropuerto.\n\n03\n\nDEL CONCEPTO AL ESPACIO\n\nEn la tercera fase, centrada en validar, modelé el sistema en 3D y desarrollé visualizaciones para evaluar su integración en el aeropuerto. Exploré distintas configuraciones para comprobar su funcionalidad y adaptabilidad, tanto durante las obras, con recorridos y espacios cambiantes, como tras la ampliación, garantizando una orientación clara e intuitiva para los pasajeros.\n\nMODELADO Y VISUALIZACIÓN 3D TRAS LA AMPLIACIÓN Y DURANTE LAS OBRAS\n\n04\n\nUN SISTEMA, MÚLTIPLES ELEMENTOS\n\nCada elemento cumple una función específica y puede utilizarse de forma independiente o combinarse con otros para orientar a los pasajeros y adaptarse a las necesidades del espacio.\n\nSIGUIENTE PROYECTO:\n\nRENTIFY\n\nNEREA MARCOS AJANGUIZ © 2026 / DISEÑO EN PROCESO CONSTANTE.\n\nCreate a free website with Framer, the website builder loved by startups, designers and agencies.",
+      "imgs": [
+        {
+          "alt": "Imagen provisional de AEROPUERTO DE BILBAO",
+          "src": "https://framerusercontent.com/images/lHdEQmPCesGZCehj15QUAAV1IYU.png?width=1342&height=654"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/RHTrrR2aSwOA2fAjX2NvrnFZ0.png?scale-down-to=512&width=2187&height=719"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/54zRLpQmbikue5T3vhe1T70JyA.png?width=493&height=336"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/UYCnPt4t1qOvJjKQ9E375ioJAk.png?width=901&height=550"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/vneCDJhLJkCQrSjmDohcZtokHrQ.png?width=997&height=613"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/0qEXPWuCh6n8qT4BaojchzXMybY.png?width=907&height=502"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/XdInFNBEptm7pvqGvwds8fro70.png?width=1161&height=651"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/CnzcM6Q3KLQ3Ty471INxnTzito.png?width=912&height=556"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/RlznSrs1egmw4x94sYbKRB5YbM.png?width=819&height=505"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/jiGneyDfLRtlLcHmMfGWlqk9TUA.png?width=910&height=553"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/LUgWt4SGEMvSZ7VsWrAuMqmoAE.png?width=820&height=504"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/iLOAuwB5AnmY4lIPLBWbop4VQZk.png?width=775&height=538"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/J8cGoTSlnEe4YKDaH3C4ecRX590.png?width=882&height=648"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/IJUyGVJzAd4fnGQ1cioPcalEnT4.png?width=885&height=628"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/4MSkTUtzdONIv1c7bzduzvEmI.png?width=852&height=565"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/lvBIP5e7f0QiEIpLc6Hksd9Dgd0.png?width=946&height=577"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/XNT6CBcq0dFQyjy3brLOVod9ESc.png?width=1024&height=640"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/u5DSN5elMS8NckwQHgmRxZ3dp3U.png?width=322&height=601"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/34SyowsRMoqdIZXPjGQVFr580s.png?width=480&height=390"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/MUynb9QdbnuJtRVtnltnpRrh2k.png?width=280&height=594"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/WPtiLHmwVud4tiVAcD7OHSQ9OvM.png?width=456&height=594"
+        }
+      ]
+    },
+    "rentify": {
+      "body": "NMA® / PORTFOLIO\n\nSELECTED PROJECTS\n\nSOBRE MÍ\n\nCÓMO DISEÑO\n\nCONTACTO\n\nPROYECTO 02 / PRODUCTO DIGITAL / UX/UI\n\nRENTIFY APP\nALQUILA UNA AFICIÓN. DESCUBRE UNA PASIÓN.\n\nEl reto académico consistía en diseñar una aplicación a partir de la temática «hobby». Así nació Rentify, una plataforma de alquiler de materiales para descubrir nuevas aficiones sin grandes inversiones iniciales. El desafío fue crear una experiencia accesible, flexible e intuitiva que eliminara las barreras económicas y facilitara el aprendizaje.\n\nPROYECTO INDIVIDUAL / 2025 / FIGMA · ILLUSTRATOR · PROCREATE\n\n01\n\nENTENDER ANTES DE DISEÑAR\n\nEn la primera fase, centrada en descubrir, realicé entrevistas a tres perfiles generacionales y utilicé herramientas de investigación (User Persona, Customer Journey Map, Ecosystem Map, Positive Practice Canvas y análisis de competencia). Los principales insights identificaron barreras como el coste de los materiales, la falta de tiempo y el desconocimiento sobre cómo empezar, así como la necesidad de un servicio flexible, económico y sin suscripciones obligatorias.\n\n02\n\nCONVERTIR BARRERAS EN OPORTUNIDADES\n\nEn la segunda fase, centrada en idear, transformé los insights de la investigación en una propuesta de servicio centrada en el usuario. Definí un modelo de alquiler flexible, sin suscripciones, con entrega a domicilio, acceso a tutoriales gratuitos y profesionales especializados. También incorporé la opción de ampliar el alquiler o comprar los materiales con descuento, facilitando que cada usuario descubra nuevas aficiones a su ritmo.\n\n03\n\nDE LA IDEA A LA PANTALLA\n\nEn la tercera fase, centrada en prototipar y comunicar, diseñé la interfaz y desarrollé un prototipo de Rentify, trasladando la propuesta de servicio a una experiencia digital. Estructuré la navegación en cuatro secciones (Inicio, Explorar, Pedidos y Mi Perfil), diseñando los flujos para explorar materiales, acceder a recursos educativos, realizar reservas y gestionar alquileres. Finalmente, desarrollé una presentación visual para comunicar el funcionamiento y el valor de la solución.\n\nSIGUIENTE PROYECTO:\n\nCASA DEL LIBRO\n\nNEREA MARCOS AJANGUIZ © 2026 / DISEÑO EN PROCESO CONSTANTE.\n\nCreate a free website with Framer, the website builder loved by startups, designers and agencies.",
+      "imgs": [
+        {
+          "alt": "Imagen provisional de RENTIFY",
+          "src": "https://framerusercontent.com/images/6JPkdblAaatJILxkmygP5TklA.png?width=1671&height=941"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/bBCblyZNvoWpo7vPLmFltpW2S9U.png?width=2172&height=568"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/PX8p6HZHLaNCX0BxXYifyjOWgWw.png?width=1104&height=646"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/cKPAz7cTxT9b9ctD0gVi0PWsYjY.png?width=1486&height=975"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/ctqPpmYd9W1xJk8b5xikBxRm2lQ.png?width=1248&height=736"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/2AnJ5JgzjjhaGz61ZFiOHltGCwQ.png?width=1015&height=674"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/gxFnPqnIq0Y3E8PTliPWSx8SQ.png?width=887&height=1774"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/BGB0SwuEeKOlKXncxJFlHpUgE.png?width=887&height=1774"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/Xw3BsyRawxRFIM0C1x8f1SHN8.png?width=887&height=1774"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/iKJRtHLkvlWdikwChtt6JwrMk.png?width=887&height=1774"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/5dHbQDUoQD0JRt2IcjaYPlGXvc.png?width=887&height=1774"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/gxFnPqnIq0Y3E8PTliPWSx8SQ.png?width=887&height=1774"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/BGB0SwuEeKOlKXncxJFlHpUgE.png?width=887&height=1774"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/Xw3BsyRawxRFIM0C1x8f1SHN8.png?width=887&height=1774"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/iKJRtHLkvlWdikwChtt6JwrMk.png?width=887&height=1774"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/5dHbQDUoQD0JRt2IcjaYPlGXvc.png?width=887&height=1774"
+        }
+      ]
+    },
+    "casa-del-libro": {
+      "body": "NMA® / PORTFOLIO\n\nSELECTED PROJECTS\n\nSOBRE MÍ\n\nCÓMO DISEÑO\n\nCONTACTO\n\nPROYECTO 05 / EXPERIENCIA DIGITAL / UX/UI\n\nCASA DEL LIBRO\nUNA NUEVA ETAPA PARA CASA DEL LIBRO\n\nEste proyecto de rebranding nace con el objetivo de modernizar la identidad de Casa del Libro y adaptarla a las nuevas formas de consumir y disfrutar de la lectura.\n\nLa propuesta abarca tanto el rediseño de su identidad visual como la ampliación de su arquitectura de marca, explorando nuevas oportunidades para conectar con los lectores en espacios físicos y digitales.\n\nTRABAJO EN EQUIPO  /  2024  /  PROCREATE · ILLUSTRATOR · VIZZCOM · FIGMA\n\n01\n\nLA LECTURA EVOLUCIONA. LA MARCA TAMBIÉN.\n\nEn la primera fase, centrada en descubrir, analizamos la identidad visual de La Casa del Libro, su posicionamiento y la experiencia que ofrecía a sus clientes. Estudiamos sus elementos gráficos, su comunicación y su presencia tanto en espacios físicos como digitales, con el objetivo de comprender cómo se construía la identidad de la marca.\n\n\n\n\nTambién exploramos las nuevas formas de consumir literatura y el papel de las librerías en un contexto cada vez más digital. A partir de este análisis, identificamos una oportunidad para evolucionar hacia un modelo de librería que no se limitara a la compra de libros, sino que ofreciera espacios de encuentro, nuevas formas de acceder a la lectura y una experiencia más conectada entre los canales físicos y digitales.\n\n02\n\nLA NUEVA IDENTIDAD VISUAL\n\nEn la segunda fase, centrada en idear, desarrollamos un nuevo concepto de marca que combinaba identidad visual y diseño de servicios. Rediseñamos el logotipo utilizando la L como símbolo reconocible, acompañado de la mítica paleta verde y amarilla.\n\nNombre: se incorpora el artículo «La», pasando de Casa del Libro a La Casa del Libro, para transmitir una identidad más cercana, natural y con mayor personalidad.\n\nLogotipo: una nueva identidad más actual protagonizada por la letra «L», utilizada también como símbolo independiente.\n\nColor: se mantiene el verde oscuro como base de la marca, combinado con amarillo para aportar contraste y dinamismo.\n\nTipografía: una estética más digital que conecta con el universo de los libros.\n\nSistema visual: aplicaciones consistentes tanto en soportes físicos como digitales.\n\nNUEVA IDENTIDAD VS IDENTIDAD ACTUAL\n\n04\n\nMÁS ALLÁ DE LOS LIBROS\n\nEl rebranding no se limita a un cambio estético, sino que propone ampliar los servicios de la marca hacia nuevos sectores:\n\nCafeterías: espacios dentro de las librerías para leer, socializar y disfrutar de una experiencia más completa.\n\nExperiencia digital: mayor presencia en plataformas y aplicaciones, conectando la lectura con el entorno tecnológico.\n\nRenting de libros: un nuevo servicio de alquiler que ofrece una forma más flexible de acceder a la lectura.\n\nEstas propuestas permiten imaginar La Casa del Libro como una marca presente en distintos momentos de la vida del lector.\n\n05\n\nDANDO VIDA A LA MARCA\n\nEn la tercera fase, centrada en desarrollar y comunicar, trasladamos la nueva identidad a diferentes puntos de contacto de la marca, explorando su aplicación en espacios comerciales, soportes gráficos, merchandising y entornos digitales. Trabajamos la coherencia entre el lenguaje visual y los nuevos servicios para construir una experiencia reconocible en todos los canales. El resultado fue una propuesta de rebranding que no solo renovaba la imagen de La Casa del Libro, sino también la forma en la que los usuarios podían relacionarse con ella.\n\nSIGUIENTE PROYECTO\n\nSONORA\n\nNEREA MARCOS AJANGUIZ © 2026 / DISEÑO EN PROCESO CONSTANTE.\n\nCreate a free website with Framer, the website builder loved by startups, designers and agencies.",
+      "imgs": [
+        {
+          "alt": "Imagen provisional de CASA DEL LIBRO",
+          "src": "https://framerusercontent.com/images/mcyd8UWGNdoc1QQ6lSSujiI918.png?width=1024&height=860"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/By45f1hsSsnv2zcJB8zdkmrMQM.png?width=2172&height=724"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/QLv9lzDzNHffqfZbKyza54GEw.png?width=3508&height=2480"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/ewt77qULNu2fwTWallqgcK2x2fo.png?width=512&height=512"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/ThavZ9hKCFNrehYxkIfIEpDcmM.png?width=1024&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/liGfFCFiYfAygHkS9oC3k57gWY.png?width=1024&height=1536"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/g78014fwKhVTVYUCCcHNVZcuak.png?width=1024&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/5I4KTFXzrDIAG9U5neDZFoWvA.png?width=1024&height=1536"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/vXS5povjMeltIS4PdeOG1slg.png?width=1024&height=1536"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/dIfS21KoWcXQVcbwi1FabPNsWto.png?width=1024&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/Gc1iAEYmU9KMimrolaLoMKI5Mpc.png?width=1024&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/ThavZ9hKCFNrehYxkIfIEpDcmM.png?width=1024&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/liGfFCFiYfAygHkS9oC3k57gWY.png?width=1024&height=1536"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/g78014fwKhVTVYUCCcHNVZcuak.png?width=1024&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/5I4KTFXzrDIAG9U5neDZFoWvA.png?width=1024&height=1536"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/vXS5povjMeltIS4PdeOG1slg.png?width=1024&height=1536"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/dIfS21KoWcXQVcbwi1FabPNsWto.png?width=1024&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/Gc1iAEYmU9KMimrolaLoMKI5Mpc.png?width=1024&height=1024"
+        }
+      ]
+    },
+    "sonora": {
+      "body": "NMA® / PORTFOLIO\n\nSELECTED PROJECTS\n\nSOBRE MÍ\n\nCÓMO DISEÑO\n\nCONTACTO\n\nPROYECTO 03 / PRODUCTO / EXPERIENCIA\n\nSONORA\nDISEÑAR PARA LA INCLUSIÓN - EN COLABORACIÓN CON LA ASOCIACIÓN ULERTUZ \n\nSonora es un proyecto desarrollado en colaboración con la asociación Ulertuz y Deusto Design. Su objetivo es mejorar la experiencia de los niños de entre 7 y 10 años que utilizan audífonos retroauriculares (BTE). El reto consistía en transformar un dispositivo médico en una experiencia más cercana, positiva y lúdica, integrando el juego como herramienta de aprendizaje y familiarización con el audífono.\n\nPROYECTO GRUPAL  /  2024  /  SOLIDWORKS, KEYSHOT, RHINOCEROS, IMPRESIÓN 3D\n\n01\n\nOBSERVAR PARA ENTENDER\n\nEn la primera fase, centrada en descubrir, combinamos investigación primaria y secundaria. A través de la investigación secundaria, estudiamos los audífonos BTE, analizando sus componentes, funcionamiento, colocación y mantenimiento para comprender el producto y sus características técnicas. Paralelamente, mediante investigación primaria, realizamos entrevistas a madres de niños con audífonos y profesionales de la asociación Ulertuz.\n\nIdentificamos dos barreras principales: la dificultad para aprender a manipular un dispositivo tan costoso, que los padres suelen evitar que utilicen de forma autónoma, y la inseguridad de algunos niños al sentirse diferentes por llevarlo.\n\n02\n\nJUGAR TAMBIÉN ES APRENDER\n\nEn la segunda fase, centrada en idear, transformamos estos insights en un juguete educativo que reproduce de forma realista un audífono BTE, permitiendo practicar cómo colocarlo, limpiarlo y manipularlo sin riesgos. El audífono de juguete podía colocarse en sus muñecos y peluches favoritos, permitiendo que los niños se vieran representados en sus propios juguetes y que sus amigos se familiarizaran con el uso de audífonos a través del juego, fomentando así la inclusión y la normalización.\n\n05\n\nDEL CONCEPTO AL PROTOTIPO\n\nEn la tercera fase, centrada en desarrollar y prototipar, modelamos en 3D los diferentes componentes del kit y posteriormente los fabricamos mediante impresión 3D. Este proceso nos permitió materializar la propuesta y explorar cómo integrar el aprendizaje, la funcionalidad y el juego en un mismo producto.\n\nSIGUIENTE PROYECTO:\n\nMOBILIARIO INFANTIL\n\nNEREA MARCOS AJANGUIZ © 2026 / DISEÑO EN PROCESO CONSTANTE.\n\nCreate a free website with Framer, the website builder loved by startups, designers and agencies.",
+      "imgs": [
+        {
+          "alt": "Imagen provisional de SONORA",
+          "src": "https://framerusercontent.com/images/3a08b0VQKx9ojKvhRo3zD3AgeI.png?width=1536&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/2lC1L82fX6a6yybAna8jGGRGM4.png?width=2194&height=717"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/t9PRdZ9QIpiPGxfYiC38NTwYX0.png?width=2245&height=3179"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/ZtNAImPcNz1G7pWvIz1grsv6jWQ.png?width=2245&height=3179"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/dBy8QqWBIGrK6ViPYKzXe9K74A.png?width=2245&height=3179"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/PesMfUwD3g2JvtivdtZrGxYSo6I.png?width=558&height=703"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/Aio7xsitIT37y9vKjXP9IKGcRx4.png?width=376&height=468"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/b2lcBQg9WycZF9VpMP2rgMPYM.png?width=402&height=559"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/J8adyKzZ7iXU6LRN4bHiwRUcMZU.png?width=375&height=666"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/wl7zMwjxdQUkb1YTc7mx5OMdE.png?width=375&height=666"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/PesMfUwD3g2JvtivdtZrGxYSo6I.png?width=558&height=703"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/Aio7xsitIT37y9vKjXP9IKGcRx4.png?width=376&height=468"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/b2lcBQg9WycZF9VpMP2rgMPYM.png?width=402&height=559"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/J8adyKzZ7iXU6LRN4bHiwRUcMZU.png?width=375&height=666"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/wl7zMwjxdQUkb1YTc7mx5OMdE.png?width=375&height=666"
+        }
+      ]
+    },
+    "mobiliario-infantil": {
+      "body": "NMA® / PORTFOLIO\n\nSELECTED PROJECTS\n\nSOBRE MÍ\n\nCÓMO DISEÑO\n\nCONTACTO\n\nPROYECTO 04 / DISEÑO INDUSTRIAL / MOBILIARIO\n\nMOBILIARIO INFANTIL\nDISEÑAR PARA APRENDER JUGANDO - EN COLABORACIÓN CON IKEA\n\nEste proyecto, desarrollado en colaboración con IKEA, exploraba el diseño de mobiliario infantil a través de la estimulación sensorial y la interacción. El reto consistía en crear una propuesta que fuera más allá de la funcionalidad tradicional del mueble, incorporando experiencias hápticas que fomentaran la exploración, el juego y el aprendizaje de los niños.\n\nPROYECTO GRUPAL  /  2023  / SOLIDWORKS · KEYSHOT · CORTADORA LÁSER\n\nLa colaboración IKEA × Play-Doh se planteó como propuesta conceptual dentro del proyecto académico, no como una colaboración comercial confirmada.\n\n01\n\nAPRENDER A TRAVÉS DEL TACTO\n\nEn la primera fase, centrada en investigar, analizamos el mobiliario infantil de IKEA, estudiando su diseño, funcionalidad y sistemas de montaje. Paralelamente, investigamos cómo los niños aprenden a través del tacto y la manipulación de materiales, explorando el papel de las experiencias sensoriales en su desarrollo.\n\nA partir de esta investigación, identificamos una oportunidad para combinar mobiliario y aprendizaje mediante el juego. Así surgió la idea de plantear una colaboración entre IKEA y Play-Doh, integrando la plastilina como herramienta educativa dentro de un mueble infantil.\n\n02\n\nUN MOBILIARIO QUE CRECE CONTIGO\n\nEn la segunda fase, centrada en idear, exploramos cómo integrar la colaboración con Play-Doh en un mueble práctico, educativo y adaptable. Diseñamos una mesa infantil con una superficie de juego intercambiable y una pequeña estantería con compartimentos para organizar los botes de plastilina.\n\nLas superficies incorporaban diferentes moldes de letras, números o animales, adaptados a distintas edades y etapas de aprendizaje. Gracias a un sistema de montaje por encastres, las piezas podían sustituirse fácilmente, permitiendo que el mobiliario evolucionara con el niño.\n\nAdemás, planteamos un modelo de venta por packs: un pack inicial que incluía el mueble, una placa de juego de una temática y los botes de plastilina correspondientes. Posteriormente, las familias podían adquirir packs adicionales con placas de nuevas temáticas y diferentes plastilinas, ampliando las posibilidades de juego y aprendizaje sin necesidad de comprar otro mueble.\n\n03\n\nDE LA IDEA A LA REALIDAD\n\nEn la tercera fase, centrada en desarrollar y prototipar, modelamos en 3D los componentes del mobiliario y realizamos renderizados para visualizar su funcionamiento, las diferentes configuraciones y la interacción de los niños con el producto.\n\nPosteriormente, fabricamos una maqueta a escala mediante corte láser de madera de 5 mm, que nos permitió comprobar físicamente el sistema de encastres, el ensamblaje de las piezas y la viabilidad de la propuesta.\n\nQUIERES SABER ALGO MÁS…\n\nSOBRE MÍ\n\nNEREA MARCOS AJANGUIZ © 2026 / DISEÑO EN PROCESO CONSTANTE.\n\nCreate a free website with Framer, the website builder loved by startups, designers and agencies.",
+      "imgs": [
+        {
+          "alt": "Imagen provisional de MOBILIARIO INFANTIL",
+          "src": "https://framerusercontent.com/images/qRSdgXfobkLBCX2rg9caZj7BawM.png?width=1536&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/YOZ5wMJ0AhuvOGO9ferVLBvLYc.png?width=2172&height=724"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/AWLFb7jZAbqSV1839LeCWPESTn0.png?width=1536&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/XSZqJ1CsNRl4O6ua1hE7nn6TnmM.png?width=1774&height=887"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/8cd4n6z7c2OmCnZI03z9nGmVffQ.png?width=1536&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/uRz1GlrPtpwMorOWIdKHHg0qfr8.png?width=957&height=636"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/93kwl0fDVcgXXWTs1oNb4CgzUgw.png?width=589&height=496"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/pldToM8dj0GNU8D99K2Vg2DMY.png?width=633&height=594"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/fqPRBMdEXaQ0Xm4JImUJwsvgUM0.png?width=771&height=681"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/AWLFb7jZAbqSV1839LeCWPESTn0.png?width=1536&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/VfXxDvZldL5oWQUIceUa1qg2iCU.png?width=489&height=538"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/nKZH65Ye8p4XWs5RZxwuZ97D2Yc.png?width=463&height=547"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/uRz1GlrPtpwMorOWIdKHHg0qfr8.png?width=957&height=636"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/93kwl0fDVcgXXWTs1oNb4CgzUgw.png?width=589&height=496"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/pldToM8dj0GNU8D99K2Vg2DMY.png?width=633&height=594"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/fqPRBMdEXaQ0Xm4JImUJwsvgUM0.png?width=771&height=681"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/AWLFb7jZAbqSV1839LeCWPESTn0.png?width=1536&height=1024"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/VfXxDvZldL5oWQUIceUa1qg2iCU.png?width=489&height=538"
+        },
+        {
+          "alt": "",
+          "src": "https://framerusercontent.com/images/nKZH65Ye8p4XWs5RZxwuZ97D2Yc.png?width=463&height=547"
+        }
+      ]
+    }
+  },
+  "grouped": {
+    "aeropuerto-de-bilbao": {
+      "AEROPUERTO DE BILBAO": [
+        "https://framerusercontent.com/images/lHdEQmPCesGZCehj15QUAAV1IYU.png?width=1342&height=654"
+      ],
+      "DEL CONCEPTO AL ESPACIO": [
+        "https://framerusercontent.com/images/UYCnPt4t1qOvJjKQ9E375ioJAk.png?width=901&height=550",
+        "https://framerusercontent.com/images/vneCDJhLJkCQrSjmDohcZtokHrQ.png?width=997&height=613",
+        "https://framerusercontent.com/images/0qEXPWuCh6n8qT4BaojchzXMybY.png?width=907&height=502",
+        "https://framerusercontent.com/images/XdInFNBEptm7pvqGvwds8fro70.png?width=1161&height=651",
+        "https://framerusercontent.com/images/CnzcM6Q3KLQ3Ty471INxnTzito.png?width=912&height=556",
+        "https://framerusercontent.com/images/RlznSrs1egmw4x94sYbKRB5YbM.png?width=819&height=505",
+        "https://framerusercontent.com/images/jiGneyDfLRtlLcHmMfGWlqk9TUA.png?width=910&height=553",
+        "https://framerusercontent.com/images/LUgWt4SGEMvSZ7VsWrAuMqmoAE.png?width=820&height=504",
+        "https://framerusercontent.com/images/UYCnPt4t1qOvJjKQ9E375ioJAk.png?width=901&height=550",
+        "https://framerusercontent.com/images/vneCDJhLJkCQrSjmDohcZtokHrQ.png?width=997&height=613",
+        "https://framerusercontent.com/images/0qEXPWuCh6n8qT4BaojchzXMybY.png?width=907&height=502",
+        "https://framerusercontent.com/images/XdInFNBEptm7pvqGvwds8fro70.png?width=1161&height=651",
+        "https://framerusercontent.com/images/CnzcM6Q3KLQ3Ty471INxnTzito.png?width=912&height=556",
+        "https://framerusercontent.com/images/RlznSrs1egmw4x94sYbKRB5YbM.png?width=819&height=505",
+        "https://framerusercontent.com/images/jiGneyDfLRtlLcHmMfGWlqk9TUA.png?width=910&height=553",
+        "https://framerusercontent.com/images/LUgWt4SGEMvSZ7VsWrAuMqmoAE.png?width=820&height=504"
+      ],
+      "DISEÑAR EL CAMBIO": [
+        "https://framerusercontent.com/images/54zRLpQmbikue5T3vhe1T70JyA.png?width=493&height=336"
+      ],
+      "ENTENDER LA EXPERIENCIA": [],
+      "RENTIFY": [],
+      "SISTEMA MODULAR DE ORIENTACIÓN AEROPORTUARIA": [
+        "https://framerusercontent.com/images/RHTrrR2aSwOA2fAjX2NvrnFZ0.png?scale-down-to=512&width=2187&height=719"
+      ],
+      "UN SISTEMA, MÚLTIPLES ELEMENTOS": [
+        "https://framerusercontent.com/images/iLOAuwB5AnmY4lIPLBWbop4VQZk.png?width=775&height=538",
+        "https://framerusercontent.com/images/J8cGoTSlnEe4YKDaH3C4ecRX590.png?width=882&height=648",
+        "https://framerusercontent.com/images/IJUyGVJzAd4fnGQ1cioPcalEnT4.png?width=885&height=628",
+        "https://framerusercontent.com/images/4MSkTUtzdONIv1c7bzduzvEmI.png?width=852&height=565",
+        "https://framerusercontent.com/images/lvBIP5e7f0QiEIpLc6Hksd9Dgd0.png?width=946&height=577",
+        "https://framerusercontent.com/images/XNT6CBcq0dFQyjy3brLOVod9ESc.png?width=1024&height=640",
+        "https://framerusercontent.com/images/u5DSN5elMS8NckwQHgmRxZ3dp3U.png?width=322&height=601",
+        "https://framerusercontent.com/images/34SyowsRMoqdIZXPjGQVFr580s.png?width=480&height=390",
+        "https://framerusercontent.com/images/MUynb9QdbnuJtRVtnltnpRrh2k.png?width=280&height=594",
+        "https://framerusercontent.com/images/WPtiLHmwVud4tiVAcD7OHSQ9OvM.png?width=456&height=594",
+        "https://framerusercontent.com/images/iLOAuwB5AnmY4lIPLBWbop4VQZk.png?width=775&height=538",
+        "https://framerusercontent.com/images/J8cGoTSlnEe4YKDaH3C4ecRX590.png?width=882&height=648",
+        "https://framerusercontent.com/images/IJUyGVJzAd4fnGQ1cioPcalEnT4.png?width=885&height=628",
+        "https://framerusercontent.com/images/4MSkTUtzdONIv1c7bzduzvEmI.png?width=852&height=565",
+        "https://framerusercontent.com/images/lvBIP5e7f0QiEIpLc6Hksd9Dgd0.png?width=946&height=577",
+        "https://framerusercontent.com/images/XNT6CBcq0dFQyjy3brLOVod9ESc.png?width=1024&height=640",
+        "https://framerusercontent.com/images/u5DSN5elMS8NckwQHgmRxZ3dp3U.png?width=322&height=601",
+        "https://framerusercontent.com/images/34SyowsRMoqdIZXPjGQVFr580s.png?width=480&height=390",
+        "https://framerusercontent.com/images/MUynb9QdbnuJtRVtnltnpRrh2k.png?width=280&height=594",
+        "https://framerusercontent.com/images/WPtiLHmwVud4tiVAcD7OHSQ9OvM.png?width=456&height=594"
+      ]
+    },
+    "rentify": {
+      "ALQUILA UNA AFICIÓN. DESCUBRE UNA PASIÓN.": [
+        "https://framerusercontent.com/images/bBCblyZNvoWpo7vPLmFltpW2S9U.png?scale-down-to=512&width=2172&height=568"
+      ],
+      "CASA DEL LIBRO": [],
+      "CONVERTIR BARRERAS EN OPORTUNIDADES": [],
+      "DE LA IDEA A LA PANTALLA": [
+        "https://framerusercontent.com/images/gxFnPqnIq0Y3E8PTliPWSx8SQ.png?width=887&height=1774",
+        "https://framerusercontent.com/images/BGB0SwuEeKOlKXncxJFlHpUgE.png?width=887&height=1774",
+        "https://framerusercontent.com/images/Xw3BsyRawxRFIM0C1x8f1SHN8.png?width=887&height=1774",
+        "https://framerusercontent.com/images/iKJRtHLkvlWdikwChtt6JwrMk.png?width=887&height=1774",
+        "https://framerusercontent.com/images/5dHbQDUoQD0JRt2IcjaYPlGXvc.png?width=887&height=1774",
+        "https://framerusercontent.com/images/gxFnPqnIq0Y3E8PTliPWSx8SQ.png?width=887&height=1774",
+        "https://framerusercontent.com/images/BGB0SwuEeKOlKXncxJFlHpUgE.png?width=887&height=1774",
+        "https://framerusercontent.com/images/Xw3BsyRawxRFIM0C1x8f1SHN8.png?width=887&height=1774",
+        "https://framerusercontent.com/images/iKJRtHLkvlWdikwChtt6JwrMk.png?width=887&height=1774",
+        "https://framerusercontent.com/images/5dHbQDUoQD0JRt2IcjaYPlGXvc.png?width=887&height=1774"
+      ],
+      "ENTENDER ANTES DE DISEÑAR": [
+        "https://framerusercontent.com/images/PX8p6HZHLaNCX0BxXYifyjOWgWw.png?width=1104&height=646",
+        "https://framerusercontent.com/images/cKPAz7cTxT9b9ctD0gVi0PWsYjY.png?width=1486&height=975",
+        "https://framerusercontent.com/images/ctqPpmYd9W1xJk8b5xikBxRm2lQ.png?width=1248&height=736",
+        "https://framerusercontent.com/images/2AnJ5JgzjjhaGz61ZFiOHltGCwQ.png?width=1015&height=674"
+      ],
+      "RENTIFY APP": [
+        "https://framerusercontent.com/images/6JPkdblAaatJILxkmygP5TklA.png?width=1671&height=941"
+      ]
+    },
+    "casa-del-libro": {
+      "CASA DEL LIBRO": [
+        "https://framerusercontent.com/images/mcyd8UWGNdoc1QQ6lSSujiI918.png?width=1024&height=860"
+      ],
+      "DANDO VIDA A LA MARCA": [
+        "https://framerusercontent.com/images/ThavZ9hKCFNrehYxkIfIEpDcmM.png?width=1024&height=1024",
+        "https://framerusercontent.com/images/liGfFCFiYfAygHkS9oC3k57gWY.png?width=1024&height=1536",
+        "https://framerusercontent.com/images/g78014fwKhVTVYUCCcHNVZcuak.png?width=1024&height=1024",
+        "https://framerusercontent.com/images/5I4KTFXzrDIAG9U5neDZFoWvA.png?width=1024&height=1536",
+        "https://framerusercontent.com/images/vXS5povjMeltIS4PdeOG1slg.png?width=1024&height=1536",
+        "https://framerusercontent.com/images/dIfS21KoWcXQVcbwi1FabPNsWto.png?width=1024&height=1024",
+        "https://framerusercontent.com/images/Gc1iAEYmU9KMimrolaLoMKI5Mpc.png?width=1024&height=1024",
+        "https://framerusercontent.com/images/ThavZ9hKCFNrehYxkIfIEpDcmM.png?width=1024&height=1024",
+        "https://framerusercontent.com/images/liGfFCFiYfAygHkS9oC3k57gWY.png?width=1024&height=1536",
+        "https://framerusercontent.com/images/g78014fwKhVTVYUCCcHNVZcuak.png?width=1024&height=1024",
+        "https://framerusercontent.com/images/5I4KTFXzrDIAG9U5neDZFoWvA.png?width=1024&height=1536",
+        "https://framerusercontent.com/images/vXS5povjMeltIS4PdeOG1slg.png?width=1024&height=1536",
+        "https://framerusercontent.com/images/dIfS21KoWcXQVcbwi1FabPNsWto.png?width=1024&height=1024",
+        "https://framerusercontent.com/images/Gc1iAEYmU9KMimrolaLoMKI5Mpc.png?width=1024&height=1024"
+      ],
+      "LA LECTURA EVOLUCIONA. LA MARCA TAMBIÉN.": [],
+      "LA NUEVA IDENTIDAD VISUAL": [
+        "https://framerusercontent.com/images/QLv9lzDzNHffqfZbKyza54GEw.png?width=3508&height=2480",
+        "https://framerusercontent.com/images/ewt77qULNu2fwTWallqgcK2x2fo.png?width=512&height=512"
+      ],
+      "MÁS ALLÁ DE LOS LIBROS": [],
+      "SONORA": [],
+      "UNA NUEVA ETAPA PARA CASA DEL LIBRO": [
+        "https://framerusercontent.com/images/By45f1hsSsnv2zcJB8zdkmrMQM.png?scale-down-to=512&width=2172&height=724"
+      ]
+    },
+    "sonora": {
+      "DEL CONCEPTO AL PROTOTIPO": [
+        "https://framerusercontent.com/images/PesMfUwD3g2JvtivdtZrGxYSo6I.png?width=558&height=703",
+        "https://framerusercontent.com/images/Aio7xsitIT37y9vKjXP9IKGcRx4.png?width=376&height=468",
+        "https://framerusercontent.com/images/b2lcBQg9WycZF9VpMP2rgMPYM.png?width=402&height=559",
+        "https://framerusercontent.com/images/J8adyKzZ7iXU6LRN4bHiwRUcMZU.png?width=375&height=666",
+        "https://framerusercontent.com/images/wl7zMwjxdQUkb1YTc7mx5OMdE.png?width=375&height=666",
+        "https://framerusercontent.com/images/PesMfUwD3g2JvtivdtZrGxYSo6I.png?width=558&height=703",
+        "https://framerusercontent.com/images/Aio7xsitIT37y9vKjXP9IKGcRx4.png?width=376&height=468",
+        "https://framerusercontent.com/images/b2lcBQg9WycZF9VpMP2rgMPYM.png?width=402&height=559",
+        "https://framerusercontent.com/images/J8adyKzZ7iXU6LRN4bHiwRUcMZU.png?width=375&height=666",
+        "https://framerusercontent.com/images/wl7zMwjxdQUkb1YTc7mx5OMdE.png?width=375&height=666"
+      ],
+      "DISEÑAR PARA LA INCLUSIÓN - EN COLABORACIÓN CON LA ASOCIACIÓN ULERTUZ ": [
+        "https://framerusercontent.com/images/2lC1L82fX6a6yybAna8jGGRGM4.png?scale-down-to=512&width=2194&height=717"
+      ],
+      "JUGAR TAMBIÉN ES APRENDER": [
+        "https://framerusercontent.com/images/t9PRdZ9QIpiPGxfYiC38NTwYX0.png?width=2245&height=3179",
+        "https://framerusercontent.com/images/ZtNAImPcNz1G7pWvIz1grsv6jWQ.png?width=2245&height=3179",
+        "https://framerusercontent.com/images/dBy8QqWBIGrK6ViPYKzXe9K74A.png?width=2245&height=3179"
+      ],
+      "MOBILIARIO INFANTIL": [],
+      "OBSERVAR PARA ENTENDER": [],
+      "SONORA": [
+        "https://framerusercontent.com/images/3a08b0VQKx9ojKvhRo3zD3AgeI.png?width=1536&height=1024"
+      ]
+    },
+    "mobiliario-infantil": {
+      "APRENDER A TRAVÉS DEL TACTO": [],
+      "DE LA IDEA A LA REALIDAD": [
+        "https://framerusercontent.com/images/uRz1GlrPtpwMorOWIdKHHg0qfr8.png?width=957&height=636",
+        "https://framerusercontent.com/images/93kwl0fDVcgXXWTs1oNb4CgzUgw.png?width=589&height=496",
+        "https://framerusercontent.com/images/pldToM8dj0GNU8D99K2Vg2DMY.png?width=633&height=594",
+        "https://framerusercontent.com/images/fqPRBMdEXaQ0Xm4JImUJwsvgUM0.png?width=771&height=681",
+        "https://framerusercontent.com/images/AWLFb7jZAbqSV1839LeCWPESTn0.png?width=1536&height=1024",
+        "https://framerusercontent.com/images/VfXxDvZldL5oWQUIceUa1qg2iCU.png?width=489&height=538",
+        "https://framerusercontent.com/images/nKZH65Ye8p4XWs5RZxwuZ97D2Yc.png?width=463&height=547",
+        "https://framerusercontent.com/images/uRz1GlrPtpwMorOWIdKHHg0qfr8.png?width=957&height=636",
+        "https://framerusercontent.com/images/93kwl0fDVcgXXWTs1oNb4CgzUgw.png?width=589&height=496",
+        "https://framerusercontent.com/images/pldToM8dj0GNU8D99K2Vg2DMY.png?width=633&height=594",
+        "https://framerusercontent.com/images/fqPRBMdEXaQ0Xm4JImUJwsvgUM0.png?width=771&height=681",
+        "https://framerusercontent.com/images/AWLFb7jZAbqSV1839LeCWPESTn0.png?width=1536&height=1024",
+        "https://framerusercontent.com/images/VfXxDvZldL5oWQUIceUa1qg2iCU.png?width=489&height=538",
+        "https://framerusercontent.com/images/nKZH65Ye8p4XWs5RZxwuZ97D2Yc.png?width=463&height=547"
+      ],
+      "DISEÑAR PARA APRENDER JUGANDO - EN COLABORACIÓN CON IKEA": [
+        "https://framerusercontent.com/images/YOZ5wMJ0AhuvOGO9ferVLBvLYc.png?scale-down-to=512&width=2172&height=724"
+      ],
+      "MOBILIARIO INFANTIL": [
+        "https://framerusercontent.com/images/qRSdgXfobkLBCX2rg9caZj7BawM.png?width=1536&height=1024"
+      ],
+      "SOBRE MÍ": [],
+      "UN MOBILIARIO QUE CRECE CONTIGO": [
+        "https://framerusercontent.com/images/AWLFb7jZAbqSV1839LeCWPESTn0.png?width=1536&height=1024",
+        "https://framerusercontent.com/images/XSZqJ1CsNRl4O6ua1hE7nn6TnmM.png?width=1774&height=887",
+        "https://framerusercontent.com/images/8cd4n6z7c2OmCnZI03z9nGmVffQ.png?width=1536&height=1024"
+      ]
+    }
+  }
+}
