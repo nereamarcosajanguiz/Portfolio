@@ -263,14 +263,15 @@ footer a{white-space:nowrap}
  .cover-1 ~ .chapter .research .zoom:nth-child(even){justify-self:start;margin:0}
 }
 .reel{margin-inline:calc(-1 * var(--pad));--rail-height:min(28vw,48svh,520px)}
-.rail{margin-inline:auto;max-width:calc(var(--gallery-width,100%) + 2 * var(--pad));display:flex;align-items:center;gap:clamp(14px,1.65vw,34px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-inline:var(--pad);scroll-behavior:auto;scroll-padding-inline:var(--pad);overscroll-behavior-x:contain;cursor:grab}
+.rail{margin-inline:auto;display:flex;align-items:center;gap:clamp(14px,1.65vw,34px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-inline:var(--pad);scroll-behavior:auto;scroll-padding-inline:var(--pad);overscroll-behavior-x:contain;cursor:grab}
 .rail::-webkit-scrollbar{display:none}
-.rail .zoom{flex:none;margin:0}
+.rail.fits{padding-inline:0;cursor:auto;overflow:hidden;overflow:clip;overscroll-behavior-x:auto}
+.rail .zoom{flex:none;margin:0;max-width:none}
 .rail .zoom:first-child{margin-inline-start:auto}
 .rail .zoom:last-child{margin-inline-end:auto}
 .rail.dragging{user-select:none}
 .rail.dragging,.rail.dragging .zoom{cursor:grabbing}
-.rail .zoom img{height:var(--rail-height);max-height:none;max-width:none;width:auto}
+.rail .zoom img{height:var(--rail-height);max-height:none;max-width:none;width:calc(var(--rail-height) * var(--ratio))}
 .phones{--rail-height:min(40vw,62svh,660px)}
 /* Follow the bezel of each original Rentify mock-up, also in the full-size viewer. */
 :is(.phones [data-idx="6"] img,.viewer-in>img[data-phone="6"]){clip-path:inset(3.55% 5.65% 3.04% 5.85% round 14.8% / 7.4%)}
@@ -285,7 +286,7 @@ footer a{white-space:nowrap}
 .objects{--rail-height:min(23vw,37svh,395px)}
 .objects .zoom{display:grid;place-items:center;flex-basis:var(--rail-height);height:var(--rail-height)}
 .objects .zoom img{max-width:100%;max-height:var(--rail-height);height:auto;width:min(100%,var(--intrinsic),calc(var(--rail-height) * var(--ratio)))}
-.rail-controls{display:flex;align-items:center;gap:clamp(16px,2.3vw,40px);font-size:14px;margin:26px auto 0;width:min(calc(100% - 2 * var(--pad)),max(700px,var(--gallery-width,100%)))}
+.rail-controls{display:flex;align-items:center;gap:clamp(16px,2.3vw,40px);font-size:14px;margin:26px auto 0;width:calc(100% - 2 * var(--pad))}
 .rail-status{margin-right:auto;min-width:5.3em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#545459}
 .rail-hint{color:#525257}
 .rail-progress{height:3px;flex:1;background:#e8e8ed;position:relative;border-radius:4px;overflow:hidden}
@@ -419,4 +420,41 @@ footer a{white-space:nowrap}
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .opening{height:100svh;margin-bottom:0}.splash{position:relative}
  .portrait img,.cover img{transform:none}
+}
+/* Keep the label with its image when the grid reflows or the strip moves. */
+.media-caption{display:block;color:var(--ink);font-size:clamp(14px,1.12vw,18px);font-weight:550;line-height:1.35;letter-spacing:-.025em;text-align:center;padding-top:15px;text-wrap:balance}
+.media-caption .condition{color:var(--quiet);font-weight:400}
+.research .captioned,.compare .captioned{display:flex;flex-direction:column;justify-content:center;align-items:center;align-self:stretch}
+.research .captioned img,.compare .captioned img{flex:none}
+.cover-1 ~ .chapter .research{row-gap:clamp(32px,3.8vw,60px)}
+.media.compare{max-width:1120px;gap:clamp(20px,4vw,70px)}
+.media.compare .captioned{--photo-h:min(42svh,400px);width:100%}
+.media.compare img{width:min(100%,var(--intrinsic),calc(var(--photo-h) * var(--ratio)));height:auto}
+.compare .media-caption{padding-top:22px}
+.wide .captioned{width:calc(var(--rail-height) * var(--ratio));align-self:flex-start}
+.objects .zoom.captioned{height:auto;grid-template-rows:var(--rail-height) auto;align-self:flex-start}
+.objects .media-caption{width:100%;padding-top:8px}
+/* Three independent survey questions. The printed number is real text. */
+.survey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;max-width:1260px;margin:clamp(46px,6.1vw,96px) auto 0}
+.survey figure{display:flex;align-items:center;flex-direction:column;gap:clamp(18px,1.8vw,26px)}
+.survey-value{width:clamp(146px,14vw,212px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate;position:relative;font-size:clamp(32px,3vw,46px);font-weight:600;letter-spacing:-.065em;line-height:1}
+.survey-value:before,.survey-value:after{position:absolute;content:"";inset:0;border-radius:50%;z-index:-1;background:conic-gradient(var(--orange) var(--share),#eeeef0 0)}
+.survey-value:after{inset:6%;background:var(--paper)}
+.survey figcaption{font-size:clamp(16px,1.32vw,20px);color:#505054;line-height:1.42;letter-spacing:-.02em;text-wrap:balance;text-align:center;max-width:28ch}
+.finding{max-width:1520px;margin:clamp(44px,5vw,86px) auto 0}
+.finding p{margin-left:50%;max-width:43ch;color:var(--ink);font-size:clamp(20px,1.75vw,30px);letter-spacing:-.035em;line-height:1.36;text-wrap:pretty}
+.finding p:before{content:"";display:block;width:40px;height:3px;border-radius:4px;background:var(--orange);margin-bottom:17px}
+@media(max-width:700px){
+ .survey{grid-template-columns:1fr;gap:22px;margin-top:36px}
+ .survey figure{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,5vw,28px)}
+ .survey-value{width:clamp(90px,26vw,118px);font-size:clamp(20px,5.7vw,26px)}
+ .survey figcaption{text-align:left;text-wrap:pretty;max-width:none;line-height:1.38}
+ .finding p{margin-left:0;font-size:19px}
+ .media.compare{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .media.compare .captioned{display:grid;grid-template-rows:min(39vw,260px) auto;align-items:start}
+ .media.compare img{align-self:center;max-height:100%}
+ .compare .media-caption{padding-top:14px}
+ .wide .media-caption{padding-top:12px}
+ .wide .condition{display:block}
+ .wide .separator{display:none}
 }

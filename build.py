@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 import json
 from hashlib import sha256
 from PIL import Image
-from cases import cases
+from cases import cases, captions, airport_survey, takeaways
 D=Path(__file__).resolve().parent
 ref=json.loads((D/'content.json').read_text(encoding='utf-8'))
 def url(u):return '/assets/'+Path(urlparse(u).path).stem+'.webp'
@@ -101,15 +101,31 @@ def contact():
  <p class="pitch">{t('Actualmente busco prácticas en diseño UX/UI, producto digital e innovación :)','I’m currently looking for an internship in UX/UI design, digital product design and innovation :)')}</p>
  <div class="contact-links"><a href="mailto:{mail}"><span>EMAIL / {mail}</span></a><a href="{linkedin}" target="_blank" rel="noopener"><span>LINKEDIN / Nerea Marcos Ajanguiz</span></a></div></section>'''
 def zoom(p,index,label,eager=False):
- caption=esc(label)
+ caption=captions.get(p['key'],{}).get(index)
+ if caption:label=caption[lang]
+ subtitle=''
+ if caption:
+  subject,separator,qualifier=label.partition(' · ')
+  subtitle=f'<span class="media-caption">{esc(subject)}'
+  if separator:subtitle+=f'<span class="condition"><span class="separator">{esc(separator)}</span>{esc(qualifier)}</span>'
+  subtitle+='</span>'
  # Reserve the exact photo footprint before lazy images have downloaded.
  with Image.open(D/p['images'][index][1:]) as picture:
   w,h=picture.size
- return f'<button type="button" class="zoom" style="--intrinsic:{w}px;--ratio:{w}/{h}" aria-label="{t("Ampliar","Enlarge")}: {caption}" data-idx="{index}">{img(p["images"][index],label,eager)}</button>'
+ classes='zoom captioned' if caption else 'zoom'
+ return f'<button type="button" class="{classes}" style="--intrinsic:{w}px;--ratio:{w}/{h}" aria-label="{t("Ampliar","Enlarge")}: {esc(label)}" data-idx="{index}">{img(p["images"][index],label,eager)}{subtitle}</button>'
+
+def survey():
+ figures=''
+ for value,es,en in airport_survey:
+  percent=str(value).replace('.',t(',','.'))+t(' %','%')
+  figures+=f'<figure><span class="survey-value" style="--share:{value}%">{percent}</span> <figcaption>{esc(t(es,en))}</figcaption></figure>'
+ return f'<div class="media survey" role="group" aria-label="{t("Encuesta a 105 personas","Survey of 105 people")}">{figures}</div>'
+
 def media(p,kind,ids,label):
  photos=''.join(zoom(p,j,f'{label} · {i+1}') for i,j in enumerate(ids))
  if kind in ('solo','diptych','compare','research'):return f'<div class="media {kind}">{photos}</div>'
- return f'''<div class="media reel {kind}" role="region" aria-label="{esc(label)}"><div class="rail" tabindex="0">{photos}</div><div class="rail-controls"><span class="rail-hint">{t('Desliza para ver más','Swipe for more')}</span><span class="rail-progress" aria-hidden="true"><i></i></span><span class="rail-status">01 / {len(ids):02d}</span>
+ return f'''<div class="media reel {kind}" role="region" aria-label="{esc(label)}"><div class="rail">{photos}</div><div class="rail-controls" hidden><span class="rail-hint">{t('Desliza para ver más','Swipe for more')}</span><span class="rail-progress" aria-hidden="true"><i></i></span><span class="rail-status">01 / {len(ids):02d}</span>
  <button class="previous">{t('Anterior','Previous')}</button><button class="pause">{t('Pausar','Pause')}</button><button class="next">{t('Siguiente','Next')}</button></div></div>'''
 def process_mark(k):
  # The opening paragraph is context. The last two chapters, when present,
@@ -132,6 +148,9 @@ def detail(p,i):
   extra=' airport-change' if p['key']=='airport' and k==1 else ''
   body+=f'<section class="chapter{extra}" id="fase-{k+1}"><div class="story-row"><div class="chapter-heading">{process_mark(k)}<h2>{section[lang]}</h2></div><p>{copy[lang]}</p></div>'
   for kind,idx in blocks:body+=media(p,kind,idx,section[lang])
+  if k==0 and p['key']=='airport':body+=survey()
+  if k==0 and p['key'] in takeaways:
+   body+=f'<div class="finding"><p>{esc(takeaways[p["key"]][lang])}</p></div>'
   body+='</section>'
  body+=f'''</article><nav class="up-next" aria-label="{t('Navegación de proyectos','Project navigation')}"><a class="all-work" href="{home_link("proyectos")}"><i aria-hidden="true"></i>{t('Todos los proyectos','All projects')}</a><a href="{project(nxt)}"><small>{t('Siguiente proyecto','Next project')}</small><strong>{nxt['name'][lang]}</strong></a></nav>
  <dialog id="viewer" aria-label="{t("Imágenes del proyecto","Project images")}"><div class="viewer-in"><div class="viewer-head"><span>{title}</span><button class="close" aria-label="{t("Cerrar","Close")}" autofocus></button></div><img alt=""><div class="viewer-controls"><button class="previous">{t('Anterior','Previous')}</button><span aria-live="polite"></span><button class="next">{t('Siguiente','Next')}</button></div></div></dialog>'''
