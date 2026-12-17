@@ -66,7 +66,7 @@ captions={
  'rentify':{
   2:('User Persona', 'User Persona'),
   3:('Customer Journey Map', 'Customer Journey Map'),
-  4:('Mapa de ecosistema', 'Ecosystem Map'),
+  4:('Ecosystem Map', 'Ecosystem Map'),
   5:('Positive Practice Canvas', 'Positive Practice Canvas'),
  },
  'casa-del-libro':{

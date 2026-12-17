@@ -111,7 +111,7 @@ def process():
  for i,(label,heading,desc,example,j) in enumerate(phases):
   btns+=f'<button class="phase" id="phase{i}" aria-pressed="{str(not i).lower()}" aria-controls="detail{i}"><span class="gem">{diamond(i)}<span class="phase-word">{label}</span></span></button>'
   panels+=f'''<div class="phase-detail" id="detail{i}" aria-labelledby="phase{i}" {"" if not i else "hidden"}>
-   <div><h3>{esc(heading)}</h3><p>{esc(desc)}</p></div>
+   <h3>{esc(heading)}</h3><p>{esc(desc)}</p>
    <div class="phase-example"><p>{esc(example)}</p><a class="under" href="{project(cases[j])}#fase-{i+1}">{t("Ver proyecto","View project")}: {esc(cases[j]["name"][lang])}</a></div>
   </div>'''
  return f'''<section id="como-diseno" class="method screen"><div class="section-top"><h2>{t('Cómo diseño','My process')}</h2></div><div class="diamonds">{btns}</div><div class="phase-notes">{panels}</div></section>'''
@@ -119,6 +119,12 @@ def contact():
  return f'''<section class="contact" id="contacto"><p class="accent">{t('CONTACTO','CONTACT')}</p><h2>{t('¿Hablamos?','Let’s talk')}</h2>
  <p class="pitch">{t('Actualmente busco prácticas en diseño UX/UI, producto digital e innovación :)','I’m currently looking for an internship in UX/UI design, digital product design and innovation :)')}</p>
  <div class="contact-links"><a href="mailto:{mail}"><span>EMAIL / {mail}</span></a><a href="{linkedin}" target="_blank" rel="noopener"><span>LINKEDIN / Nerea Marcos Ajanguiz</span></a></div></section>'''
+# The five mock-ups have different outer margins. Frame the actual device,
+# not the exported canvas (left, top, width, height in source pixels).
+rentify_bounds={
+ 6:(52,63,785,1657), 7:(61,85,765,1626), 8:(63,87,761,1627),
+ 9:(73,130,739,1556), 10:(60,56,768,1668),
+}
 def zoom(p,index,label,eager=False):
  caption=captions.get(p['key'],{}).get(index)
  if caption:label=caption[lang]
@@ -137,6 +143,11 @@ def zoom(p,index,label,eager=False):
  if phone:
   w,h=790,1616
   visual=f'<span class="book-device">{visual}</span>'
+ elif p['key']=='rentify' and index in rentify_bounds:
+  x,y,bw,bh=rentify_bounds[index]
+  bounds=f'--x:{x};--y:{y};--bw:{bw};--bh:{bh};--iw:{w};--ih:{h}'
+  visual=f'<span class="rentify-device" style="{bounds}">{visual}</span>'
+  w,h=15,32
  classes='zoom captioned' if caption else 'zoom'
  return f'<button type="button" class="{classes}" style="--intrinsic:{w}px;--ratio:{w}/{h}" aria-label="{t("Ampliar","Enlarge")}: {esc(label)}" data-idx="{index}">{visual}{subtitle}</button>'
 
@@ -177,7 +188,7 @@ def detail(p,i):
   if k==0 and p['key'] in takeaways:
    body+=f'<div class="finding"><p>{esc(takeaways[p["key"]][lang])}</p></div>'
   body+='</section>'
- body+=f'''</article><nav class="up-next" aria-label="{t('Navegación de proyectos','Project navigation')}"><a class="all-work" href="{home_link("proyectos")}"><i aria-hidden="true"></i>{t('Todos los proyectos','All projects')}</a><a href="{project(nxt)}"><small>{t('Siguiente proyecto','Next project')}</small><strong>{nxt['name'][lang]}</strong></a></nav>
+ body+=f'''</article><nav class="up-next" aria-label="{t('Navegación de proyectos','Project navigation')}"><a class="all-work" href="{home_link("proyectos")}"><i aria-hidden="true"></i>{t('Todos los proyectos','All projects')}</a><a href="{project(nxt)}"><small>{t('Siguiente proyecto:','Next project:')}</small><strong>{nxt['name'][lang]}</strong></a></nav>
  <dialog id="viewer" aria-label="{t("Imágenes del proyecto","Project images")}"><div class="viewer-in"><div class="viewer-head"><span>{title}</span><button class="close" aria-label="{t("Cerrar","Close")}" autofocus></button></div><img alt=""><div class="viewer-controls"><button class="previous">{t('Anterior','Previous')}</button><span aria-live="polite"></span><button class="next">{t('Siguiente','Next')}</button></div></div></dialog>'''
  return body
 for lang in (0,1):

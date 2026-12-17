@@ -202,8 +202,29 @@
       if(scrollY<=1)draw();
     }));
   }
-  function renderScroll(){
+  // Scroll controls the arc only. Without JS or with reduced motion, show the final percentages.
+  const rings=all('.survey-value').map(el=>({
+    el,percent:parseFloat(el.style.getPropertyValue('--share')),fraction:0
+  }));
+  if(rings.length)reduce.addEventListener('change',queueScroll);
+  let lastSweepTime=0;
+  function renderScroll(now=performance.now()){
     scrollFrame=0;
+    // Keep the response consistent on both high-refresh and slower screens.
+    const elapsed=lastSweepTime?clamp(now-lastSweepTime,1,100):16;
+    lastSweepTime=now;
+    for(const ring of rings){
+      const rect=ring.el.getBoundingClientRect();
+      const distance=Math.min(innerHeight*.34,rect.height*1.7);
+      const target=reduce.matches?1:clamp((innerHeight-rect.top-rect.height*.06)/Math.max(1,distance));
+      const delta=target-ring.fraction;
+      if(!reduce.matches&&Math.abs(delta)>.001){
+        ring.fraction+=delta*(1-Math.exp(-elapsed/105));
+        queueScroll();
+      }else ring.fraction=target;
+      const sweep=(ring.percent*ring.fraction).toFixed(3)+'%';
+      if(ring.el.style.getPropertyValue('--sweep')!==sweep)ring.el.style.setProperty('--sweep',sweep);
+    }
     updateIndex();
     if(home){
       const box=photo.getBoundingClientRect();
@@ -246,7 +267,7 @@
         e.target.classList.add('shown');observer.unobserve(e.target);
       }
     },{rootMargin:'0px 0px -2% 0px'});
-    all('.intro-body,.section-top,.bio,.portrait,.diamonds,.about h2,.contact h2,.story-row,.media,.up-next').forEach(el=>{
+    all('.intro-body,.section-top,.bio,.portrait,.diamonds,.about h2,.contact h2,.story-row,.media:not(.survey),.up-next').forEach(el=>{
       el.classList.add('lift');observer.observe(el)
     });
   }
@@ -278,13 +299,13 @@
     const show=i=>{
       current=(i+images.length)%images.length;
       const photo=$('img',images[current]);
-      const device=photo.closest('.book-device');
-      const previousDevice=$('.book-viewport',viewer);
+      const device=photo.closest('.book-device,.rentify-device');
+      const previousDevice=$('.device-viewport',viewer);
       if(previousDevice)previousDevice.remove();
       large.hidden=Boolean(device);
       if(device){
         const viewport=document.createElement('div');
-        viewport.className='book-viewport';
+        viewport.className='device-viewport';
         viewport.append(device.cloneNode(true));
         $('img',viewport).loading='eager';
         large.after(viewport);
@@ -292,8 +313,6 @@
         large.src=photo.src;large.alt=photo.alt;
       }
       viewerTitle.textContent=$('.media-caption',images[current])?.textContent||projectTitle;
-      if(images[current].closest('.phones'))large.dataset.phone=images[current].dataset.idx;
-      else delete large.dataset.phone;
       $('.viewer-controls span',viewer).textContent=(current+1)+' / '+images.length;
       if(!viewer.open)viewer.showModal();
     };
