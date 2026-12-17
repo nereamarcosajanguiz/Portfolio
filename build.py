@@ -41,15 +41,15 @@ def chrome(p=None):
 <header><button type="button" class="menu-open" aria-label="{t('Abrir menú','Open menu')}" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" title="{t('Menú','Menu')}"><span class="menu-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="index" aria-hidden="true"><b>{'03' if p else '01'}</b><span> / 06</span></span></button>
 <a class="mini" aria-label="{t('Inicio','Home')}" href="{home_link('inicio')}">{logo() if p else signature()}</a>
 <nav class="locale" data-choice="{t('es','en')}" aria-label="{t('Idioma','Language')}"><a href="/{path}" lang="es" hreflang="es" aria-label="Español" {"aria-current=true" if not lang else ""}>ES</a><a href="/en/{path}" lang="en" hreflang="en" aria-label="English" {"aria-current=true" if lang else ""}>EN</a><span class="switch-thumb" aria-hidden="true"></span></nav></header>
-<dialog id="menu" aria-label="{t('Menú','Menu')}"><div class="menu-inner"><div class="menu-head"><button class="close" type="button" aria-label="{t('Cerrar menú','Close menu')}" autofocus></button></div><nav class="menu-items">{links}</nav><div class="menu-contact"><a href="mailto:{mail}">{mail}</a><a href="{linkedin}" target="_blank" rel="noopener">LinkedIn</a></div></div></dialog>'''
+<dialog id="menu" aria-label="{t('Menú','Menu')}"><div class="menu-inner"><div class="menu-head"><button class="close" type="button" aria-label="{t('Cerrar menú','Close menu')}" autofocus></button></div><nav class="menu-items">{links}</nav><div class="menu-contact">{contact_items()}</div></div></dialog>'''
 def asset(name):
  return '/'+name+'?v='+sha256((D/name).read_bytes()).hexdigest()[:10]
 
 def page(body,p=None):
  out=D/base.strip('/') if not p else D/project(p).strip('/')
  out.mkdir(exist_ok=True,parents=True)
- title=p['name'][lang]+' — Nerea Marcos' if p else 'Nerea Marcos Ajanguiz — '+t('Diseño industrial y UX','Industrial design & UX')
- desc=p['title'][lang] if p else t('Portfolio de Nerea Marcos. Diseño de producto, investigación y experiencia de usuario.','Nerea Marcos’ portfolio. Product design, research and user experience.')
+ title=p['name'][lang]+' — Nerea Marcos' if p else 'Nerea Marcos Ajanguiz — '+t('UX y diseño industrial','UX & Industrial Design')
+ desc=p['title'][lang] if p else t('Portfolio de Nerea Marcos. Investigación UX, diseño de productos y servicios digitales y diseño industrial.','Nerea Marcos’ portfolio. UX research, digital product and service design, and industrial design.')
  orbit=('<script defer src="'+asset('orbit.js')+'"></script>') if not p else ''
  html=f'''<!doctype html>
 <html lang="{t('es','en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
@@ -64,13 +64,13 @@ def page(body,p=None):
 def front():
  return f'''<section id="inicio" class="opening" aria-label="{t('Monograma de Nerea Marcos Ajanguiz','Nerea Marcos Ajanguiz monogram')}">
  <div class="splash">
- <div class="splash-foot"><div class="identity"><strong>Nerea Marcos Ajanguiz</strong><span>{t('Diseño industrial + UX','Industrial design + UX')}</span></div>
+ <div class="splash-foot"><div class="identity"><strong>Nerea Marcos Ajanguiz</strong><span>{t('UX + Diseño industrial','UX + Industrial Design')}</span></div>
  <button class="replay" type="button" aria-label="{t('Repetir animación del logo','Replay logo animation')}"><i class="repeat-icon"></i>{t('Repetir','Replay')}</button></div>
  </div></section>
  <section id="presentacion" class="intro screen">
  <div class="intro-body"><h1>Nerea Marcos Ajanguiz</h1>
- <div class="intro-summary"><p class="intro-copy">{t('Soy ingeniera en Diseño Industrial y estudio el Máster Oficial en Experiencia de Usuario en UDIT, Madrid.','I’m an industrial design engineer studying for a master’s in User Experience at UDIT in Madrid.')}</p>
- <p class="intro-copy">{t('Investigo cómo usamos los objetos, los espacios y las pantallas para diseñar experiencias más intuitivas.','I study how people use objects, spaces and screens to design more intuitive experiences.')}</p>
+ <div class="intro-summary"><p class="intro-copy">{t('Soy ingeniera en Diseño Industrial y curso el Máster Oficial en Experiencia de Usuario para el Diseño de Productos y Servicios Digitales en UDIT, Madrid.','I’m an industrial design engineer studying for a master’s in User Experience for Digital Product and Service Design at UDIT in Madrid.')}</p>
+ <p class="intro-copy">{t('Investigo cómo usamos las pantallas, los espacios y los objetos para diseñar experiencias más intuitivas.','I study how people use screens, spaces and objects to design more intuitive experiences.')}</p>
  <a href="#proyectos" class="go">{t('Ver proyectos','View projects')}</a></div></div></section>'''
 def media_button(cls,es,en):
  return f'<button type="button" class="{cls}" aria-label="{t(es,en)}"></button>'
@@ -100,7 +100,7 @@ def about():
  <div class="portrait-grid"><h2 class="about-title"><span>{t('Sobre','About')}</span> <span>{t('mí','me')}</span></h2>
  <div class="bio left"><h3>{t('De Bilbao a Madrid','From Bilbao to Madrid')}</h3><p>{t('Me formé en Ingeniería en Diseño Industrial en la Universidad de Deusto. Tras un Erasmus en Groningen, me mudé a Madrid para especializarme en UX en UDIT.','I studied Industrial Design Engineering at the University of Deusto. After an Erasmus semester in Groningen, I moved to Madrid to specialise in UX at UDIT.')}</p></div>
  <figure class="portrait"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="profile" clipPathUnits="objectBoundingBox"><path transform="scale(.0009765625 .001097695)" d="M84 911 Q86 893 115 881 L105 847 Q104 833 123 818 L127 807 Q118 799 120 787 Q120 765 135 751 Q115 720 127 675 Q138 632 168 576 Q184 524 204 528 L345 504 L355 309 Q357 119 438 58 Q471 28 507 44 Q545 21 603 69 Q682 130 702 280 Q716 369 718 459 L728 545 Q796 571 866 601 Q888 595 895 663 Q911 729 890 808 Q909 844 888 877 L879 911Z"/></clipPath></defs></svg>{img(portrait,'Nerea Marcos Ajanguiz')}</figure>
- <div class="bio right"><h3>{t('Del objeto a la pantalla','From objects to screens')}</h3><p>{t('Me interesa el momento en que alguien duda: qué camino tomar en un aeropuerto o dónde pulsar en una app. Ahí es donde empiezo a diseñar.','I’m interested in the moment someone hesitates: which way to go in an airport, or where to tap in an app. That’s where I start designing.')}</p></div>
+ <div class="bio right"><h3>{t('Entre lo físico y lo digital','Between physical and digital')}</h3><p>{t('Me interesa entender a las personas y transformar sus necesidades en soluciones útiles e intuitivas. Me especializo en investigación y diseño UX/UI, accesibilidad, arquitectura de la información, prototipado y validación de experiencias digitales.','I want to understand people and turn their needs into useful, intuitive designs. I’m specialising in UX research, UX/UI design, accessibility, information architecture, prototyping and testing digital experiences.')}</p></div>
  </div></section>'''
 def diamond(i):
  return f'''<svg viewBox="0 0 400 320" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="silver{i}" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#fafafa"/><stop offset="1" stop-color="#ebebee"/></linearGradient><path id="facet{i}" d="M26 137 L179 17 Q200 1 221 17 L374 137 Q403 160 374 183 L221 303 Q200 319 179 303 L26 183 Q-3 160 26 137Z"/></defs><use href="#facet{i}" fill="url(#silver{i})" stroke="#e8e8ea"/><use href="#facet{i}" class="tint"/></svg>'''
@@ -111,8 +111,8 @@ def process():
    t('Comprender antes de diseñar.','Understand before designing.'),
    t('Empiezo por observar qué hacen las personas y escuchar cómo cuentan su experiencia. Comparo lo que veo en sus recorridos con lo que me dicen en las entrevistas y encuestas. Así identifico dónde se repiten las dificultades y decido qué problema abordar.',
      'I start by observing what people do and listening to how they describe their experience. I compare what I see along their journey with what they tell me in interviews and surveys. That helps me spot recurring difficulties and decide which problem to tackle.'),
-   t('En el Aeropuerto de Bilbao comparé los recorridos que observé en la terminal con las respuestas de 105 personas. El 55,2 % prefería menos señales, pero más claras, durante las obras. Eso me llevó a fijarme en los puntos donde los pasajeros dudaban qué camino tomar.',
-     'At Bilbao Airport, I compared the routes I saw passengers take with 105 survey responses. During construction, 55.2% preferred fewer, clearer signs. That led me to look more closely at the points where passengers hesitated over which way to go.'),0),
+   t('En el Aeropuerto de Bilbao comparé los recorridos que observé en la terminal con las respuestas de más de 100 personas. El 55,2 % prefería menos señales, pero más claras, durante las obras. Eso me llevó a fijarme en los puntos donde los pasajeros dudaban qué camino tomar.',
+     'At Bilbao Airport, I compared the routes I saw passengers take with survey responses from more than 100 people. During construction, 55.2% preferred fewer, clearer signs. That led me to look more closely at the points where passengers hesitated over which way to go.'),0),
   (t('Idear','Ideate'),
    t('Explorar nuevas posibilidades.','Explore new possibilities.'),
    t('Convierto lo que he aprendido en preguntas de diseño. Para cada una dibujo varias alternativas y comparo cómo cambiaría la experiencia con cada opción. Combino las ideas que mejor responden a las necesidades de las personas y elijo cuáles merece la pena probar.',
@@ -123,8 +123,8 @@ def process():
    t('Convertir ideas en experiencias.','Turn ideas into experiences.'),
    t('Elijo el tipo de prototipo según lo que quiero comprobar. Una maqueta me permite probar cómo encajan las piezas y un prototipo navegable, ver dónde surgen dudas al usar una pantalla. Con cada prueba ajusto la propuesta y explico qué ha cambiado y por qué.',
      'I choose a prototype based on what I need to check. A scale model lets me test how parts fit together, while an interactive prototype helps me see where people hesitate on screen. After each test, I refine the design and explain what changed and why.'),
-   t('En el proyecto de mobiliario infantil con IKEA queríamos comprobar si la mesa se podía montar tal y como la habíamos dibujado. Pasamos del modelo 3D a una maqueta de madera para probar cada encastre y decidir qué pieza colocar primero.',
-     'For our children’s furniture project with IKEA, we wanted to know whether the table could be assembled as drawn. We went from a 3D model to a wooden scale model so we could test each joint and work out which piece had to go in first.'),4)]
+   t('En el proyecto de mobiliario infantil con IKEA queríamos comprobar si la mesa se podía montar tal y como la habíamos dibujado. Pasamos del modelo 3D a una maqueta de madera cortada a láser. Al montar la mesa a escala pudimos comprobar físicamente si las piezas encajaban.',
+     'For our children’s furniture project with IKEA, we wanted to know whether the table could be assembled as drawn. We went from a 3D model to a laser-cut wooden scale model. Assembling the table let us test how the joints fitted together.'),4)]
  btns=panels=''
  for i,(label,heading,desc,example,j) in enumerate(phases):
   btns+=f'<button class="phase" id="phase{i}" aria-pressed="{str(not i).lower()}" aria-controls="detail{i}"><span class="gem">{diamond(i)}<span class="phase-word">{label}</span></span></button>'
@@ -133,12 +133,15 @@ def process():
    <div class="phase-example"><p>{esc(example)}</p><a class="under" href="{project(cases[j])}#fase-{i+1}">{t("Ver proyecto","View project")}: {esc(cases[j]["name"][lang])}</a></div>
   </div>'''
  return f'''<section id="como-diseno" class="method screen"><div class="section-top"><h2>{t('Cómo diseño','My process')}</h2></div><div class="diamonds">{btns}</div><div class="phase-notes">{panels}</div></section>'''
+def contact_items():
+ return f'''<a href="mailto:{mail}" aria-label="Email: {mail}" title="{mail}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="M2.5 5.5 12 13l9.5-7.5"/></svg><span>{mail}</span></a>
+ <a href="{linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn: Nerea Marcos Ajanguiz" title="Nerea Marcos Ajanguiz"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4.45 9.4v10.2h3.1V9.4ZM6 4.25a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6Zm3.65 5.15v10.2h3.12v-5.06c0-1.42.29-2.67 1.97-2.67 1.65 0 1.69 1.48 1.69 2.76v4.97h3.13v-5.62c0-2.75-.58-4.84-3.79-4.84-1.55 0-2.6.84-3.03 1.68V9.4Z"/></svg><span>Nerea Marcos Ajanguiz</span></a>'''
+
 def contact():
  return f'''<section class="contact" id="contacto" aria-labelledby="contact-title"><div class="contact-body"><div class="contact-intro"><p class="accent">{t('CONTACTO','CONTACT')}</p><h2 id="contact-title">{t('¿Hablamos?','Let’s talk')}</h2>
  <p class="pitch">{t('Actualmente busco prácticas en diseño UX/UI, producto digital e innovación :)','I’m currently looking for an internship in UX/UI design, digital product design and innovation :)')}</p>
  </div><div class="contact-links">
- <a href="mailto:{mail}" aria-label="Email: {mail}" title="{mail}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="M2.5 5.5 12 13l9.5-7.5"/></svg>Email</a>
- <a href="{linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn: Nerea Marcos Ajanguiz" title="Nerea Marcos Ajanguiz"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4.45 9.4v10.2h3.1V9.4ZM6 4.25a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6Zm3.65 5.15v10.2h3.12v-5.06c0-1.42.29-2.67 1.97-2.67 1.65 0 1.69 1.48 1.69 2.76v4.97h3.13v-5.62c0-2.75-.58-4.84-3.79-4.84-1.55 0-2.6.84-3.03 1.68V9.4Z"/></svg>LinkedIn</a>
+ {contact_items()}
  </div></div></section>'''
 # The five mock-ups have different outer margins. Frame the actual device,
 # not the exported canvas (left, top, width, height in source pixels).
@@ -203,17 +206,22 @@ def survey():
  for value,es,en in airport_survey:
   percent=str(value).replace('.',t(',','.'))+t(' %','%')
   figures+=f'<figure><span class="survey-value" style="--share:{value}%">{percent}</span> <figcaption>{esc(t(es,en))}</figcaption></figure>'
- return f'<div class="media survey" role="group" aria-label="{t("Encuesta a 105 personas","Survey of 105 people")}">{figures}</div>'
+ return f'<div class="media survey" role="group" aria-label="{t("Encuesta a más de 100 personas","Survey of more than 100 people")}">{figures}</div>'
 
 def media(p,kind,ids,label):
  photos=''.join(zoom(p,j,f'{label} · {i+1}') for i,j in enumerate(ids))
  if kind in ('solo','diptych','compare','research'):return f'<div class="media {kind}">{photos}</div>'
  return f'''<div class="media reel {kind}" role="region" aria-label="{esc(label)}"><div class="rail">{photos}</div><div class="rail-controls" hidden>{transport()}</div></div>'''
-def process_mark(k):
- # The opening paragraph is context. The last two chapters, when present,
- # show different aspects of the same final phase.
- stage=min(k,2)
- name=t(('Descubrir','Idear','Validar'),('Discover','Ideate','Validate'))[stage]
+def process_mark(project_key,k):
+ # The extra chapter for Casa del Libro describes services in the ideation phase.
+ stage=(0,1,1,2)[k] if project_key=='casa-del-libro' else min(k,2)
+ outcomes={
+  'rentify':t('Prototipar y comunicar','Prototype and communicate'),
+  'casa-del-libro':t('Desarrollar y comunicar','Develop and communicate'),
+  'sonora':t('Desarrollar y prototipar','Develop and prototype'),
+  'mobiliario-infantil':t('Desarrollar y prototipar','Develop and prototype'),
+ }
+ name=(t('Descubrir','Discover'),t('Idear','Ideate'),outcomes.get(project_key,t('Validar','Validate')))[stage]
  label=t(f'Fase {stage+1} de 3: {name}',f'Phase {stage+1} of 3: {name}')
  marks=''.join('<i class="current"></i>' if j==stage else '<i></i>' for j in range(3))
  return f'<span class="process-mark" role="img" aria-label="{label}" title="{label}">{marks}</span>'
@@ -240,21 +248,30 @@ def tool_icons(p):
  return f'<div class="tool-icons" aria-hidden="true" style="--strip:{width:.5f}em">{icons}</div>'
 
 def finding(p):
- before,key,after=takeaways[p['key']][lang].split('**')
- return f'<div class="finding"><p>{esc(before)}<strong>{esc(key)}</strong>{esc(after)}</p></div>'
+ text=takeaways[p['key']][lang]
+ if '**' in text:
+  before,key,after=text.split('**')
+  copy=f'{esc(before)}<strong>{esc(key)}</strong>{esc(after)}'
+ else:
+  copy=esc(text)
+ return f'<div class="finding"><p>{copy}</p></div>'
+
+def paragraphs(text):
+ return ''.join(f'<p>{esc(part)}</p>' for part in text.split('\n\n'))
 
 def detail(p,i):
- title,cat,subtitle,desc=[p[k][lang] for k in ('name','cat','title','intro')]
+ title,subtitle,desc=[p[k][lang] for k in ('name','title','intro')]
+ cat=p.get('detail_cat',p['cat'])[lang]
  team=t('En equipo','Team project') if p['team'] else t('Individual','Individual project')
  prev=cases[(i-1)%len(cases)]
  nxt=cases[(i+1)%len(cases)]
  tools=p['tools']+(['','','',t(' · Impresión 3D',' · 3D printing'),t(' · Corte láser',' · Laser cutting')][i])
  body=f'''<article class="story" id="top"><div class="case-heading"><a class="under" href="{home_link("proyectos")}">{t("Todos los proyectos","All projects")}</a><div><h1>{title}</h1><p>{cat} &nbsp; / &nbsp; {p['year']}</p></div></div>
  <div class="cover cover-{i}">{zoom(p,0,title,True)}</div>
- <div class="story-row lead"><h2>{subtitle}</h2><div><p>{desc}</p><div class="metadata"><div>{team}<br>{tools}</div>{tool_icons(p)}</div></div></div>'''
+ <div class="story-row lead"><h2>{subtitle}</h2><div class="story-copy">{paragraphs(desc)}<div class="metadata"><div>{team}<br>{tools}</div>{tool_icons(p)}</div></div></div>'''
  for k,(section,copy,blocks) in enumerate(p['sections']):
   extra=' airport-change' if p['key']=='airport' and k==1 else ''
-  body+=f'<section class="chapter{extra}" id="fase-{k+1}"><div class="story-row"><div class="chapter-heading">{process_mark(k)}<h2>{section[lang]}</h2></div><p>{copy[lang]}</p></div>'
+  body+=f'<section class="chapter{extra}" id="fase-{k+1}"><div class="story-row"><div class="chapter-heading">{process_mark(p["key"],k)}<h2>{section[lang]}</h2></div><div class="story-copy">{paragraphs(copy[lang])}</div></div>'
   for kind,idx in blocks:body+=media(p,kind,idx,section[lang])
   if k==0 and p['key']=='airport':body+=survey()
   if k==0 and p['key'] in takeaways:

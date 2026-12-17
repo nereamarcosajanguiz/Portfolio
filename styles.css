@@ -215,14 +215,11 @@ footer{font-size:13px;letter-spacing:-.02em}
 .accent{display:flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.065em;font-weight:500}
 .accent:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--orange)}
 .pitch{max-width:34ch;font-size:clamp(17px,1.55vw,26px);line-height:1.46;letter-spacing:-.028em;text-wrap:pretty;color:#c2c2c7}
-.contact-links{display:flex;justify-self:start;align-items:center;gap:clamp(22px,2.4vw,36px);font-size:clamp(14px,1.15vw,17px)}
-.contact-links a{display:inline-flex;align-items:center;gap:.45em;min-height:44px;white-space:nowrap;letter-spacing:-.02em;font-weight:500;transition:transform .4s var(--ease),color .25s}
-.contact-links svg{width:1.13em;flex:none}
-.contact-links a:is(:hover,:focus-visible,:active){color:var(--orange);transform:scale(1.035)}
-.menu-contact a{display:block;width:fit-content;max-width:100%;transform-origin:left center}
-.menu-contact a{transition:transform .42s var(--ease),color .35s;padding-block:2px}
-.menu-contact a:is(:hover,:focus-visible,:active){color:var(--orange);transform:scale(1.045)}
-.menu-contact{column-gap:42px}
+.contact-links{display:flex;justify-self:start;align-items:center;flex-wrap:wrap;gap:0 clamp(25px,2.8vw,44px);max-width:100%;font-size:clamp(14px,1.15vw,17px)}
+.contact-links a,.menu-contact a{display:inline-flex;align-items:center;gap:.55em;min-height:44px;max-width:100%;overflow-wrap:anywhere;transform-origin:left center;letter-spacing:-.02em;font-weight:500;transition:transform .4s var(--ease),color .25s}
+.contact-links svg,.menu-contact svg{width:1.2em;flex:none}
+.contact-links a:is(:hover,:focus-visible,:active),.menu-contact a:is(:hover,:focus-visible,:active){color:var(--orange);transform:scale(1.035)}
+.menu-contact{column-gap:36px;row-gap:0}
 .home footer{border-top-color:#333;min-height:68px}
 .home header{background:none}
 .home header:before{position:absolute;content:"";inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,#fff 0%,#fffffff2 46%,#ffffffdf 70%,#fff0 100%);clip-path:inset(0 0 calc(100% - var(--cut,100%)) 0)}
@@ -261,6 +258,8 @@ footer a{white-space:nowrap}
 .story-row h2{font-size:clamp(28px,2.95vw,54px);line-height:1.15;letter-spacing:-.049em;text-wrap:balance}
 .story-row p,.survey figcaption,.finding p{color:#505054}
 .story-row p,.finding p{font-size:clamp(16.5px,1.48vw - 1.5px,23.5px);line-height:1.5;letter-spacing:-.021em;max-width:54ch;text-wrap:pretty}
+.story-copy{min-width:0}
+.story-copy p+p{margin-top:.85em}
 .lead p{color:var(--ink)}
 .metadata{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;padding-top:15px;border-top:1px solid var(--line);font-size:14px;color:var(--quiet)}
 .tool-icons{font-size:clamp(24px,2.44vw,39px);display:flex;align-items:center;flex:none;gap:.055em}
@@ -272,15 +271,21 @@ footer a{white-space:nowrap}
 .process-mark{display:flex;align-items:center;width:fit-content;gap:5px;height:16px;margin:0 0 14px 2px}
 .process-mark i{display:block;width:11px;height:11px;transform:rotate(45deg);border:1.35px solid #b9b9be;border-radius:2.5px}
 .process-mark .current{background:var(--orange);border-color:var(--orange)}
-@media(min-width:701px){.chapter .story-row>p{padding-top:30px}}
+@media(min-width:701px){.chapter .story-copy{padding-top:30px}}
 .media{margin-top:var(--media-space)}
 .solo,.diptych,.compare,.research{display:grid;justify-content:center;align-items:center;gap:clamp(14px,2vw,40px)}
 .solo{grid-template-columns:min(76%,880px)}
-.airport-change .solo{grid-template-columns:min(82%,400px)}
+/* Let the figure begin on the same axis as the chapter copy. */
+.airport-change .solo{grid-template-columns:min(88%,400px);justify-content:end;max-width:1520px;margin-inline:auto}
+@media(min-width:701px){
+ .airport-change .solo{grid-template-columns:40% minmax(0,1fr);column-gap:10%}
+ .airport-change .solo .zoom{grid-column:2;max-width:min(100%,400px);margin-inline:0;justify-self:start}
+}
+@media(min-width:701px) and (max-width:940px){.airport-change .solo{column-gap:6%}}
 .diptych,.research,.compare{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1240px;margin-inline:auto}
 :is(.diptych,.research,.compare) .zoom{--photo-h:min(49svh,560px)}
 /* Beyond books: keep the café and mobile side by side at equal height. */
-.cover-2 ~ .chapter .media.diptych{--pair-gap:clamp(18px,2.1vw,34px);display:flex;gap:var(--pair-gap);container-type:inline-size}
+.cover-2 ~ .chapter .media.diptych{--pair-gap:clamp(26px,3.2vw,52px);display:flex;gap:var(--pair-gap);container-type:inline-size}
 .cover-2 ~ .chapter .diptych .zoom{margin-inline:0;flex:0 1 auto;--photo-h:min(49svh,560px,calc((100cqw - var(--pair-gap)) * 1616 / 2406))}
 /* The last pair in Children's furniture meets at the centre, even on wide screens. */
 .cover-4 ~ .chapter .media.diptych{gap:clamp(10px,1vw,16px)}
@@ -378,7 +383,7 @@ footer a{white-space:nowrap}
  .locale a{min-width:39px}.menu-inner{padding:16px 6vw 22px}.menu-items{margin:clamp(35px,10svh,90px) 0 45px}
  #menu{width:calc(100vw - 16px);height:calc(100dvh - 16px)}
  .menu-items a{font-size:clamp(28px,min(8.7vw,7.5svh),50px);line-height:1.22;gap:12px}
- .menu-contact{flex-direction:column;gap:16px}.signature{width:min(56vw,86svh)}
+ .menu-contact,.contact-links{flex-direction:column;align-items:flex-start;gap:0}.signature{width:min(56vw,86svh)}
  .splash-foot{grid-template-columns:1fr auto;bottom:32px;align-items:center}
  .identity strong{font-size:14px}.identity span{font-size:13px}
  .index{padding-left:8px;margin-left:0;font-size:11px}.index span{display:none}
@@ -489,6 +494,7 @@ footer a{white-space:nowrap}
 .survey figcaption{font-size:clamp(16px,1.32vw - 1.5px,18.5px);line-height:1.42;letter-spacing:-.02em;text-wrap:balance;text-align:center;max-width:28ch}
 .finding{margin:var(--media-space) auto 0}
 .finding p{max-width:60ch;margin:auto;text-align:center;text-wrap:balance}
+.survey+.finding p{color:#202023;font-weight:400}
 .finding strong{font-weight:600;color:var(--ink);line-height:inherit}
 @media(max-width:700px){
  .survey{grid-template-columns:1fr;gap:22px}
