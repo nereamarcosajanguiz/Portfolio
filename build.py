@@ -1,6 +1,6 @@
 from pathlib import Path
 from html import escape as esc
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlencode
 import json
 from hashlib import sha256
 from PIL import Image
@@ -11,8 +11,12 @@ def url(u):return '/assets/'+Path(urlparse(u).path).stem+'.webp'
 for p in cases:
  p['images']=list(dict.fromkeys(url(i['src']) for i in ref['projectData'][p['key']]['imgs']))
  p['preview']=next(url(x['src']) for x in ref['home']['imgs'] if x['alt'] and p['name'][0].upper() in x['alt'].upper())
-# Figure 60 of Nerea's final degree project, preserved at the original resolution.
-next(p for p in cases if p['key']=='airport')['images'][2]='/assets/bilbao-modularidad.jpg'
+# Figures 60, 59 and 62 from Nerea's degree project, then two service concepts.
+airport=next(p for p in cases if p['key']=='airport')['images']
+airport[2]='/assets/bilbao-modularidad.jpg'
+airport.extend(['/assets/bilbao-senal.webp','/assets/bilbao-ruedas.webp'])
+books=next(p for p in cases if p['key']=='casa-del-libro')['images']
+books.extend(['/assets/casa-cafeteria.webp','/assets/casa-alquiler.webp'])
 portrait=url(ref['home']['imgs'][-1]['src'])
 mail='nerea.marcos@alumnos.udit.es'
 linkedin='https://www.linkedin.com/in/nerea-marcos-ajanguiz-a77078384'
@@ -100,7 +104,7 @@ def about():
  <div class="portrait-grid"><h2 class="about-title"><span>{t('Sobre','About')}</span> <span>{t('mí','me')}</span></h2>
  <div class="bio left"><h3>{t('De Bilbao a Madrid','From Bilbao to Madrid')}</h3><p>{t('Me formé en Ingeniería en Diseño Industrial en la Universidad de Deusto. Tras un Erasmus en Groningen, me mudé a Madrid para especializarme en UX en UDIT.','I studied Industrial Design Engineering at the University of Deusto. After an Erasmus semester in Groningen, I moved to Madrid to specialise in UX at UDIT.')}</p></div>
  <figure class="portrait"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="profile" clipPathUnits="objectBoundingBox"><path transform="scale(.0009765625 .001097695)" d="M84 911 Q86 893 115 881 L105 847 Q104 833 123 818 L127 807 Q118 799 120 787 Q120 765 135 751 Q115 720 127 675 Q138 632 168 576 Q184 524 204 528 L345 504 L355 309 Q357 119 438 58 Q471 28 507 44 Q545 21 603 69 Q682 130 702 280 Q716 369 718 459 L728 545 Q796 571 866 601 Q888 595 895 663 Q911 729 890 808 Q909 844 888 877 L879 911Z"/></clipPath></defs></svg>{img(portrait,'Nerea Marcos Ajanguiz')}</figure>
- <div class="bio right"><h3>{t('Entre lo físico y lo digital','Between physical and digital')}</h3><p>{t('Me interesa entender a las personas y transformar sus necesidades en soluciones útiles e intuitivas. Me especializo en investigación y diseño UX/UI, accesibilidad, arquitectura de la información, prototipado y validación de experiencias digitales.','I want to understand people and turn their needs into useful, intuitive designs. I’m specialising in UX research, UX/UI design, accessibility, information architecture, prototyping and testing digital experiences.')}</p></div>
+ <div class="bio right"><h3>{t('Del objeto a la pantalla','From objects to screens')}</h3><p>{t('Me interesa el momento en que alguien duda: qué camino tomar en un aeropuerto o dónde pulsar en una app. Ahí es donde empiezo a diseñar.','I’m interested in the moment someone hesitates: which way to go in an airport, or where to tap in an app. That’s where I start designing.')}</p></div>
  </div></section>'''
 def diamond(i):
  return f'''<svg viewBox="0 0 400 320" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="silver{i}" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#fafafa"/><stop offset="1" stop-color="#ebebee"/></linearGradient><path id="facet{i}" d="M26 137 L179 17 Q200 1 221 17 L374 137 Q403 160 374 183 L221 303 Q200 319 179 303 L26 183 Q-3 160 26 137Z"/></defs><use href="#facet{i}" fill="url(#silver{i})" stroke="#e8e8ea"/><use href="#facet{i}" class="tint"/></svg>'''
@@ -109,8 +113,8 @@ def process():
  phases=[
   (t('Descubrir','Discover'),
    t('Comprender antes de diseñar.','Understand before designing.'),
-   t('Empiezo por observar qué hacen las personas y escuchar cómo cuentan su experiencia. Comparo lo que veo en sus recorridos con lo que me dicen en las entrevistas y encuestas. Así identifico dónde se repiten las dificultades y decido qué problema abordar.',
-     'I start by observing what people do and listening to how they describe their experience. I compare what I see along their journey with what they tell me in interviews and surveys. That helps me spot recurring difficulties and decide which problem to tackle.'),
+   t('Empiezo por observar qué hacen las personas y escuchar cómo cuentan su experiencia. Comparo lo que observo con lo que me dicen en las entrevistas y encuestas. Así identifico dónde se repiten las dificultades y decido qué problema abordar.',
+     'I start by observing what people do and listening to how they describe their experience. I compare what I observe with what they tell me in interviews and surveys. That helps me spot recurring difficulties and decide which problem to tackle.'),
    t('En el Aeropuerto de Bilbao comparé los recorridos que observé en la terminal con las respuestas de más de 100 personas. El 55,2 % prefería menos señales, pero más claras, durante las obras. Eso me llevó a fijarme en los puntos donde los pasajeros dudaban qué camino tomar.',
      'At Bilbao Airport, I compared the routes I saw passengers take with survey responses from more than 100 people. During construction, 55.2% preferred fewer, clearer signs. That led me to look more closely at the points where passengers hesitated over which way to go.'),0),
   (t('Idear','Ideate'),
@@ -134,7 +138,14 @@ def process():
   </div>'''
  return f'''<section id="como-diseno" class="method screen"><div class="section-top"><h2>{t('Cómo diseño','My process')}</h2></div><div class="diamonds">{btns}</div><div class="phase-notes">{panels}</div></section>'''
 def contact_items():
- return f'''<a href="mailto:{mail}" aria-label="Email: {mail}" title="{mail}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="M2.5 5.5 12 13l9.5-7.5"/></svg><span>{mail}</span></a>
+ to=urlencode({'to':mail})
+ gmail='https://mail.google.com/mail/?view=cm&fs=1&'+to
+ outlook='https://outlook.live.com/mail/0/deeplink/compose?'+to
+ compose=t('Redactar en Gmail','Compose in Gmail')
+ options=t('Otras formas de enviar un correo','Other email options')
+ return f'''<div class="mail-action"><a href="{esc(gmail)}" target="_blank" rel="noopener noreferrer" aria-label="{compose}: {mail}" title="{compose}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="M2.5 5.5 12 13l9.5-7.5"/></svg><span>{mail}</span></a>
+ <details class="mail-options"><summary aria-label="{options}" title="{options}"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary>
+ <div class="mail-choices"><a href="{esc(gmail)}" target="_blank" rel="noopener noreferrer">Gmail</a><a href="{esc(outlook)}" target="_blank" rel="noopener noreferrer">Outlook</a><a href="mailto:{mail}">{t('App de correo','Default mail app')}</a></div></details></div>
  <a href="{linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn: Nerea Marcos Ajanguiz" title="Nerea Marcos Ajanguiz"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4.45 9.4v10.2h3.1V9.4ZM6 4.25a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6Zm3.65 5.15v10.2h3.12v-5.06c0-1.42.29-2.67 1.97-2.67 1.65 0 1.69 1.48 1.69 2.76v4.97h3.13v-5.62c0-2.75-.58-4.84-3.79-4.84-1.55 0-2.6.84-3.03 1.68V9.4Z"/></svg><span>Nerea Marcos Ajanguiz</span></a>'''
 
 def contact():
@@ -210,7 +221,7 @@ def survey():
 
 def media(p,kind,ids,label):
  photos=''.join(zoom(p,j,f'{label} · {i+1}') for i,j in enumerate(ids))
- if kind in ('solo','diptych','compare','research'):return f'<div class="media {kind}">{photos}</div>'
+ if kind in ('solo','diptych','compare','research','airport-details','service-scenes'):return f'<div class="media {kind}">{photos}</div>'
  return f'''<div class="media reel {kind}" role="region" aria-label="{esc(label)}"><div class="rail">{photos}</div><div class="rail-controls" hidden>{transport()}</div></div>'''
 def process_mark(project_key,k):
  # The extra chapter for Casa del Libro describes services in the ideation phase.
@@ -248,13 +259,7 @@ def tool_icons(p):
  return f'<div class="tool-icons" aria-hidden="true" style="--strip:{width:.5f}em">{icons}</div>'
 
 def finding(p):
- text=takeaways[p['key']][lang]
- if '**' in text:
-  before,key,after=text.split('**')
-  copy=f'{esc(before)}<strong>{esc(key)}</strong>{esc(after)}'
- else:
-  copy=esc(text)
- return f'<div class="finding"><p>{copy}</p></div>'
+ return f'<div class="finding"><p>{esc(takeaways[p["key"]][lang])}</p></div>'
 
 def paragraphs(text):
  return ''.join(f'<p>{esc(part)}</p>' for part in text.split('\n\n'))

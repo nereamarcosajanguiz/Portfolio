@@ -220,6 +220,16 @@ footer{font-size:13px;letter-spacing:-.02em}
 .contact-links svg,.menu-contact svg{width:1.2em;flex:none}
 .contact-links a:is(:hover,:focus-visible,:active),.menu-contact a:is(:hover,:focus-visible,:active){color:var(--orange);transform:scale(1.035)}
 .menu-contact{column-gap:36px;row-gap:0}
+.mail-action{display:inline-flex;position:relative;align-items:center;max-width:100%}
+.mail-action>a{min-width:0}
+.mail-options summary{display:grid;place-items:center;list-style:none;width:40px;height:44px;cursor:pointer;color:#bbb;transition:color .25s}
+.mail-options summary::-webkit-details-marker{display:none}
+.mail-options summary svg{width:15px;transition:transform .24s var(--ease)}
+.mail-options[open] summary svg{transform:rotate(180deg)}
+.mail-options[open] summary,.mail-options summary:is(:hover,:focus-visible){color:var(--orange)}
+.mail-choices{position:absolute;z-index:3;inset:auto 0 calc(100% + 4px) auto;display:grid;min-width:11em;padding:6px;border-radius:17px;background:#202021;border:1px solid #ffffff24;box-shadow:0 12px 40px #0005}
+.mail-action .mail-choices a{padding:0 14px;border-radius:11px;transform:none;font-size:14px}
+.mail-action .mail-choices a:is(:hover,:focus-visible){background:#ffffff0d;transform:none}
 .home footer{border-top-color:#333;min-height:68px}
 .home header{background:none}
 .home header:before{position:absolute;content:"";inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,#fff 0%,#fffffff2 46%,#ffffffdf 70%,#fff0 100%);clip-path:inset(0 0 calc(100% - var(--cut,100%)) 0)}
@@ -256,7 +266,7 @@ footer a{white-space:nowrap}
 }
 .story-row{display:grid;grid-template-columns:40% 1fr;gap:10%;align-items:start;max-width:1520px;margin:0 auto}
 .story-row h2{font-size:clamp(28px,2.95vw,54px);line-height:1.15;letter-spacing:-.049em;text-wrap:balance}
-.story-row p,.survey figcaption,.finding p{color:#505054}
+.story-row p,.survey figcaption{color:#505054}
 .story-row p,.finding p{font-size:clamp(16.5px,1.48vw - 1.5px,23.5px);line-height:1.5;letter-spacing:-.021em;max-width:54ch;text-wrap:pretty}
 .story-copy{min-width:0}
 .story-copy p+p{margin-top:.85em}
@@ -275,13 +285,16 @@ footer a{white-space:nowrap}
 .media{margin-top:var(--media-space)}
 .solo,.diptych,.compare,.research{display:grid;justify-content:center;align-items:center;gap:clamp(14px,2vw,40px)}
 .solo{grid-template-columns:min(76%,880px)}
-/* Let the figure begin on the same axis as the chapter copy. */
-.airport-change .solo{grid-template-columns:min(88%,400px);justify-content:end;max-width:1520px;margin-inline:auto}
-@media(min-width:701px){
- .airport-change .solo{grid-template-columns:40% minmax(0,1fr);column-gap:10%}
- .airport-change .solo .zoom{grid-column:2;max-width:min(100%,400px);margin-inline:0;justify-self:start}
+.airport-details,.service-scenes{display:grid;align-items:start;gap:clamp(20px,2.4vw,36px);margin-inline:auto}
+.airport-details{max-width:1040px;grid-template-columns:.6614fr 1.3393fr 1.467fr}
+.airport-details .zoom{--photo-h:275px}
+.service-scenes{max-width:1080px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-scenes .zoom{--photo-h:355px}
+@media(max-width:700px){
+ .airport-details{grid-template-columns:.6614fr 1.3393fr}
+ .airport-details .zoom:last-child{grid-column:1/-1}
+ .service-scenes{grid-template-columns:minmax(0,1fr)}
 }
-@media(min-width:701px) and (max-width:940px){.airport-change .solo{column-gap:6%}}
 .diptych,.research,.compare{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1240px;margin-inline:auto}
 :is(.diptych,.research,.compare) .zoom{--photo-h:min(49svh,560px)}
 /* Beyond books: keep the café and mobile side by side at equal height. */
@@ -493,9 +506,7 @@ footer a{white-space:nowrap}
 .survey-value:after{inset:6%;background:var(--paper)}
 .survey figcaption{font-size:clamp(16px,1.32vw - 1.5px,18.5px);line-height:1.42;letter-spacing:-.02em;text-wrap:balance;text-align:center;max-width:28ch}
 .finding{margin:var(--media-space) auto 0}
-.finding p{max-width:60ch;margin:auto;text-align:center;text-wrap:balance}
-.survey+.finding p{color:#202023;font-weight:400}
-.finding strong{font-weight:600;color:var(--ink);line-height:inherit}
+.finding p{max-width:60ch;margin:auto;text-align:center;text-wrap:balance;color:#202023;font-weight:400}
 @media(max-width:700px){
  .survey{grid-template-columns:1fr;gap:22px}
  .survey figure{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,5vw,28px)}

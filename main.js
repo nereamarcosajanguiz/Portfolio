@@ -27,6 +27,23 @@
     d.addEventListener('click',e=>{if(e.target===d)d.close()});
   });
   menu.addEventListener('close',()=>trigger.setAttribute('aria-expanded','false'));
+  // The address opens a ready-to-write draft even without a mailto handler.
+  const mailOptions=all('.mail-options');
+  function closeMailOptions(e){
+    for(const panel of mailOptions){
+      if(panel.open&&(!panel.contains(e.target)||(e.type==='click'&&e.target.closest('a'))))panel.open=false;
+    }
+  }
+  document.addEventListener('click',closeMailOptions);
+  document.addEventListener('focusin',closeMailOptions);
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    const panel=mailOptions.find(p=>p.open);
+    if(!panel)return;
+    e.preventDefault();
+    panel.open=false;
+    $('summary',panel).focus();
+  });
   // The language links still work without JS and when opened in another tab.
   const locale=$('.locale'),langs=all('a',locale),viewSwitch=$('.view-switch');
   const currentLang=document.documentElement.lang;
