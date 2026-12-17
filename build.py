@@ -34,7 +34,7 @@ def chrome(p=None):
  sections=[('inicio',t('Inicio','Home')),('presentacion',t('Presentación','Introduction')),('proyectos',t('Proyectos','Projects')),('sobre-mi',t('Sobre mí','About me')),('como-diseno',t('Cómo diseño','My process')),('contacto',t('Contacto','Contact'))]
  links=''.join(f'<a href="{home_link(ident)}" data-section="{ident}"><small>0{i}</small><span>{name}</span></a>' for i,(ident,name) in enumerate(sections,1))
  return f'''<a href="#main" class="skip">{t('Saltar al contenido','Skip to content')}</a>
-<header><button type="button" class="menu-open" aria-label="{t('Abrir menú','Open menu')}" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><i class="bars" aria-hidden="true"></i><span class="index" aria-hidden="true"><b>{'03' if p else '01'}</b><span> / 06</span></span></button>
+<header><button type="button" class="menu-open" aria-label="{t('Abrir menú','Open menu')}" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" title="{t('Menú','Menu')}"><span class="menu-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="index" aria-hidden="true"><b>{'03' if p else '01'}</b><span> / 06</span></span></button>
 <a class="mini" aria-label="{t('Inicio','Home')}" href="{home_link('inicio')}">{logo() if p else signature()}</a>
 <nav class="locale" data-choice="{t('es','en')}" aria-label="{t('Idioma','Language')}"><a href="/{path}" lang="es" hreflang="es" aria-label="Español" {"aria-current=true" if not lang else ""}>ES</a><a href="/en/{path}" lang="en" hreflang="en" aria-label="English" {"aria-current=true" if lang else ""}>EN</a><span class="switch-thumb" aria-hidden="true"></span></nav></header>
 <dialog id="menu" aria-label="{t('Menú','Menu')}"><div class="menu-inner"><div class="menu-head"><button class="close" type="button" aria-label="{t('Cerrar menú','Close menu')}" autofocus></button></div><nav class="menu-items">{links}</nav><div class="menu-contact"><a href="mailto:{mail}">{mail}</a><a href="{linkedin}" target="_blank" rel="noopener">LinkedIn</a></div></div></dialog>'''
@@ -133,8 +133,8 @@ def contact():
  return f'''<section class="contact" id="contacto" aria-labelledby="contact-title"><div class="contact-body"><div class="contact-intro"><p class="accent">{t('CONTACTO','CONTACT')}</p><h2 id="contact-title">{t('¿Hablamos?','Let’s talk')}</h2>
  <p class="pitch">{t('Actualmente busco prácticas en diseño UX/UI, producto digital e innovación :)','I’m currently looking for an internship in UX/UI design, digital product design and innovation :)')}</p>
  </div><div class="contact-links">
- <a href="mailto:{mail}"><small>Email</small><span>{mail}</span></a>
- <a href="{linkedin}" target="_blank" rel="noopener"><small>LinkedIn</small><span>Nerea Marcos Ajanguiz</span></a>
+ <a href="mailto:{mail}" aria-label="Email: {mail}" title="{mail}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="M2.5 5.5 12 13l9.5-7.5"/></svg>Email</a>
+ <a href="{linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn: Nerea Marcos Ajanguiz" title="Nerea Marcos Ajanguiz"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4.45 9.4v10.2h3.1V9.4ZM6 4.25a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6Zm3.65 5.15v10.2h3.12v-5.06c0-1.42.29-2.67 1.97-2.67 1.65 0 1.69 1.48 1.69 2.76v4.97h3.13v-5.62c0-2.75-.58-4.84-3.79-4.84-1.55 0-2.6.84-3.03 1.68V9.4Z"/></svg>LinkedIn</a>
  </div></div></section>'''
 # The five mock-ups have different outer margins. Frame the actual device,
 # not the exported canvas (left, top, width, height in source pixels).
