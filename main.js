@@ -321,7 +321,7 @@
     const show=i=>{
       current=(i+images.length)%images.length;
       const photo=$('img',images[current]);
-      const device=photo.closest('.book-device,.rentify-device,.sonora-render,.airport-layout');
+      const device=photo.closest('.book-device,.rentify-device,.rentify-cover,.sonora-render,.airport-layout');
       const previousDevice=$('.device-viewport',viewer);
       if(previousDevice)previousDevice.remove();
       large.hidden=Boolean(device);

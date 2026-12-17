@@ -21,9 +21,13 @@ stroke='M36 263 V69 C36 29 78 24 104 54 L268 246 C294 276 333 266 333 225 V68 C3
 def logo(cls=''):
  return f'<svg class="{cls}" viewBox="0 0 1080 300" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="{stroke}" stroke="currentColor" stroke-width="71" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>'
 (D/'assets/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="#ff5825" rx="150"/><path transform="translate(55 410) scale(.9)" fill="none" stroke="#111" stroke-width="78" stroke-linecap="round" d="'+stroke+'"/></svg>')
+rentify_cover=next(p['images'][0] for p in cases if p['key']=='rentify')
 def img(src,alt='',eager=False):
  w,h=Image.open(D/src[1:]).size
- return f'<img src="{src}" alt="{esc(alt)}" width="{w}" height="{h}" decoding="async" loading="{"eager" if eager else "lazy"}" draggable="false">'
+ picture=f'<img src="{src}" alt="{esc(alt)}" width="{w}" height="{h}" decoding="async" loading="{"eager" if eager else "lazy"}" draggable="false">'
+ if src==rentify_cover:
+  return f'<span class="rentify-cover">{picture}</span>'
+ return picture
 def t(es,en):return (es,en)[lang]
 def project(p):return base+'proyectos/'+p['slug']+'/'
 def home_link(ident):return base+'#'+ident
@@ -64,7 +68,7 @@ def front():
  <button class="replay" type="button" aria-label="{t('Repetir animación del logo','Replay logo animation')}"><i class="repeat-icon"></i>{t('Repetir','Replay')}</button></div>
  </div></section>
  <section id="presentacion" class="intro screen">
- <div class="intro-body"><p class="hello">{t('Hola, soy','Hi, I’m')}</p><h1>Nerea Marcos Ajanguiz</h1>
+ <div class="intro-body"><h1>Nerea Marcos Ajanguiz</h1>
  <div class="intro-summary"><p class="intro-copy">{t('Soy ingeniera en Diseño Industrial y estudio el Máster Oficial en Experiencia de Usuario en UDIT, Madrid.','I’m an industrial design engineer studying for a master’s in User Experience at UDIT in Madrid.')}</p>
  <p class="intro-copy">{t('Investigo cómo usamos los objetos, los espacios y las pantallas para diseñar experiencias más intuitivas.','I study how people use objects, spaces and screens to design more intuitive experiences.')}</p>
  <a href="#proyectos" class="go">{t('Ver proyectos','View projects')}</a></div></div></section>'''
@@ -107,20 +111,20 @@ def process():
    t('Comprender antes de diseñar.','Understand before designing.'),
    t('Empiezo por observar qué hacen las personas y escuchar cómo cuentan su experiencia. Comparo lo que veo en sus recorridos con lo que me dicen en las entrevistas y encuestas. Así identifico dónde se repiten las dificultades y decido qué problema abordar.',
      'I start by observing what people do and listening to how they describe their experience. I compare what I see along their journey with what they tell me in interviews and surveys. That helps me spot recurring difficulties and decide which problem to tackle.'),
-   t('Para el Aeropuerto de Bilbao, analicé 105 respuestas. Encontrar la salida y conectar con otros transportes generaba más dudas que localizar la puerta de embarque.',
-     'For Bilbao Airport, I analysed 105 survey responses. More people reported difficulty finding the exit and onward transport than finding their boarding gate.'),0),
+   t('En el Aeropuerto de Bilbao comparé los recorridos que observé en la terminal con las respuestas de 105 personas. El 55,2 % prefería menos señales, pero más claras, durante las obras. Eso me llevó a fijarme en los puntos donde los pasajeros dudaban qué camino tomar.',
+     'At Bilbao Airport, I compared the routes I saw passengers take with 105 survey responses. During construction, 55.2% preferred fewer, clearer signs. That led me to look more closely at the points where passengers hesitated over which way to go.'),0),
   (t('Idear','Ideate'),
    t('Explorar nuevas posibilidades.','Explore new possibilities.'),
    t('Convierto lo que he aprendido en preguntas de diseño. Para cada una dibujo varias alternativas y comparo cómo cambiaría la experiencia con cada opción. Combino las ideas que mejor responden a las necesidades de las personas y elijo cuáles merece la pena probar.',
      'I turn what I’ve learned into design questions. For each one, I sketch several alternatives and compare how each would change the experience. I combine the ideas that best address people’s needs and choose which ones to test.'),
-   t('En Rentify, las entrevistas revelaron que el coste del material no era la única barrera. Para quienes no sabían cómo empezar, propuse combinar el alquiler con tutoriales gratuitos y acceso a profesionales.',
-     'In Rentify, interviews showed that the cost of equipment was only one barrier. To help beginners get started, I proposed pairing rentals with free tutorials and access to experts.'),1),
+   t('En Rentify me pregunté: si alguien alquila un kit de pintura por primera vez, ¿cómo le ayudo a dar la primera pincelada? Pensé en dos formas de aprender: seguir un tutorial a su ritmo o pedir ayuda a un profesional. Decidí ofrecer ambas junto al alquiler.',
+     'For Rentify, I asked myself how I could help someone renting a painting kit make their first brushstroke. I considered two ways to learn: following a tutorial at their own pace or asking an instructor for help. I chose to offer both with the rental.'),1),
   (t('Validar','Validate'),
    t('Convertir ideas en experiencias.','Turn ideas into experiences.'),
    t('Elijo el tipo de prototipo según lo que quiero comprobar. Una maqueta me permite probar cómo encajan las piezas y un prototipo navegable, ver dónde surgen dudas al usar una pantalla. Con cada prueba ajusto la propuesta y explico qué ha cambiado y por qué.',
      'I choose a prototype based on what I need to check. A scale model lets me test how parts fit together, while an interactive prototype helps me see where people hesitate on screen. After each test, I refine the design and explain what changed and why.'),
-   t('En el proyecto de mobiliario infantil con IKEA, construimos una maqueta de la mesa con madera de 5 mm cortada a láser. Al montarla comprobamos cómo encajaban las piezas y en qué orden había que unirlas.',
-     'For our children’s furniture project with IKEA, we built a scale model of the table using 5 mm laser-cut wood. Assembling it let us check the joints and the order in which the pieces needed to fit together.'),4)]
+   t('En el proyecto de mobiliario infantil con IKEA queríamos comprobar si la mesa se podía montar tal y como la habíamos dibujado. Pasamos del modelo 3D a una maqueta de madera para probar cada encastre y decidir qué pieza colocar primero.',
+     'For our children’s furniture project with IKEA, we wanted to know whether the table could be assembled as drawn. We went from a 3D model to a wooden scale model so we could test each joint and work out which piece had to go in first.'),4)]
  btns=panels=''
  for i,(label,heading,desc,example,j) in enumerate(phases):
   btns+=f'<button class="phase" id="phase{i}" aria-pressed="{str(not i).lower()}" aria-controls="detail{i}"><span class="gem">{diamond(i)}<span class="phase-word">{label}</span></span></button>'
@@ -141,6 +145,14 @@ def contact():
 rentify_bounds={
  6:(52,63,785,1657), 7:(61,85,765,1626), 8:(63,87,761,1627),
  9:(73,130,739,1556), 10:(60,56,768,1668),
+}
+# Only the active tab changes across the five Spanish prototype screens.
+rentify_screens={
+ 6:('orders','Mis pedidos','My orders'),
+ 7:('home','Inicio y tutoriales','Home and tutorials'),
+ 8:('profile','Mi perfil','My profile'),
+ 9:('explore','Explorar','Explore'),
+ 10:('explore','Explorar: kit de pintura','Explore: painting kit'),
 }
 # Source bounds of the visible Sonora prototypes (left, top, width, height).
 # Preserve their proportions, including the exploded views.
@@ -164,6 +176,9 @@ def zoom(p,index,label,eager=False):
  if phone:label=t('Lecturas Ocultas en el móvil','Lecturas Ocultas on mobile')
  if p['key']=='airport' and index==2:
   label=t('Seis configuraciones de mobiliario modular','Six modular furniture layouts')
+ if p['key']=='rentify' and index in rentify_screens:
+  tab,es,en=rentify_screens[index]
+  label=t(es,en)
  visual=img(p['images'][index],label,eager)
  if phone:
   w,h=790,1616
@@ -171,7 +186,7 @@ def zoom(p,index,label,eager=False):
  elif p['key']=='rentify' and index in rentify_bounds:
   x,y,bw,bh=rentify_bounds[index]
   bounds=f'--x:{x};--y:{y};--bw:{bw};--bh:{bh};--iw:{w};--ih:{h}'
-  visual=f'<span class="rentify-device" style="{bounds}">{visual}</span>'
+  visual=f'<span class="rentify-device" data-tab="{tab}" data-screen="{index}" style="{bounds}">{visual}<span class="rentify-tabs" aria-hidden="true"></span></span>'
   w,h=15,32
  elif p['key']=='airport' and index==2:
   w,h=1332,908
@@ -231,7 +246,8 @@ def finding(p):
 def detail(p,i):
  title,cat,subtitle,desc=[p[k][lang] for k in ('name','cat','title','intro')]
  team=t('En equipo','Team project') if p['team'] else t('Individual','Individual project')
- nxt=cases[(i+1)%5]
+ prev=cases[(i-1)%len(cases)]
+ nxt=cases[(i+1)%len(cases)]
  tools=p['tools']+(['','','',t(' · Impresión 3D',' · 3D printing'),t(' · Corte láser',' · Laser cutting')][i])
  body=f'''<article class="story" id="top"><div class="case-heading"><a class="under" href="{home_link("proyectos")}">{t("Todos los proyectos","All projects")}</a><div><h1>{title}</h1><p>{cat} &nbsp; / &nbsp; {p['year']}</p></div></div>
  <div class="cover cover-{i}">{zoom(p,0,title,True)}</div>
@@ -244,7 +260,10 @@ def detail(p,i):
   if k==0 and p['key'] in takeaways:
    body+=finding(p)
   body+='</section>'
- body+=f'''</article><nav class="up-next" aria-label="{t('Navegación de proyectos','Project navigation')}"><a class="all-work" href="{home_link("proyectos")}"><i aria-hidden="true"></i>{t('Todos los proyectos','All projects')}</a><a href="{project(nxt)}"><small>{t('Siguiente proyecto:','Next project:')}</small><strong>{nxt['name'][lang]}</strong></a></nav>
+ body+=f'''</article><nav class="up-next" aria-label="{t('Navegación de proyectos','Project navigation')}">
+ <a class="case-link prev-project" href="{project(prev)}" rel="prev"><small><span aria-hidden="true">←</span> {t('Proyecto anterior:','Previous project:')}</small><strong>{prev['name'][lang]}</strong></a>
+ <a class="all-work" href="{home_link("proyectos")}" aria-label="{t('Todos los proyectos','All projects')}" title="{t('Todos los proyectos','All projects')}"><i aria-hidden="true"></i><span>{t('Todos los proyectos','All projects')}</span></a>
+ <a class="case-link next-project" href="{project(nxt)}" rel="next"><small>{t('Siguiente proyecto:','Next project:')}</small><strong>{nxt['name'][lang]}</strong></a></nav>
  <dialog id="viewer" aria-label="{t("Imágenes del proyecto","Project images")}"><div class="viewer-in"><div class="viewer-head"><span>{title}</span><button class="close" aria-label="{t("Cerrar","Close")}" autofocus></button></div><img alt=""><div class="viewer-controls">{media_button('previous','Imagen anterior','Previous image')}<span aria-live="polite"></span>{media_button('next','Imagen siguiente','Next image')}</div></div></dialog>'''
  return body
 for lang in (0,1):
