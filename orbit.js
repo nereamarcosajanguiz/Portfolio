@@ -120,9 +120,8 @@
   }
   function updatePlay(){
     play.hidden=reduce.matches;
-    play.setAttribute('aria-pressed',String(paused));
+    play.classList.toggle('is-paused',paused);
     play.setAttribute('aria-label',paused?phrase('Reanudar giro automático','Resume rotation'):phrase('Pausar giro automático','Pause rotation'));
-    play.textContent=paused?phrase('Reanudar','Resume'):phrase('Pausar','Pause');
   }
   play.addEventListener('click',()=>{
     paused=!paused;

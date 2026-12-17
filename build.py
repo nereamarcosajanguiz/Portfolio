@@ -11,6 +11,8 @@ def url(u):return '/assets/'+Path(urlparse(u).path).stem+'.webp'
 for p in cases:
  p['images']=list(dict.fromkeys(url(i['src']) for i in ref['projectData'][p['key']]['imgs']))
  p['preview']=next(url(x['src']) for x in ref['home']['imgs'] if x['alt'] and p['name'][0].upper() in x['alt'].upper())
+# Figure 60 of Nerea's final degree project, preserved at the original resolution.
+next(p for p in cases if p['key']=='airport')['images'][2]='/assets/bilbao-modularidad.jpg'
 portrait=url(ref['home']['imgs'][-1]['src'])
 mail='nerea.marcos@alumnos.udit.es'
 linkedin='https://www.linkedin.com/in/nerea-marcos-ajanguiz-a77078384'
@@ -32,10 +34,10 @@ def chrome(p=None):
  sections=[('inicio',t('Inicio','Home')),('presentacion',t('Presentación','Introduction')),('proyectos',t('Proyectos','Projects')),('sobre-mi',t('Sobre mí','About me')),('como-diseno',t('Cómo diseño','My process')),('contacto',t('Contacto','Contact'))]
  links=''.join(f'<a href="{home_link(ident)}" data-section="{ident}"><small>0{i}</small><span>{name}</span></a>' for i,(ident,name) in enumerate(sections,1))
  return f'''<a href="#main" class="skip">{t('Saltar al contenido','Skip to content')}</a>
-<header><button type="button" class="menu-open" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><i class="bars"></i>{t('Menú','Menu')}<span class="index" aria-hidden="true"><b>{'03' if p else '01'}</b><span> / 06</span></span></button>
+<header><button type="button" class="menu-open" aria-label="{t('Abrir menú','Open menu')}" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><i class="bars" aria-hidden="true"></i><span class="index" aria-hidden="true"><b>{'03' if p else '01'}</b><span> / 06</span></span></button>
 <a class="mini" aria-label="{t('Inicio','Home')}" href="{home_link('inicio')}">{logo() if p else signature()}</a>
-<nav class="locale" aria-label="{t('Idioma','Language')}"><a href="/{path}" lang="es" hreflang="es" aria-label="Español" {"aria-current=true" if not lang else ""}>ES</a><span>/</span><a href="/en/{path}" lang="en" hreflang="en" aria-label="English" {"aria-current=true" if lang else ""}>EN</a></nav></header>
-<dialog id="menu" aria-label="{t('Menú','Menu')}"><div class="menu-inner"><div class="menu-head"><span>{t('MENÚ','MENU')}</span><button class="close" type="button" aria-label="{t('Cerrar menú','Close menu')}" autofocus></button></div><nav class="menu-items">{links}</nav><div class="menu-contact"><a href="mailto:{mail}">{mail}</a><a href="{linkedin}" target="_blank" rel="noopener">LinkedIn</a></div></div></dialog>'''
+<nav class="locale" aria-label="{t('Idioma','Language')}"><a href="/{path}" lang="es" hreflang="es" aria-label="Español" {"aria-current=true" if not lang else ""}>ES</a><a href="/en/{path}" lang="en" hreflang="en" aria-label="English" {"aria-current=true" if lang else ""}>EN</a></nav></header>
+<dialog id="menu" aria-label="{t('Menú','Menu')}"><div class="menu-inner"><div class="menu-head"><button class="close" type="button" aria-label="{t('Cerrar menú','Close menu')}" autofocus></button></div><nav class="menu-items">{links}</nav><div class="menu-contact"><a href="mailto:{mail}">{mail}</a><a href="{linkedin}" target="_blank" rel="noopener">LinkedIn</a></div></div></dialog>'''
 def asset(name):
  return '/'+name+'?v='+sha256((D/name).read_bytes()).hexdigest()[:10]
 
@@ -44,9 +46,10 @@ def page(body,p=None):
  out.mkdir(exist_ok=True,parents=True)
  title=p['name'][lang]+' — Nerea Marcos' if p else 'Nerea Marcos Ajanguiz — '+t('Diseño industrial y UX','Industrial design & UX')
  desc=p['title'][lang] if p else t('Portfolio de Nerea Marcos. Diseño de producto, investigación y experiencia de usuario.','Nerea Marcos’ portfolio. Product design, research and user experience.')
+ orbit=('<script defer src="'+asset('orbit.js')+'"></script>') if not p else ''
  html=f'''<!doctype html>
 <html lang="{t('es','en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
-<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="icon" href="/assets/favicon.svg"><link rel="preload" href="/assets/inter-bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{asset('styles.css')}"><script defer src="{asset('main.js')}"></script>{'<script defer src="/orbit.js"></script>' if not p else ''}</head>
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="icon" href="/assets/favicon.svg"><link rel="preload" href="/assets/inter-bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{asset('styles.css')}"><script defer src="{asset('main.js')}"></script>{orbit}</head>
 <body class="{'case' if p else 'home'}">{chrome(p)}<main id="main">{body}</main>
 <footer><span>Nerea Marcos Ajanguiz © 2026 / {t("Diseño en proceso constante.","Design in progress.")}</span><a href="#{('top' if p else 'inicio')}">{t('Volver arriba','Back to top')}</a></footer></body></html>'''
  # Root-relative links would escape the /Portfolio/ prefix on GitHub Pages.
@@ -65,6 +68,17 @@ def front():
  <div class="intro-summary"><p class="intro-copy">{t('Soy ingeniera en Diseño Industrial y estudio el Máster Oficial en Experiencia de Usuario en UDIT, Madrid.','I’m an industrial design engineer studying for a master’s in User Experience at UDIT in Madrid.')}</p>
  <p class="intro-copy">{t('Investigo cómo usamos los objetos, los espacios y las pantallas para diseñar experiencias más intuitivas.','I study how people use objects, spaces and screens to design more intuitive experiences.')}</p>
  <a href="#proyectos" class="go">{t('Ver proyectos','View projects')}</a></div></div></section>'''
+def media_button(cls,es,en):
+ return f'<button type="button" class="{cls}" aria-label="{t(es,en)}"></button>'
+
+def transport(orbit=False):
+ return (media_button('orbit-prev','Proyecto anterior','Previous project')+
+         media_button('orbit-play','Pausar giro automático','Pause rotation')+
+         media_button('orbit-next','Proyecto siguiente','Next project') if orbit else
+         media_button('previous','Imagen anterior','Previous image')+
+         media_button('pause','Pausar','Pause')+
+         media_button('next','Imagen siguiente','Next image'))
+
 def work():
  cards=rows=''
  for i,p in enumerate(cases):
@@ -72,10 +86,10 @@ def work():
   cards+=f'<a class="orbit-card" href="{project(p)}" data-name="{title}" data-number="{i+1:02d}" data-category="{cat}" draggable="false" aria-label="{t("Ver","View")} {i+1:02d} {title}"><span class="orbit-card-image">{img(p["preview"],eager=True)}</span></a>'
   rows+=f'<a class="row" href="{project(p)}"><div class="row-shot">{img(p["preview"])}</div><span class="row-title"><b class="project-number">{i+1:02d}</b> {title}</span><small>{cat}</small><small>{p["year"]}</small></a>'
  return f'''<section id="proyectos" class="work screen">
- <div class="section-top"><h2>{t('Proyectos','Projects')}</h2><div class="view-switch" role="group" aria-label="{t("Vista de proyectos","Project view")}"><button class="view-button" data-view="gallery" aria-pressed="true">{t('Galería','Gallery')}</button><span>/</span><button class="view-button" data-view="list" aria-pressed="false">{t('Lista','List')}</button></div></div>
+ <div class="section-top"><h2>{t('Proyectos','Projects')}</h2><div class="view-switch" role="group" aria-label="{t("Vista de proyectos","Project view")}"><button class="view-button" data-view="gallery" aria-pressed="true">{t('Galería','Gallery')}</button><button class="view-button" data-view="list" aria-pressed="false">{t('Lista','List')}</button></div></div>
  <div class="orbit-wrapper"><div class="orbit-stage" role="region" aria-label="{t('Carrusel de proyectos','Project carousel')}" tabindex="0">{cards}</div>
  <div class="selection"><a class="orbit-selected" href="{project(cases[0])}"><h3 class="orbit-title"><b class="project-number">01</b> <span class="project-name">{cases[0]["name"][lang]}</span></h3><span class="orbit-category">{cases[0]['cat'][lang]}</span></a></div>
- <div class="wheel-foot"><div class="controls"><button class="orbit-prev">{t('Anterior','Previous')}</button><button class="orbit-play">{t('Pausar','Pause')}</button><button class="orbit-next">{t('Siguiente','Next')}</button></div></div>
+ <div class="wheel-foot"><div class="controls">{transport(True)}</div></div>
  <div class="skip" aria-live="polite"><span class="orbit-announcement"></span></div></div><div id="list-view" hidden>{rows}</div></section>'''
 def about():
  return f'''<section id="sobre-mi" class="about screen">
@@ -125,6 +139,12 @@ rentify_bounds={
  6:(52,63,785,1657), 7:(61,85,765,1626), 8:(63,87,761,1627),
  9:(73,130,739,1556), 10:(60,56,768,1668),
 }
+# Source bounds of the visible Sonora prototypes (left, top, width, height).
+# Preserve their proportions, including the exploded views.
+sonora_bounds={
+ 5:(65,74,483,548), 6:(72,17,287,448), 7:(60,33,328,505),
+ 8:(87,232,217,255), 9:(55,144,285,436),
+}
 def zoom(p,index,label,eager=False):
  caption=captions.get(p['key'],{}).get(index)
  if caption:label=caption[lang]
@@ -139,6 +159,8 @@ def zoom(p,index,label,eager=False):
   w,h=picture.size
  phone=p['key']=='casa-del-libro' and index==5
  if phone:label=t('Lecturas Ocultas en el móvil','Lecturas Ocultas on mobile')
+ if p['key']=='airport' and index==2:
+  label=t('Seis configuraciones de mobiliario modular','Six modular furniture layouts')
  visual=img(p['images'][index],label,eager)
  if phone:
   w,h=790,1616
@@ -148,6 +170,13 @@ def zoom(p,index,label,eager=False):
   bounds=f'--x:{x};--y:{y};--bw:{bw};--bh:{bh};--iw:{w};--ih:{h}'
   visual=f'<span class="rentify-device" style="{bounds}">{visual}</span>'
   w,h=15,32
+ elif p['key']=='airport' and index==2:
+  w,h=1332,908
+  visual=f'<span class="airport-layout">{visual}</span>'
+ elif p['key']=='sonora' and index in sonora_bounds:
+  x,y,bw,bh=sonora_bounds[index]
+  bounds=f'--height:{88*h/bh:.4f}%;--cx:{-100*(x+bw/2)/w:.4f}%;--cy:{-100*(y+bh/2)/h:.4f}%'
+  visual=f'<span class="sonora-render" style="{bounds}">{visual}</span>'
  classes='zoom captioned' if caption else 'zoom'
  return f'<button type="button" class="{classes}" style="--intrinsic:{w}px;--ratio:{w}/{h}" aria-label="{t("Ampliar","Enlarge")}: {esc(label)}" data-idx="{index}">{visual}{subtitle}</button>'
 
@@ -161,8 +190,7 @@ def survey():
 def media(p,kind,ids,label):
  photos=''.join(zoom(p,j,f'{label} · {i+1}') for i,j in enumerate(ids))
  if kind in ('solo','diptych','compare','research'):return f'<div class="media {kind}">{photos}</div>'
- return f'''<div class="media reel {kind}" role="region" aria-label="{esc(label)}"><div class="rail">{photos}</div><div class="rail-controls" hidden><span class="rail-hint">{t('Desliza para ver más','Swipe for more')}</span><span class="rail-progress" aria-hidden="true"><i></i></span><span class="rail-status">01 / {len(ids):02d}</span>
- <button class="previous">{t('Anterior','Previous')}</button><button class="pause">{t('Pausar','Pause')}</button><button class="next">{t('Siguiente','Next')}</button></div></div>'''
+ return f'''<div class="media reel {kind}" role="region" aria-label="{esc(label)}"><div class="rail">{photos}</div><div class="rail-controls" hidden>{transport()}</div></div>'''
 def process_mark(k):
  # The opening paragraph is context. The last two chapters, when present,
  # show different aspects of the same final phase.
@@ -189,7 +217,7 @@ def detail(p,i):
    body+=f'<div class="finding"><p>{esc(takeaways[p["key"]][lang])}</p></div>'
   body+='</section>'
  body+=f'''</article><nav class="up-next" aria-label="{t('Navegación de proyectos','Project navigation')}"><a class="all-work" href="{home_link("proyectos")}"><i aria-hidden="true"></i>{t('Todos los proyectos','All projects')}</a><a href="{project(nxt)}"><small>{t('Siguiente proyecto:','Next project:')}</small><strong>{nxt['name'][lang]}</strong></a></nav>
- <dialog id="viewer" aria-label="{t("Imágenes del proyecto","Project images")}"><div class="viewer-in"><div class="viewer-head"><span>{title}</span><button class="close" aria-label="{t("Cerrar","Close")}" autofocus></button></div><img alt=""><div class="viewer-controls"><button class="previous">{t('Anterior','Previous')}</button><span aria-live="polite"></span><button class="next">{t('Siguiente','Next')}</button></div></div></dialog>'''
+ <dialog id="viewer" aria-label="{t("Imágenes del proyecto","Project images")}"><div class="viewer-in"><div class="viewer-head"><span>{title}</span><button class="close" aria-label="{t("Cerrar","Close")}" autofocus></button></div><img alt=""><div class="viewer-controls">{media_button('previous','Imagen anterior','Previous image')}<span aria-live="polite"></span>{media_button('next','Imagen siguiente','Next image')}</div></div></dialog>'''
  return body
 for lang in (0,1):
  base=t('/','/en/')
