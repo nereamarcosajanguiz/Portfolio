@@ -89,7 +89,7 @@ header.warm .signature{color:white}
 .splash-foot{position:absolute;bottom:clamp(28px,5.25svh,72px);left:var(--pad);right:var(--pad);display:grid;align-items:end;grid-template-columns:1fr auto}
 .identity{display:flex;flex-direction:column;gap:5px;font-size:15px;letter-spacing:-.03em}
 .identity strong{font-size:16px;font-weight:600;line-height:1.2}
-.identity span{color:var(--quiet);font-size:14px;line-height:1.2}
+.identity span{color:var(--quiet);font-size:13px;line-height:1.2}
 .replay{justify-self:end;font-size:14px;gap:9px;min-height:34px}
 .repeat-icon{color:var(--ink);display:inline-block;width:16px;height:16px;border:1.5px solid currentColor;border-top-color:transparent;border-radius:50%;position:relative;transform:rotate(10deg);transition:transform .65s var(--ease)}
 .repeat-icon:before{content:'';position:absolute;width:5px;height:5px;border-radius:50%;background:var(--ink);left:-1px;top:-1px}
@@ -100,7 +100,7 @@ header.warm .signature{color:white}
 .intro h1,.story h1,.contact h2{line-height:1.08}
 .intro h1{font-size:var(--name-size);text-wrap:balance}
 .intro-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) max-content;gap:clamp(34px,5.25vw,115px);align-items:start;margin-top:clamp(30px,5svh,72px)}
-.intro-copy{font-size:clamp(16.5px,1.61vw - 1.5px,28.5px);line-height:1.43;letter-spacing:-.026em;color:#29292c;text-wrap:pretty}
+.intro-copy{font-size:clamp(15.5px,1.61vw - 3px,27px);line-height:1.43;letter-spacing:-.026em;color:#29292c;text-wrap:pretty}
 .intro-copy + .intro-copy{color:#747478}
 @media(prefers-reduced-motion:no-preference){
  .motion .intro-body .intro-copy + .intro-copy{transition:filter .72s var(--ease) .12s}
@@ -285,21 +285,15 @@ footer a{white-space:nowrap}
 .media{margin-top:var(--media-space)}
 .solo,.diptych,.compare,.research{display:grid;justify-content:center;align-items:center;gap:clamp(14px,2vw,40px)}
 .solo{grid-template-columns:min(76%,880px)}
-.airport-details,.service-scenes{display:grid;align-items:start;gap:clamp(20px,2.4vw,36px);margin-inline:auto}
+.airport-details{display:grid;align-items:start;gap:clamp(20px,2.4vw,36px);margin-inline:auto}
 .airport-details{max-width:1040px;grid-template-columns:.6614fr 1.3393fr 1.467fr}
 .airport-details .zoom{--photo-h:275px}
-.service-scenes{max-width:1080px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.service-scenes .zoom{--photo-h:355px}
 @media(max-width:700px){
  .airport-details{grid-template-columns:.6614fr 1.3393fr}
  .airport-details .zoom:last-child{grid-column:1/-1}
- .service-scenes{grid-template-columns:minmax(0,1fr)}
 }
 .diptych,.research,.compare{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1240px;margin-inline:auto}
 :is(.diptych,.research,.compare) .zoom{--photo-h:min(49svh,560px)}
-/* Beyond books: keep the café and mobile side by side at equal height. */
-.cover-2 ~ .chapter .media.diptych{--pair-gap:clamp(26px,3.2vw,52px);display:flex;gap:var(--pair-gap);container-type:inline-size}
-.cover-2 ~ .chapter .diptych .zoom{margin-inline:0;flex:0 1 auto;--photo-h:min(49svh,560px,calc((100cqw - var(--pair-gap)) * 1616 / 2406))}
 /* The last pair in Children's furniture meets at the centre, even on wide screens. */
 .cover-4 ~ .chapter .media.diptych{gap:clamp(10px,1vw,16px)}
 @media(min-width:701px){
@@ -334,6 +328,9 @@ footer a{white-space:nowrap}
  width:calc(100% * var(--iw) / var(--bw));height:calc(100% * var(--ih) / var(--bh));
  left:calc(-100% * var(--x) / var(--bw));top:calc(-100% * var(--y) / var(--bh))
 }
+/* Reuse the profile mock-up’s 76px notification tile at (690,217).
+   It scales with the home device, including in the enlarged view. */
+.rentify-bell{position:absolute;left:87.2%;top:11.8%;translate:-50% -50%;width:10%;aspect-ratio:1;border-radius:26%;background:url('./assets/Xw3BsyRawxRFIM0C1x8f1SHN8.webp') 85.08% 12.78% / 1167.1% auto no-repeat}
 /* Shared artwork: four rows of the same bar, with one active tab per row.
    Render the correction inside each mockup so the zoom viewer retains it. */
 .rentify-device:before{content:"";position:absolute;inset:87.45% 4.35% 4.2%;background:white;z-index:1;border-radius:0 0 5% 5% / 0 0 42% 42%}
@@ -348,6 +345,12 @@ footer a{white-space:nowrap}
 .rentify-cover:after{content:"";left:11.6%;top:80.53%;width:12.09%;height:4.25%;transform:skewY(-3.7deg) skewX(1deg);background-position-y:6.4%;background-color:#fcfaf9;background-blend-mode:multiply;border-radius:0 0 9% 9% / 0 0 35% 35%}
 .device-viewport .rentify-cover{width:min(96cqw,calc(96cqh * 1671 / 941),1671px)}
 .device-viewport .rentify-cover img{border-radius:var(--radius)}
+/* Four full, uncropped service images share a baseline. The same rail
+   handles narrow layouts and only scrolls when the images don't fit. */
+.service-scenes{--rail-height:clamp(166px,min(19.1vw,36svh),288px)}
+.service-scenes .rail{gap:clamp(18px,2.1vw,40px)}
+.service-scenes .condition{display:block;font-size:.88em;margin-top:3px}
+.service-scenes .separator{display:none}
 .posters{--rail-height:min(32vw,49svh,530px)}
 .triptych{--rail-height:min(40vw,56svh,650px)}
 .objects{--rail-height:min(23vw,37svh,395px)}
@@ -398,7 +401,7 @@ footer a{white-space:nowrap}
  .menu-items a{font-size:clamp(28px,min(8.7vw,7.5svh),50px);line-height:1.22;gap:12px}
  .menu-contact,.contact-links{flex-direction:column;align-items:flex-start;gap:0}.signature{width:min(56vw,86svh)}
  .splash-foot{grid-template-columns:1fr auto;bottom:32px;align-items:center}
- .identity strong{font-size:14px}.identity span{font-size:13px}
+ .identity strong{font-size:14px}.identity span{font-size:12.5px}
  .index{padding-left:8px;margin-left:0;font-size:11px}.index span{display:none}
  .replay{font-size:13px}
  .screen{padding-block:calc(var(--nav) + 1.6svh) 5svh;min-height:0}
@@ -406,7 +409,7 @@ footer a{white-space:nowrap}
  .intro h1{line-height:1.06}
  .intro-summary{grid-template-columns:1fr;gap:16px;margin-top:25px}
  .intro-summary .go{margin-top:8px}
- .intro-copy{font-size:clamp(16.5px,4.5vw - 1.5px,20.5px);line-height:1.43;letter-spacing:-.024em}
+ .intro-copy{font-size:clamp(15.5px,4.5vw - 2.5px,19.5px);line-height:1.43;letter-spacing:-.024em}
  .go{min-height:47px;padding:13px 24px}
  .work{gap:14px}
  .view-switch,.section-top>span{font-size:14px}
@@ -441,6 +444,7 @@ footer a{white-space:nowrap}
  .metadata{font-size:13px;margin-top:19px;padding-top:12px;gap:10px}
  .tool-icons{font-size:clamp(19px,5.7vw,25px)}
  .solo,.research,.compare,.diptych{grid-template-columns:minmax(0,1fr);gap:24px}
+ .service-scenes{--rail-height:min(54vw,36svh,238px)}
  .rail{gap:14px}.wide{--rail-height:min(45vw,48svh)}.phones{--rail-height:min(87vw,54svh)}
  .objects{--rail-height:min(58vw,40svh)}.posters{--rail-height:min(70vw,50svh)}.triptych{--rail-height:min(89vw,56svh)}
  .mini{padding-block:15px}
@@ -495,7 +499,7 @@ footer a{white-space:nowrap}
 .media.compare .captioned{--photo-h:min(42svh,400px);width:100%}
 .media.compare img{width:min(100%,var(--intrinsic),calc(var(--photo-h) * var(--ratio)));height:auto}
 .compare .media-caption{padding-top:22px}
-.wide .captioned{width:calc(var(--rail-height) * var(--ratio));align-self:flex-start}
+:is(.wide,.service-scenes,.posters) .captioned{width:calc(var(--rail-height) * var(--ratio));align-self:flex-start}
 .objects .zoom.captioned{height:auto;grid-template-rows:var(--rail-height) auto;align-self:flex-start}
 .objects .media-caption{width:100%;padding-top:8px}
 /* Three independent survey questions. The printed number is real text. */
@@ -524,7 +528,7 @@ footer a{white-space:nowrap}
    Fit the existing 1024 × 1536 screen inside a complete 790 × 1616 phone. */
 .book-device{display:block;position:relative;isolation:isolate;width:100%;aspect-ratio:790/1616;border-radius:16.5% / 8.07%;background:linear-gradient(125deg,#151515 2%,#9b9b9e 9%,#19191b 21%,#525254 38%,#101012 54%,#858589 80%,#171719 98%);box-shadow:0 0 0 1px #141416;pointer-events:none}
 .book-device:before{content:"";position:absolute;inset:.78% 1.6%;background:#030404;border-radius:15.5% / 7.5%}
-.book-device>img{display:block;position:absolute;left:-14.557%;top:2.723%;width:129.62%;height:auto;max-width:none;max-height:none;margin:0;border-radius:0;clip-path:inset(0 15.75% .65% 15.35% round 8.9% / 5.93%)}
+.rail .zoom .book-device>img,.book-device>img{display:block;position:absolute;left:-14.557%;top:2.723%;width:129.62%;height:auto;max-width:none;max-height:none;margin:0;border-radius:0;clip-path:inset(0 15.75% .65% 15.35% round 8.9% / 5.93%)}
 .viewer-in>.device-viewport{min-width:0;min-height:0;display:grid;place-items:center;container-type:size;touch-action:pan-y pinch-zoom}
 .device-viewport .rentify-device{width:min(96%,calc((100dvh - 188px)*.46875),760px);width:min(96cqw,calc(96cqh * 15 / 32),760px)}
 .device-viewport .book-device{width:min(96%,calc((100dvh - 188px)*.48886),790px);width:min(96cqw,calc(96cqh * 790 / 1616),790px)}

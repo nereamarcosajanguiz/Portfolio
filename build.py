@@ -200,7 +200,8 @@ def zoom(p,index,label,eager=False):
  elif p['key']=='rentify' and index in rentify_bounds:
   x,y,bw,bh=rentify_bounds[index]
   bounds=f'--x:{x};--y:{y};--bw:{bw};--bh:{bh};--iw:{w};--ih:{h}'
-  visual=f'<span class="rentify-device" data-tab="{tab}" data-screen="{index}" style="{bounds}">{visual}<span class="rentify-tabs" aria-hidden="true"></span></span>'
+  bell='<span class="rentify-bell" aria-hidden="true"></span>' if index==7 else ''
+  visual=f'<span class="rentify-device" data-tab="{tab}" data-screen="{index}" style="{bounds}">{visual}{bell}<span class="rentify-tabs" aria-hidden="true"></span></span>'
   w,h=15,32
  elif p['key']=='airport' and index==2:
   w,h=1332,908
@@ -221,7 +222,7 @@ def survey():
 
 def media(p,kind,ids,label):
  photos=''.join(zoom(p,j,f'{label} · {i+1}') for i,j in enumerate(ids))
- if kind in ('solo','diptych','compare','research','airport-details','service-scenes'):return f'<div class="media {kind}">{photos}</div>'
+ if kind in ('solo','diptych','compare','research','airport-details'):return f'<div class="media {kind}">{photos}</div>'
  return f'''<div class="media reel {kind}" role="region" aria-label="{esc(label)}"><div class="rail">{photos}</div><div class="rail-controls" hidden>{transport()}</div></div>'''
 def process_mark(project_key,k):
  # The extra chapter for Casa del Libro describes services in the ideation phase.
