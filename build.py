@@ -174,11 +174,11 @@ sonora_bounds={
  5:(65,74,483,548), 6:(72,17,287,448), 7:(60,33,328,505),
  8:(87,232,217,255), 9:(55,144,285,436),
 }
-def zoom(p,index,label,eager=False):
+def zoom(p,index,label,eager=False,show_caption=True):
  caption=captions.get(p['key'],{}).get(index)
  if caption:label=caption[lang]
  subtitle=''
- if caption:
+ if caption and show_caption:
   subject,separator,qualifier=label.partition(' · ')
   subtitle=f'<span class="media-caption">{esc(subject)}'
   if separator:subtitle+=f'<span class="condition"><span class="separator">{esc(separator)}</span>{esc(qualifier)}</span>'
@@ -186,18 +186,13 @@ def zoom(p,index,label,eager=False):
  # Reserve the exact photo footprint before lazy images have downloaded.
  with Image.open(D/p['images'][index][1:]) as picture:
   w,h=picture.size
- phone=p['key']=='casa-del-libro' and index==5
- if phone:label=t('Lecturas Ocultas en el móvil','Lecturas Ocultas on mobile')
  if p['key']=='airport' and index==2:
   label=t('Seis configuraciones de mobiliario modular','Six modular furniture layouts')
  if p['key']=='rentify' and index in rentify_screens:
   tab,es,en=rentify_screens[index]
   label=t(es,en)
  visual=img(p['images'][index],label,eager)
- if phone:
-  w,h=790,1616
-  visual=f'<span class="book-device">{visual}</span>'
- elif p['key']=='rentify' and index in rentify_bounds:
+ if p['key']=='rentify' and index in rentify_bounds:
   x,y,bw,bh=rentify_bounds[index]
   bounds=f'--x:{x};--y:{y};--bw:{bw};--bh:{bh};--iw:{w};--ih:{h}'
   bell='<span class="rentify-bell" aria-hidden="true"></span>' if index==7 else ''
@@ -210,7 +205,7 @@ def zoom(p,index,label,eager=False):
   x,y,bw,bh=sonora_bounds[index]
   bounds=f'--height:{88*h/bh:.4f}%;--cx:{-100*(x+bw/2)/w:.4f}%;--cy:{-100*(y+bh/2)/h:.4f}%'
   visual=f'<span class="sonora-render" style="{bounds}">{visual}</span>'
- classes='zoom captioned' if caption else 'zoom'
+ classes='zoom captioned' if subtitle else 'zoom'
  return f'<button type="button" class="{classes}" style="--intrinsic:{w}px;--ratio:{w}/{h}" aria-label="{t("Ampliar","Enlarge")}: {esc(label)}" data-idx="{index}">{visual}{subtitle}</button>'
 
 def survey():
@@ -221,7 +216,9 @@ def survey():
  return f'<div class="media survey" role="group" aria-label="{t("Encuesta a más de 100 personas","Survey of more than 100 people")}">{figures}</div>'
 
 def media(p,kind,ids,label):
- photos=''.join(zoom(p,j,f'{label} · {i+1}') for i,j in enumerate(ids))
+ # Keep the element names in alt text and accessible labels, not below the images.
+ show_caption=not (p['key']=='airport' and kind=='objects')
+ photos=''.join(zoom(p,j,f'{label} · {i+1}',show_caption=show_caption) for i,j in enumerate(ids))
  if kind in ('solo','diptych','compare','research','airport-details'):return f'<div class="media {kind}">{photos}</div>'
  return f'''<div class="media reel {kind}" role="region" aria-label="{esc(label)}"><div class="rail">{photos}</div><div class="rail-controls" hidden>{transport()}</div></div>'''
 def process_mark(project_key,k):

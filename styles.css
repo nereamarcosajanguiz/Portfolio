@@ -345,12 +345,10 @@ footer a{white-space:nowrap}
 .rentify-cover:after{content:"";left:11.6%;top:80.53%;width:12.09%;height:4.25%;transform:skewY(-3.7deg) skewX(1deg);background-position-y:6.4%;background-color:#fcfaf9;background-blend-mode:multiply;border-radius:0 0 9% 9% / 0 0 35% 35%}
 .device-viewport .rentify-cover{width:min(96cqw,calc(96cqh * 1671 / 941),1671px)}
 .device-viewport .rentify-cover img{border-radius:var(--radius)}
-/* Four full, uncropped service images share a baseline. The same rail
+/* Three full, uncropped service images share a baseline. The same rail
    handles narrow layouts and only scrolls when the images don't fit. */
 .service-scenes{--rail-height:clamp(166px,min(19.1vw,36svh),288px)}
 .service-scenes .rail{gap:clamp(18px,2.1vw,40px)}
-.service-scenes .condition{display:block;font-size:.88em;margin-top:3px}
-.service-scenes .separator{display:none}
 .posters{--rail-height:min(32vw,49svh,530px)}
 .triptych{--rail-height:min(40vw,56svh,650px)}
 .objects{--rail-height:min(23vw,37svh,395px)}
@@ -524,11 +522,5 @@ footer a{white-space:nowrap}
  .wide .condition{display:block}
  .wide .separator{display:none}
 }
-/* Casa del Libro: the original mockup ends at the display, not the casing.
-   Fit the existing 1024 × 1536 screen inside a complete 790 × 1616 phone. */
-.book-device{display:block;position:relative;isolation:isolate;width:100%;aspect-ratio:790/1616;border-radius:16.5% / 8.07%;background:linear-gradient(125deg,#151515 2%,#9b9b9e 9%,#19191b 21%,#525254 38%,#101012 54%,#858589 80%,#171719 98%);box-shadow:0 0 0 1px #141416;pointer-events:none}
-.book-device:before{content:"";position:absolute;inset:.78% 1.6%;background:#030404;border-radius:15.5% / 7.5%}
-.rail .zoom .book-device>img,.book-device>img{display:block;position:absolute;left:-14.557%;top:2.723%;width:129.62%;height:auto;max-width:none;max-height:none;margin:0;border-radius:0;clip-path:inset(0 15.75% .65% 15.35% round 8.9% / 5.93%)}
 .viewer-in>.device-viewport{min-width:0;min-height:0;display:grid;place-items:center;container-type:size;touch-action:pan-y pinch-zoom}
 .device-viewport .rentify-device{width:min(96%,calc((100dvh - 188px)*.46875),760px);width:min(96cqw,calc(96cqh * 15 / 32),760px)}
-.device-viewport .book-device{width:min(96%,calc((100dvh - 188px)*.48886),790px);width:min(96cqw,calc(96cqh * 790 / 1616),790px)}
