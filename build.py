@@ -36,7 +36,7 @@ def chrome(p=None):
  return f'''<a href="#main" class="skip">{t('Saltar al contenido','Skip to content')}</a>
 <header><button type="button" class="menu-open" aria-label="{t('Abrir menú','Open menu')}" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><i class="bars" aria-hidden="true"></i><span class="index" aria-hidden="true"><b>{'03' if p else '01'}</b><span> / 06</span></span></button>
 <a class="mini" aria-label="{t('Inicio','Home')}" href="{home_link('inicio')}">{logo() if p else signature()}</a>
-<nav class="locale" aria-label="{t('Idioma','Language')}"><a href="/{path}" lang="es" hreflang="es" aria-label="Español" {"aria-current=true" if not lang else ""}>ES</a><a href="/en/{path}" lang="en" hreflang="en" aria-label="English" {"aria-current=true" if lang else ""}>EN</a></nav></header>
+<nav class="locale" data-choice="{t('es','en')}" aria-label="{t('Idioma','Language')}"><a href="/{path}" lang="es" hreflang="es" aria-label="Español" {"aria-current=true" if not lang else ""}>ES</a><a href="/en/{path}" lang="en" hreflang="en" aria-label="English" {"aria-current=true" if lang else ""}>EN</a><span class="switch-thumb" aria-hidden="true"></span></nav></header>
 <dialog id="menu" aria-label="{t('Menú','Menu')}"><div class="menu-inner"><div class="menu-head"><button class="close" type="button" aria-label="{t('Cerrar menú','Close menu')}" autofocus></button></div><nav class="menu-items">{links}</nav><div class="menu-contact"><a href="mailto:{mail}">{mail}</a><a href="{linkedin}" target="_blank" rel="noopener">LinkedIn</a></div></div></dialog>'''
 def asset(name):
  return '/'+name+'?v='+sha256((D/name).read_bytes()).hexdigest()[:10]
@@ -86,7 +86,7 @@ def work():
   cards+=f'<a class="orbit-card" href="{project(p)}" data-name="{title}" data-number="{i+1:02d}" data-category="{cat}" draggable="false" aria-label="{t("Ver","View")} {i+1:02d} {title}"><span class="orbit-card-image">{img(p["preview"],eager=True)}</span></a>'
   rows+=f'<a class="row" href="{project(p)}"><div class="row-shot">{img(p["preview"])}</div><span class="row-title"><b class="project-number">{i+1:02d}</b> {title}</span><small>{cat}</small><small>{p["year"]}</small></a>'
  return f'''<section id="proyectos" class="work screen">
- <div class="section-top"><h2>{t('Proyectos','Projects')}</h2><div class="view-switch" role="group" aria-label="{t("Vista de proyectos","Project view")}"><button class="view-button" data-view="gallery" aria-pressed="true">{t('Galería','Gallery')}</button><button class="view-button" data-view="list" aria-pressed="false">{t('Lista','List')}</button></div></div>
+ <div class="section-top"><h2>{t('Proyectos','Projects')}</h2><div class="view-switch" data-choice="gallery" role="group" aria-label="{t("Vista de proyectos","Project view")}"><button class="view-button" data-view="gallery" aria-pressed="true">{t('Galería','Gallery')}</button><button class="view-button" data-view="list" aria-pressed="false">{t('Lista','List')}</button><span class="switch-thumb" aria-hidden="true"></span></div></div>
  <div class="orbit-wrapper"><div class="orbit-stage" role="region" aria-label="{t('Carrusel de proyectos','Project carousel')}" tabindex="0">{cards}</div>
  <div class="selection"><a class="orbit-selected" href="{project(cases[0])}"><h3 class="orbit-title"><b class="project-number">01</b> <span class="project-name">{cases[0]["name"][lang]}</span></h3><span class="orbit-category">{cases[0]['cat'][lang]}</span></a></div>
  <div class="wheel-foot"><div class="controls">{transport(True)}</div></div>
@@ -130,9 +130,12 @@ def process():
   </div>'''
  return f'''<section id="como-diseno" class="method screen"><div class="section-top"><h2>{t('Cómo diseño','My process')}</h2></div><div class="diamonds">{btns}</div><div class="phase-notes">{panels}</div></section>'''
 def contact():
- return f'''<section class="contact" id="contacto"><p class="accent">{t('CONTACTO','CONTACT')}</p><h2>{t('¿Hablamos?','Let’s talk')}</h2>
+ return f'''<section class="contact" id="contacto" aria-labelledby="contact-title"><div class="contact-body"><div class="contact-intro"><p class="accent">{t('CONTACTO','CONTACT')}</p><h2 id="contact-title">{t('¿Hablamos?','Let’s talk')}</h2>
  <p class="pitch">{t('Actualmente busco prácticas en diseño UX/UI, producto digital e innovación :)','I’m currently looking for an internship in UX/UI design, digital product design and innovation :)')}</p>
- <div class="contact-links"><a href="mailto:{mail}"><span>EMAIL / {mail}</span></a><a href="{linkedin}" target="_blank" rel="noopener"><span>LINKEDIN / Nerea Marcos Ajanguiz</span></a></div></section>'''
+ </div><div class="contact-links">
+ <a href="mailto:{mail}"><small>Email</small><span>{mail}</span></a>
+ <a href="{linkedin}" target="_blank" rel="noopener"><small>LinkedIn</small><span>Nerea Marcos Ajanguiz</span></a>
+ </div></div></section>'''
 # The five mock-ups have different outer margins. Frame the actual device,
 # not the exported canvas (left, top, width, height in source pixels).
 rentify_bounds={
@@ -200,6 +203,31 @@ def process_mark(k):
  marks=''.join('<i class="current"></i>' if j==stage else '<i></i>' for j in range(3))
  return f'<span class="process-mark" role="img" aria-label="{label}" title="{label}">{marks}</span>'
 
+# Windows on the existing transparent logo strips. Remove uneven empty margins
+# between applications without changing the aspect ratios of their marks.
+tool_bounds={
+ 'airport':(43,86,[(27,111),(123,207),(217,299),(307,391),(401,485)]),
+ 'rentify':(100,438,[(242,671),(864,1296),(1486,1920)]),
+ 'casa-del-libro':(135,472,[(90,557),(589,1071),(1105,1572),(1609,2077)]),
+ 'sonora':(155,456,[(97,544),(600,1031),(1066,1637),(1666,2092)]),
+ 'mobiliario-infantil':(140,506,[(192,720),(853,1344),(1493,1998)]),
+}
+def tool_icons(p):
+ src=p['images'][1]
+ top,height,windows=tool_bounds[p['key']]
+ strip=img(src)
+ icons=''
+ for left,right in windows:
+  rect=f'--x:{-left/height:.5f}em;--y:{-top/height:.5f}em;width:{(right-left)/height:.5f}em'
+  icons+=f'<span style="{rect}">{strip}</span>'
+ with Image.open(D/src[1:]) as picture:
+  width=picture.width/height
+ return f'<div class="tool-icons" aria-hidden="true" style="--strip:{width:.5f}em">{icons}</div>'
+
+def finding(p):
+ before,key,after=takeaways[p['key']][lang].split('**')
+ return f'<div class="finding"><p>{esc(before)}<strong>{esc(key)}</strong>{esc(after)}</p></div>'
+
 def detail(p,i):
  title,cat,subtitle,desc=[p[k][lang] for k in ('name','cat','title','intro')]
  team=t('En equipo','Team project') if p['team'] else t('Individual','Individual project')
@@ -207,14 +235,14 @@ def detail(p,i):
  tools=p['tools']+(['','','',t(' · Impresión 3D',' · 3D printing'),t(' · Corte láser',' · Laser cutting')][i])
  body=f'''<article class="story" id="top"><div class="case-heading"><a class="under" href="{home_link("proyectos")}">{t("Todos los proyectos","All projects")}</a><div><h1>{title}</h1><p>{cat} &nbsp; / &nbsp; {p['year']}</p></div></div>
  <div class="cover cover-{i}">{zoom(p,0,title,True)}</div>
- <div class="story-row lead"><h2>{subtitle}</h2><div><p>{desc}</p><div class="metadata"><div>{team}<br>{tools}</div>{img(p['images'][1])}</div></div></div>'''
+ <div class="story-row lead"><h2>{subtitle}</h2><div><p>{desc}</p><div class="metadata"><div>{team}<br>{tools}</div>{tool_icons(p)}</div></div></div>'''
  for k,(section,copy,blocks) in enumerate(p['sections']):
   extra=' airport-change' if p['key']=='airport' and k==1 else ''
   body+=f'<section class="chapter{extra}" id="fase-{k+1}"><div class="story-row"><div class="chapter-heading">{process_mark(k)}<h2>{section[lang]}</h2></div><p>{copy[lang]}</p></div>'
   for kind,idx in blocks:body+=media(p,kind,idx,section[lang])
   if k==0 and p['key']=='airport':body+=survey()
   if k==0 and p['key'] in takeaways:
-   body+=f'<div class="finding"><p>{esc(takeaways[p["key"]][lang])}</p></div>'
+   body+=finding(p)
   body+='</section>'
  body+=f'''</article><nav class="up-next" aria-label="{t('Navegación de proyectos','Project navigation')}"><a class="all-work" href="{home_link("proyectos")}"><i aria-hidden="true"></i>{t('Todos los proyectos','All projects')}</a><a href="{project(nxt)}"><small>{t('Siguiente proyecto:','Next project:')}</small><strong>{nxt['name'][lang]}</strong></a></nav>
  <dialog id="viewer" aria-label="{t("Imágenes del proyecto","Project images")}"><div class="viewer-in"><div class="viewer-head"><span>{title}</span><button class="close" aria-label="{t("Cerrar","Close")}" autofocus></button></div><img alt=""><div class="viewer-controls">{media_button('previous','Imagen anterior','Previous image')}<span aria-live="polite"></span>{media_button('next','Imagen siguiente','Next image')}</div></div></dialog>'''

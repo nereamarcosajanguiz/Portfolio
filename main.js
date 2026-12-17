@@ -27,38 +27,60 @@
     d.addEventListener('click',e=>{if(e.target===d)d.close()});
   });
   menu.addEventListener('close',()=>trigger.setAttribute('aria-expanded','false'));
-  const langs=all('.locale a');
+  // The language links still work without JS and when opened in another tab.
+  const locale=$('.locale'),langs=all('a',locale),viewSwitch=$('.view-switch');
+  const currentLang=document.documentElement.lang;
+  let languageTimer=0;
   function updateLang(){
     const section=visibleSection();
-    for(const a of langs){
-      a.hash=(section==='inicio'||section==='top')?'':section;
-    }
+    for(const a of langs)a.hash=(section==='inicio'||section==='top')?'':section;
   }
-  langs.forEach(a=>{a.addEventListener('pointerenter',updateLang);a.addEventListener('focus',updateLang);a.addEventListener('click',updateLang)});
-  // Keep the selected language even when the visitor opens a project from a bookmark.
+  function resetLocale(){
+    clearTimeout(languageTimer);
+    locale.dataset.choice=currentLang;
+  }
+  window.addEventListener('pagehide',resetLocale);
+  window.addEventListener('pageshow',resetLocale);
   try{
     if(sessionStorage.getItem('nma-lang-switch')===location.pathname){
       const offset=JSON.parse(sessionStorage.getItem('nma-offset'));
+      if(offset?.view==='list'&&viewSwitch)viewSwitch.dataset.choice='list';
       if(offset&&document.getElementById(offset.id)){
-        const restore=()=>{
+        requestAnimationFrame(()=>{
           const node=document.getElementById(offset.id);
           const pos=node.getBoundingClientRect().top+scrollY+node.offsetHeight*offset.ratio;
           scrollTo({top:pos,behavior:'instant'});
-        };
-        requestAnimationFrame(restore);
+        });
       }
     }
     sessionStorage.removeItem('nma-lang-switch');
-    langs.forEach(a=>a.addEventListener('click',e=>{
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
-      if(a.lang===document.documentElement.lang){e.preventDefault();return;}
-      const id=visibleSection(),node=document.getElementById(id);
-      if(node)try{
-        sessionStorage.setItem('nma-offset',JSON.stringify({id,ratio:-node.getBoundingClientRect().top/Math.max(1,node.offsetHeight)}));
-        sessionStorage.setItem('nma-lang-switch',a.pathname);
-      }catch{}
-    }));
+    sessionStorage.removeItem('nma-offset');
   }catch{}
+  for(const a of langs){
+    a.addEventListener('pointerenter',updateLang);
+    a.addEventListener('focus',updateLang);
+    a.addEventListener('click',e=>{
+      updateLang();
+      if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+      e.preventDefault();
+      clearTimeout(languageTimer);
+      locale.dataset.choice=a.lang;
+      if(a.lang===currentLang)return;
+      const navigate=()=>{
+        updateLang();
+        const id=visibleSection(),node=document.getElementById(id);
+        if(node)try{
+          const ratio=-node.getBoundingClientRect().top/Math.max(1,node.offsetHeight);
+          sessionStorage.setItem('nma-offset',JSON.stringify({id,ratio,view:viewSwitch?.dataset.choice}));
+          sessionStorage.setItem('nma-lang-switch',a.pathname);
+        }catch{}
+        window.location.assign(a.href);
+      };
+      // Let the same sliding thumb as Gallery/List finish before navigation.
+      if(reduce.matches)navigate();
+      else languageTimer=setTimeout(navigate,320);
+    });
+  }
   let scrollFrame=0;
   const floatImages=all('.cover:not(.cover-1)');
   const contact=$('.contact'),head=$('header'),photo=$('.portrait');

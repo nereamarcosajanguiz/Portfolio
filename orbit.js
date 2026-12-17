@@ -6,6 +6,7 @@
   if(cards.length<2)return;
   const wrapper=document.querySelector('.orbit-wrapper');
   const list=document.querySelector('#list-view');
+  const viewSwitch=document.querySelector('.view-switch');
   const viewButtons=[...document.querySelectorAll('.view-button')];
   const selected=document.querySelector('.orbit-selected');
   const title=selected.querySelector('.project-name');
@@ -257,6 +258,7 @@
     const isGallery=view==='gallery';
     if(isGallery===gallery)return;
     gallery=isGallery;
+    viewSwitch.dataset.choice=view;
     wrapper.hidden=!gallery;list.hidden=gallery;
     viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
     focusInside=false;
@@ -288,5 +290,7 @@
   if('ResizeObserver' in window)new ResizeObserver(()=>{if(gallery&&layout()){render();schedule();}}).observe(stage);
   window.addEventListener('resize',()=>{if(gallery&&layout()){render();schedule();}},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastTime=0;schedule();}});
-  updatePlay();layout();render();schedule();
+  updatePlay();
+  if(viewSwitch.dataset.choice==='list')changeView('list');
+  else{layout();render();schedule();}
 })();

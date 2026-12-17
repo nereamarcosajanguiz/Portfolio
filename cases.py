@@ -106,8 +106,8 @@ airport_survey=[
        'Rated the idea of using the space itself to guide passengers very highly.'),
 ]
 takeaways={
- 'airport':('Estos resultados me llevaron a probar cómo una fila de bancos o jardineras podía guiar a los pasajeros sin añadir otro cartel.',
-            'These findings led me to test how a row of benches or planters could guide passengers without adding another sign.'),
- 'rentify':('Entendí que el precio no era la única barrera: quienes querían probar una afición también necesitaban saber qué material elegir y cómo usarlo.',
-            'I found that cost was only part of the problem. People trying a new hobby also needed help choosing the right equipment and learning how to use it.'),
+ 'airport':('Estos resultados me llevaron a probar cómo una fila de bancos o jardineras podía **guiar a los pasajeros sin añadir otro cartel**.',
+            'These findings led me to test how a row of benches or planters could **guide passengers without adding another sign**.'),
+ 'rentify':('Entendí que **el precio no era la única barrera**: quienes querían probar una afición también necesitaban saber qué material elegir y cómo usarlo.',
+            'I found that **cost was only part of the problem**. People trying a new hobby also needed help choosing the right equipment and learning how to use it.'),
 }
